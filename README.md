@@ -10,23 +10,24 @@ App web instalable (PWA) para que un negocio familiar registre ventas de contado
 
 ## Estado
 
-Etapas 0 y 1 completas; la Etapa 2 (App y Vender) tiene todo el código y solo espera la prueba en el celular (12 nov 2026). Siguiente: Operación diaria. Detalle en [Avance del proyecto](docs/avance.md).
+Etapas 0 a 3 completas y probadas en un celular (20 nov 2026). En curso: Etapa 4, Producción y beta ([plan](docs/planes/etapa-4-produccion-y-beta.md)). Detalle en [Avance del proyecto](docs/avance.md).
 
 ## Documentación
 
-| Documento                                                        | Para qué                                          |
-| ---------------------------------------------------------------- | ------------------------------------------------- |
-| [Plan de implementación](docs/plan-implementacion.md)            | Etapas, arquitectura, convenciones                |
-| [Avance del proyecto](docs/avance.md)                            | Etapas completadas, fechas y pendientes           |
-| [Roadmap](docs/roadmap.md)                                       | Tareas por fase, con su avance                    |
-| [Requerimientos funcionales](docs/requerimientos-funcionales.md) | Qué hace el sistema                               |
-| [Requerimientos técnicos](docs/requerimientos-tecnicos.md)       | Cómo se construye                                 |
-| [Decisiones (ADR)](docs/decisiones/README.md)                    | Por qué se eligió cada cosa                       |
-| [Glosario](docs/glosario.md)                                     | Términos del negocio y sus nombres en el código   |
-| [Configurar cuentas](docs/runbooks/configurar-cuentas.md)        | GitHub, Supabase y Cloudflare                     |
-| [Preparar staging](docs/runbooks/staging.md)                     | Usuarios y datos ficticios del entorno de prueba  |
-| [Agregar personas](docs/runbooks/crear-usuario.md)               | Dar acceso, cambiar el rol o desactivar a alguien |
-| [Proyecto pausado](docs/runbooks/proyecto-pausado.md)            | Evitar y resolver la pausa de Supabase Free       |
+| Documento                                                        | Para qué                                            |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| [Plan de implementación](docs/plan-implementacion.md)            | Etapas, arquitectura, convenciones                  |
+| [Avance del proyecto](docs/avance.md)                            | Etapas completadas, fechas y pendientes             |
+| [Roadmap](docs/roadmap.md)                                       | Tareas por fase, con su avance                      |
+| [Requerimientos funcionales](docs/requerimientos-funcionales.md) | Qué hace el sistema                                 |
+| [Requerimientos técnicos](docs/requerimientos-tecnicos.md)       | Cómo se construye                                   |
+| [Decisiones (ADR)](docs/decisiones/README.md)                    | Por qué se eligió cada cosa                         |
+| [Glosario](docs/glosario.md)                                     | Términos del negocio y sus nombres en el código     |
+| [Configurar cuentas](docs/runbooks/configurar-cuentas.md)        | GitHub, Supabase y Cloudflare                       |
+| [Preparar staging](docs/runbooks/staging.md)                     | Usuarios y datos ficticios del entorno de prueba    |
+| [Agregar personas](docs/runbooks/crear-usuario.md)               | Dar acceso, cambiar el rol o desactivar a alguien   |
+| [Proyecto pausado](docs/runbooks/proyecto-pausado.md)            | Evitar y resolver la pausa de Supabase Free         |
+| [Respaldos](docs/runbooks/restaurar-respaldo.md)                 | Respaldos nocturnos, qué hacer si fallan, restaurar |
 
 ## Cómo levantar el proyecto
 

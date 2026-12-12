@@ -1,0 +1,29 @@
+name: health
+
+# Daily check that production answers (F8-T08). A failed scheduled run emails the
+# repository owner. Uses only the public URL and anon key (repository variables).
+on:
+  schedule:
+    - cron: '0 13 * * *' # 7:00 Costa Rica
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # tags tell whether a release created the schema yet
+      - name: Ping production
+        env:
+          PROD_SUPABASE_URL: ${{ vars.PROD_SUPABASE_URL }}
+          PROD_SUPABASE_ANON_KEY: ${{ vars.PROD_SUPABASE_ANON_KEY }}
+        run: |
+          has_release=false
+          [ -n "$(git tag --list 'v*')" ] && has_release=true
+          bash scripts/health-check.sh "$PROD_SUPABASE_URL" "$PROD_SUPABASE_ANON_KEY" "$has_release"
