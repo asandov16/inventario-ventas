@@ -1,6 +1,6 @@
 # ADR-024 — Datos de pruebas E2E en staging
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [ADR-043](ADR-043-e2e-local-y-smoke-de-solo-lectura.md) (2026-12-15)
 - **Fecha:** 2026-11-03
 - **Origen:** Plan §8
 

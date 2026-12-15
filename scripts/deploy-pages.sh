@@ -11,13 +11,13 @@ set -euo pipefail
 dist_dir="$1"
 branch="$2"
 commit="$3"
-production_branch="production" # Nothing deploys to it until Stage 4.
+production_branch="production" # Only release.yml deploys here (ADR-043).
 
 workdir="$(mktemp -d)"
 cd "$workdir"
 wrangler=(npx --yes "wrangler@${WRANGLER_VERSION}")
 
-# Create the project the first time (Direct Upload, production branch unused for now).
+# Create the project the first time (Direct Upload).
 if ! "${wrangler[@]}" pages project list 2>/dev/null | grep -q "\b${PAGES_PROJECT}\b"; then
   "${wrangler[@]}" pages project create "$PAGES_PROJECT" --production-branch="$production_branch"
 fi

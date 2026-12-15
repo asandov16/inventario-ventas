@@ -11,7 +11,7 @@ key="$2"
 has_release="$3"
 
 if [[ ! "$url" =~ ^https://[a-z0-9]+\.supabase\.co$ ]]; then
-  echo "::error::PROD_SUPABASE_URL must be the bare project URL (https://<ref>.supabase.co)"
+  echo "::error::The Supabase URL must be the bare project URL (https://<ref>.supabase.co)"
   exit 1
 fi
 
