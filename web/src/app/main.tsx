@@ -1,3 +1,6 @@
+// Must stay the first import: configures Zod before any schema module runs.
+import './zodConfig';
+
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
