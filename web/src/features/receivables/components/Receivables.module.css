@@ -121,6 +121,13 @@
   margin: -4px 0 12px;
 }
 
+.quickButton[aria-pressed='true'] {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
 .quickButton {
   min-height: 40px;
   padding: 8px 12px;

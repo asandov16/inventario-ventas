@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { EditCustomerForm } from '@/features/customers';
 import {
   ACCOUNT_SHEET_PARAM,
   PaymentPlanCard,
@@ -75,6 +76,8 @@ interface AccountBodyProps {
 function AccountBody({ sale, onDirtyChange, onViewSale }: AccountBodyProps) {
   const canCollect = usePermission('payments.create');
   const canRemind = usePermission('reminders.send');
+  const canEditCustomer = usePermission('customers.edit');
+  const [isEditingCustomer, setIsEditingCustomer] = useState(false);
   const paymentMethods = usePaymentMethods();
   const [lastPayment, setLastPayment] = useState<SavedPayment | null>(null);
   const [showForm, setShowForm] = useState(true);
@@ -135,6 +138,29 @@ function AccountBody({ sale, onDirtyChange, onViewSale }: AccountBodyProps) {
         ))}
 
       {isOpen && canRemind && <ReminderCard sale={sale} />}
+
+      {canEditCustomer &&
+        (isEditingCustomer ? (
+          <div className={styles.card}>
+            <EditCustomerForm
+              customer={sale.customer}
+              onDone={() => {
+                setIsEditingCustomer(false);
+              }}
+            />
+          </div>
+        ) : (
+          <Button
+            block
+            variant="light"
+            className={styles.block}
+            onClick={() => {
+              setIsEditingCustomer(true);
+            }}
+          >
+            {RECEIVABLES_MESSAGES.editCustomer}
+          </Button>
+        ))}
 
       <Button block variant="light" onClick={onViewSale}>
         {RECEIVABLES_MESSAGES.viewSale}

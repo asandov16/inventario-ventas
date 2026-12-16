@@ -1065,6 +1065,9 @@ isOneToOne: false
 "update_customer":
 { Args: { "p_email"?: string,"p_id": string,"p_name": string,"p_notes"?: string,"p_phone": string,"p_whatsapp_opt_in"?: boolean,"p_zone"?: string }; Returns: Json
                            },
+"update_customer_contact":
+{ Args: { "p_id": string,"p_name": string,"p_phone": string,"p_whatsapp_opt_in": boolean }; Returns: Json
+                           },
 "update_product":
 { Args: { "p_active"?: boolean,"p_counted_stock"?: number,"p_expected_version": number,"p_min_stock": number,"p_name": string,"p_price": number,"p_product_id": string,"p_unit_cost"?: number }; Returns: Json
                            },

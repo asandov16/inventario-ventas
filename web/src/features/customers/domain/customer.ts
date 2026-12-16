@@ -9,6 +9,14 @@ export interface Customer {
   overdueColones: number;
 }
 
+/** Correcting a customer from a sale or an account (update_customer_contact). */
+export interface CustomerContactInput {
+  id: string;
+  name: string;
+  phone: string;
+  whatsappOptIn: boolean;
+}
+
 export interface NewCustomerInput {
   name: string;
   phone: string;

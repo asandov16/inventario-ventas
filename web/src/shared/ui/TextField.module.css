@@ -42,3 +42,23 @@
   color: var(--color-muted);
   font-size: 13px;
 }
+
+/*
+ * Phones draw date fields their own way: the iPhone centres the date and can collapse
+ * an empty field, and some Android versions size it to its content. Keep date fields
+ * left-aligned, full width and as tall as the other fields (phone-test finding).
+ */
+.input[type='date'] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.input[type='date']::-webkit-date-and-time-value {
+  min-height: 1.25em;
+  text-align: left;
+}

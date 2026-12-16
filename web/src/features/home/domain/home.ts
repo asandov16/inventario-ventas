@@ -31,7 +31,8 @@ export type ActivityType =
   | 'adjustment'
   | 'product_created'
   | 'customer_created'
-  | 'reminder';
+  | 'reminder'
+  | 'customer_updated';
 
 export interface ActivityEntry {
   id: number;
@@ -54,6 +55,7 @@ const ICONS: Record<ActivityType, string> = {
   product_created: '✨',
   customer_created: '👤',
   reminder: '💬',
+  customer_updated: '📝',
 };
 
 export function activityIcon(type: ActivityType): string {
@@ -69,6 +71,14 @@ export function dataText(entry: ActivityEntry, key: string): string | null {
 }
 
 /** A number from the entry's data, or null. */
+/** A list of strings from an entry's data, e.g. the fields of customer_updated. */
+export function dataList(entry: ActivityEntry, key: string): string[] {
+  const value = entry.data[key];
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
+}
+
 export function dataNumber(entry: ActivityEntry, key: string): number | null {
   const value = entry.data[key];
   return typeof value === 'number' ? value : null;

@@ -30,4 +30,12 @@ export const CUSTOMERS_MESSAGES = {
   overdueWarningTitle: (amount: string) => `Este cliente tiene ${amount} vencido`,
   overdueWarningBody: 'Puedes continuar, pero revisa su cuenta antes de darle otro plazo.',
   searchFailed: 'No se pudo buscar. Revisa tu internet.',
+
+  // Editar cliente (plan D4)
+  editButton: 'Editar cliente',
+  editTitle: 'Editar cliente',
+  saveChanges: 'Guardar cambios',
+  updated: (name: string, phone: string) => `Cliente actualizado · ${name} · ${phone}`,
+  phoneTakenBy: (name: string, phone: string) =>
+    `Ese teléfono ya es de ${name} (${phone}). Revisa el número.`,
 } as const;

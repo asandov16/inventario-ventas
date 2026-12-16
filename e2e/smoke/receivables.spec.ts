@@ -55,7 +55,20 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     // purpose: the seed's own ₡9 500 payment is minutes old and would ask first.)
     await sheet.getByRole('button', { name: /^Cuota ₡9.500$/ }).click();
     await expect(sheet.getByLabel('Monto recibido')).toHaveValue('9500');
+    // The chip in the field shows as chosen; typing another amount clears it (phone test).
+    await expect(sheet.getByRole('button', { name: /^Cuota ₡9.500$/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(sheet.getByRole('button', { name: /^Todo / })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
     await sheet.getByLabel('Monto recibido').fill('5000');
+    await expect(sheet.getByRole('button', { name: /^Cuota ₡9.500$/ })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
     await sheet.getByRole('radio', { name: 'Efectivo' }).click();
     await sheet.getByRole('button', { name: '✓ Guardar abono' }).click();
     await expect(toast(page)).toContainText(/Abono de ₡5.000 guardado · Saldo ₡14.000/);
