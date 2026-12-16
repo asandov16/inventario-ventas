@@ -24,6 +24,8 @@ const productFields = {
   name: z.string(),
   category_id: z.string(),
   category_name: z.string(),
+  supplier_id: z.string().nullable(),
+  supplier_name: z.string().nullable(),
   price: z.number().int(),
   stock: z.number().int(),
   min_stock: z.number().int(),
@@ -39,6 +41,8 @@ function toProduct(row: z.infer<typeof listRowSchema>): InventoryProduct {
     name: row.name,
     categoryId: row.category_id,
     categoryName: row.category_name,
+    supplierId: row.supplier_id,
+    supplierName: row.supplier_name,
     priceColones: row.price,
     stock: row.stock,
     minStock: row.min_stock,
@@ -51,7 +55,7 @@ export async function fetchInventory(): Promise<InventoryProduct[]> {
   const { data, error } = await supabase
     .from('v_products_status')
     .select(
-      'product_id, code, name, category_id, category_name, price, stock, min_stock, stock_status',
+      'product_id, code, name, category_id, category_name, supplier_id, supplier_name, price, stock, min_stock, stock_status',
     )
     .eq('active', true);
   if (error) throw toAppError(error);

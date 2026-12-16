@@ -12,6 +12,7 @@ export interface ExportData {
   generatedAt: string;
   businessName: string;
   customers: Row[];
+  suppliers: Row[];
   products: Row[];
   sales: Row[];
   saleItems: Row[];
@@ -87,6 +88,7 @@ function indexBy(rows: readonly Row[], key: string, value: string): Map<string, 
 export function buildBackupSheets(data: ExportData, labels: BackupLabels): BackupSheet[] {
   const customerNames = indexBy(data.customers, 'id', 'name');
   const productCodes = indexBy(data.products, 'id', 'code');
+  const supplierNames = indexBy(data.suppliers, 'id', 'name');
   const folios = new Map<string, number>();
   for (const sale of data.sales) {
     const id = text(sale, 'id');
@@ -173,6 +175,7 @@ export function buildBackupSheets(data: ExportData, labels: BackupLabels): Backu
         num(product, 'stock'),
         num(product, 'min_stock'),
         product.active === true ? v.yes : v.no,
+        supplierNames.get(text(product, 'supplier_id') ?? '') ?? null,
       ]),
     },
     {

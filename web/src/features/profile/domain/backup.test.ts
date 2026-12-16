@@ -18,7 +18,7 @@ const labels: BackupLabels = {
     installments: Array.from({ length: 4 }, (_, i) => `i${String(i)}`),
     payments: Array.from({ length: 4 }, (_, i) => `p${String(i)}`),
     customers: Array.from({ length: 7 }, (_, i) => `c${String(i)}`),
-    inventory: Array.from({ length: 7 }, (_, i) => `n${String(i)}`),
+    inventory: Array.from({ length: 8 }, (_, i) => `n${String(i)}`),
     movements: Array.from({ length: 7 }, (_, i) => `m${String(i)}`),
   },
   values: {
@@ -38,6 +38,7 @@ const data: ExportData = {
   customers: [
     { id: 'c1', name: 'Tamara Odio', phone_e164: '+50612300001', whatsapp_opt_in: false },
   ],
+  suppliers: [{ id: 's1', name: 'Proveedor Uno' }],
   products: [
     {
       id: 'p1',
@@ -48,6 +49,7 @@ const data: ExportData = {
       stock: 16,
       min_stock: 6,
       active: true,
+      supplier_id: 's1',
     },
   ],
   sales: [
@@ -119,6 +121,10 @@ describe('buildBackupSheets (F7-T09)', () => {
     expect(lines?.rows[0]?.slice(0, 2)).toEqual([1001, 'BIS-001']);
     expect(payments?.rows[0]?.[2]).toBe('Abono');
     expect(movements?.rows[0]?.slice(1, 3)).toEqual(['BIS-001', 'Venta']);
+  });
+
+  it('names the supplier of each product', () => {
+    expect(sheets[5]?.rows[0]?.[7]).toBe('Proveedor Uno');
   });
 
   it('keeps money as numbers', () => {

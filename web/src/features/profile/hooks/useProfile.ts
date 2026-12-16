@@ -12,6 +12,7 @@ import {
   changePassword,
   fetchAllCategories,
   fetchAllPaymentMethods,
+  fetchAllSuppliers,
   fetchExportData,
   fetchLegacySummary,
   fetchMySales,
@@ -19,6 +20,7 @@ import {
   registerLegacyBalance,
   saveCategory,
   savePaymentMethod,
+  saveSupplier,
   updateBusinessName,
   type CategoryInput,
   type PaymentMethodInput,
@@ -75,6 +77,14 @@ export function useAllPaymentMethods(enabled: boolean) {
   });
 }
 
+export function useAllSuppliers(enabled: boolean) {
+  return useQuery({
+    queryKey: [...queryKeys.suppliers(), 'all'],
+    queryFn: fetchAllSuppliers,
+    enabled,
+  });
+}
+
 export function useUsers(enabled: boolean) {
   return useQuery({ queryKey: ['users', 'all'], queryFn: fetchUsers, enabled });
 }
@@ -108,6 +118,22 @@ export function useSaveCategory() {
   });
   const save = useCallback(
     async (input: CategoryInput, message: string): Promise<SaveOutcome> => {
+      const result = await submit(input);
+      if (result.ok) showToast('ok', message);
+      return toOutcome(result);
+    },
+    [submit],
+  );
+  return { save, isPending };
+}
+
+export function useSaveSupplier() {
+  const { submit, isPending } = useRpcMutation({
+    rpc: (input: PaymentMethodInput) => saveSupplier(input),
+    invalidates: [queryKeys.suppliers(), queryKeys.products()],
+  });
+  const save = useCallback(
+    async (input: PaymentMethodInput, message: string): Promise<SaveOutcome> => {
       const result = await submit(input);
       if (result.ok) showToast('ok', message);
       return toOutcome(result);

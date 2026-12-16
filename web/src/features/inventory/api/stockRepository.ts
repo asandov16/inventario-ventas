@@ -5,7 +5,7 @@ import { callRpc } from '@/shared/api/rpc';
 import { supabase } from '@/shared/api/supabaseClient';
 import type { RpcCallContext } from '@/shared/api/useRpcMutation';
 
-import type { Category } from '../domain/inventory';
+import type { Category, Supplier } from '../domain/inventory';
 import type {
   NewProductInput,
   RestockInput,
@@ -100,6 +100,7 @@ export async function createProduct(
     // because the SQL parameter has no default.
     p_unit_cost: input.unitCostColones as unknown as number,
     p_confirm_similar: input.confirmSimilar,
+    ...(input.supplierId ? { p_supplier_id: input.supplierId } : {}),
   });
   return createResponseSchema.parse(response);
 }
@@ -124,6 +125,13 @@ export async function updateProduct(input: UpdateProductInput): Promise<UpdatePr
     ...(input.unitCostColones !== null ? { p_unit_cost: input.unitCostColones } : {}),
     ...(input.countedStock !== null ? { p_counted_stock: input.countedStock } : {}),
     ...(input.active !== null ? { p_active: input.active } : {}),
+    // Sent only when the supplier changed; null clears it (p_set_supplier says so).
+    ...(input.supplierChange
+      ? {
+          p_supplier_id: input.supplierChange.supplierId as unknown as string,
+          p_set_supplier: true,
+        }
+      : {}),
   });
   return updateResponseSchema.parse(response);
 }
@@ -176,6 +184,17 @@ const categoryRowSchema = z.object({ id: z.string(), name: z.string() });
 export async function fetchCategories(): Promise<Category[]> {
   const { data, error } = await supabase
     .from('v_categories')
+    .select('id, name')
+    .eq('active', true)
+    .order('sort');
+  if (error) throw toAppError(error);
+  return z.array(categoryRowSchema).parse(data);
+}
+
+/** Active suppliers in their configured order, to assign one to a product. */
+export async function fetchSuppliers(): Promise<Supplier[]> {
+  const { data, error } = await supabase
+    .from('v_suppliers')
     .select('id, name')
     .eq('active', true)
     .order('sort');

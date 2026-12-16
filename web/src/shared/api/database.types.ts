@@ -397,14 +397,14 @@ isOneToOne: false
                   ]
                 },"products": {
                   Row: {
-                    "active": boolean,"business_id": string,"category_id": string,"code": string,"created_at": string,"id": string,"idempotency_key": string | null,"min_stock": number,"name": string,"price": number,"stock": number,"updated_at": string,"version": number
+                    "active": boolean,"business_id": string,"category_id": string,"code": string,"created_at": string,"id": string,"idempotency_key": string | null,"min_stock": number,"name": string,"price": number,"stock": number,"supplier_id": string | null,"updated_at": string,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"business_id": string,"category_id": string,"code": string,"created_at"?: string,"id"?: string,"idempotency_key"?: string | null,"min_stock"?: number,"name": string,"price": number,"stock"?: number,"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"business_id": string,"category_id": string,"code": string,"created_at"?: string,"id"?: string,"idempotency_key"?: string | null,"min_stock"?: number,"name": string,"price": number,"stock"?: number,"supplier_id"?: string | null,"updated_at"?: string,"version"?: number
                   }
                   Update: {
-                    "active"?: boolean,"business_id"?: string,"category_id"?: string,"code"?: string,"created_at"?: string,"id"?: string,"idempotency_key"?: string | null,"min_stock"?: number,"name"?: string,"price"?: number,"stock"?: number,"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"business_id"?: string,"category_id"?: string,"code"?: string,"created_at"?: string,"id"?: string,"idempotency_key"?: string | null,"min_stock"?: number,"name"?: string,"price"?: number,"stock"?: number,"supplier_id"?: string | null,"updated_at"?: string,"version"?: number
                   }
                   Relationships: [
                     {
@@ -424,6 +424,18 @@ isOneToOne: false
       columns: ["category_id"]
 isOneToOne: false
       referencedRelation: "v_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_supplier_id_fkey"
+      columns: ["supplier_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_supplier_id_fkey"
+      columns: ["supplier_id"]
+isOneToOne: false
+      referencedRelation: "v_suppliers"
       referencedColumns: ["id"]
     }
                   ]
@@ -711,6 +723,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"suppliers": {
+                  Row: {
+                    "active": boolean,"business_id": string,"created_at": string,"id": string,"name": string,"sort": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"business_id": string,"created_at"?: string,"id"?: string,"name": string,"sort"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"business_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"sort"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "suppliers_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -842,7 +874,7 @@ isOneToOne: false
                   ]
                 },"v_products_status": {
                   Row: {
-                    "active": boolean,"business_id": string,"category_id": string,"category_name": string,"code": string,"min_stock": number,"name": string,"price": number,"product_id": string,"stock": number,"stock_status": string | null,"units_sold": number | null,"version": number
+                    "active": boolean,"business_id": string,"category_id": string,"category_name": string,"code": string,"min_stock": number,"name": string,"price": number,"product_id": string,"stock": number,"stock_status": string | null,"supplier_id": string | null,"supplier_name": string | null,"units_sold": number | null,"version": number
                   }
                   ComputedFields: never
                   Relationships: [
@@ -863,6 +895,18 @@ isOneToOne: false
       columns: ["category_id"]
 isOneToOne: false
       referencedRelation: "v_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_supplier_id_fkey"
+      columns: ["supplier_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_supplier_id_fkey"
+      columns: ["supplier_id"]
+isOneToOne: false
+      referencedRelation: "v_suppliers"
       referencedColumns: ["id"]
     }
                   ]
@@ -982,6 +1026,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"v_suppliers": {
+                  Row: {
+                    "active": boolean,"business_id": string,"id": string,"name": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "active"?: boolean | null,"business_id"?: string | null,"id"?: string | null,"name"?: string | null,"sort"?: number | null
+                         }
+                        Update: {
+                           "active"?: boolean | null,"business_id"?: string | null,"id"?: string | null,"name"?: string | null,"sort"?: number | null
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "suppliers_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"v_users": {
                   Row: {
                     "active": boolean,"business_id": string,"created_at": string,"full_name": string,"phone_e164": string | null,"role_code": string,"role_name": string,"user_id": string
@@ -1003,7 +1067,7 @@ isOneToOne: false
 { Args: { "p_email"?: string,"p_id"?: string,"p_name": string,"p_notes"?: string,"p_phone": string,"p_whatsapp_opt_in"?: boolean,"p_zone"?: string }; Returns: Json
                            },
 "create_product":
-{ Args: { "p_category_id": string,"p_confirm_similar"?: boolean,"p_id"?: string,"p_idempotency_key": string,"p_initial_qty": number,"p_min_stock": number,"p_name": string,"p_price": number,"p_unit_cost": number }; Returns: Json
+{ Args: { "p_category_id": string,"p_confirm_similar"?: boolean,"p_id"?: string,"p_idempotency_key": string,"p_initial_qty": number,"p_min_stock": number,"p_name": string,"p_price": number,"p_supplier_id"?: string,"p_unit_cost": number }; Returns: Json
                            },
 "export_data":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1056,6 +1120,9 @@ isOneToOne: false
 "save_payment_method":
 { Args: { "p_active"?: boolean,"p_id"?: string,"p_name": string,"p_sort"?: number }; Returns: Json
                            },
+"save_supplier":
+{ Args: { "p_active"?: boolean,"p_id"?: string,"p_name": string,"p_sort"?: number }; Returns: Json
+                           },
 "search_customers":
 { Args: { "p_limit"?: number,"p_query": string }; Returns: Json
                            },
@@ -1069,7 +1136,7 @@ isOneToOne: false
 { Args: { "p_id": string,"p_name": string,"p_phone": string,"p_whatsapp_opt_in": boolean }; Returns: Json
                            },
 "update_product":
-{ Args: { "p_active"?: boolean,"p_counted_stock"?: number,"p_expected_version": number,"p_min_stock": number,"p_name": string,"p_price": number,"p_product_id": string,"p_unit_cost"?: number }; Returns: Json
+{ Args: { "p_active"?: boolean,"p_counted_stock"?: number,"p_expected_version": number,"p_min_stock": number,"p_name": string,"p_price": number,"p_product_id": string,"p_set_supplier"?: boolean,"p_supplier_id"?: string,"p_unit_cost"?: number }; Returns: Json
                            },
 "void_sale":
 { Args: { "p_reason": string,"p_sale_id": string }; Returns: Json

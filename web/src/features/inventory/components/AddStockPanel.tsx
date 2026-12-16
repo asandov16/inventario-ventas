@@ -25,6 +25,7 @@ import {
 import { INVENTORY_MESSAGES } from '../messages.es';
 import { countError, moneyError, priceError, quantityError } from './fieldErrors';
 import styles from './Inventory.module.css';
+import { SupplierChoice } from './SupplierChoice';
 import { QuantityField } from './QuantityField';
 
 type Mode = 'existing' | 'new';
@@ -40,6 +41,7 @@ const EMPTY_RESTOCK: RestockDraft = { productId: null, qtyText: '1', costText: '
 const EMPTY_PRODUCT: NewProductDraft = {
   name: '',
   categoryId: null,
+  supplierId: null,
   priceText: '',
   minStockText: '3',
   qtyText: '1',
@@ -277,6 +279,13 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
                 {INVENTORY_MESSAGES.errors.category}
               </p>
             )}
+            <SupplierChoice
+              value={productDraft.supplierId}
+              onChange={(supplierId) => {
+                setProductDraft({ ...productDraft, supplierId });
+                edited();
+              }}
+            />
             <div className={styles.two}>
               <TextField
                 label={INVENTORY_MESSAGES.salePrice}

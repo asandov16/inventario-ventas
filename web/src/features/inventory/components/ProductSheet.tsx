@@ -143,7 +143,12 @@ function ProductBody({ product, onDirtyChange, onClose, onRestock }: ProductBody
       ) : (
         <>
           <p className={styles.details}>
-            {INVENTORY_MESSAGES.details(product.categoryName, product.code, product.minStock)}
+            {INVENTORY_MESSAGES.details(
+              product.categoryName,
+              product.code,
+              product.minStock,
+              product.supplierName,
+            )}
           </p>
           {product.unitCostColones !== null && (
             <p className={styles.details}>

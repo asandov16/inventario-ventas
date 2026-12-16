@@ -10,6 +10,9 @@ export interface InventoryProduct {
   name: string;
   categoryId: string;
   categoryName: string;
+  /** Who supplies it (a brand or distributor); null when not recorded. */
+  supplierId: string | null;
+  supplierName: string | null;
   priceColones: number;
   stock: number;
   minStock: number;
@@ -58,7 +61,13 @@ export interface Category {
   name: string;
 }
 
-/** Products matching the search (name or code), category and "Stock bajo", by category then name. */
+/** A supplier a product can be assigned to (active ones only). */
+export interface Supplier {
+  id: string;
+  name: string;
+}
+
+/** Products matching the search (name, code or supplier), category and "Stock bajo", by category then name. */
 export function filterInventory(
   products: readonly InventoryProduct[],
   { query, categoryId, lowOnly }: InventoryFilter,
@@ -71,7 +80,9 @@ export function filterInventory(
         (!lowOnly || product.stockStatus !== 'ok') &&
         (needle === '' ||
           normalizeSearch(product.name).includes(needle) ||
-          normalizeSearch(product.code).includes(needle)),
+          normalizeSearch(product.code).includes(needle) ||
+          (product.supplierName !== null &&
+            normalizeSearch(product.supplierName).includes(needle))),
     )
     .sort(
       (a, b) =>

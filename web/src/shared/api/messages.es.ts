@@ -41,6 +41,8 @@ export const BUSINESS_ERROR_MESSAGES: Record<string, (detail: Detail) => string>
   description_required: () => 'Escribe una descripción.',
   invalid_phone: () => 'El teléfono debe tener 8 números.',
   invalid_name: () => 'Escribe el nombre completo.',
+  supplier_not_found: () =>
+    'Ese proveedor ya no está en la lista. Elige otro o déjalo sin proveedor.',
   invalid_price: () => 'Escribe un precio mayor a ₡0.',
   invalid_quantity: () => 'Escribe una cantidad válida.',
   category_required: () => 'Elige una categoría.',

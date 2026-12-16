@@ -53,6 +53,16 @@ export async function fetchAllCategories(): Promise<CatalogItem[]> {
   return z.array(catalogRowSchema).parse(data);
 }
 
+/** All suppliers, active or not (v_suppliers). */
+export async function fetchAllSuppliers(): Promise<CatalogItem[]> {
+  const { data, error } = await supabase
+    .from('v_suppliers')
+    .select('id, name, active, sort')
+    .order('sort');
+  if (error) throw toAppError(error);
+  return z.array(catalogRowSchema).parse(data);
+}
+
 /** All payment methods, active or not (v_payment_methods). */
 export async function fetchAllPaymentMethods(): Promise<CatalogItem[]> {
   const { data, error } = await supabase
@@ -93,6 +103,16 @@ export interface PaymentMethodInput {
   id: string | null;
   name: string;
   active: boolean;
+}
+
+export async function saveSupplier(input: PaymentMethodInput) {
+  return okSchema.parse(
+    await callRpc('save_supplier', {
+      p_name: input.name.trim(),
+      p_active: input.active,
+      ...(input.id ? { p_id: input.id } : {}),
+    }),
+  );
 }
 
 export async function savePaymentMethod(input: PaymentMethodInput) {
@@ -144,6 +164,8 @@ const exportSchema = z.object({
   generated_at: z.string(),
   business: z.object({ name: z.string() }),
   customers: rowsSchema,
+  // Older databases (before suppliers) send none.
+  suppliers: rowsSchema.default([]),
   products: rowsSchema,
   sales: rowsSchema,
   sale_items: rowsSchema,
@@ -159,6 +181,7 @@ export async function fetchExportData(): Promise<ExportData> {
     generatedAt: data.generated_at,
     businessName: data.business.name,
     customers: data.customers,
+    suppliers: data.suppliers,
     products: data.products,
     sales: data.sales,
     saleItems: data.sale_items,

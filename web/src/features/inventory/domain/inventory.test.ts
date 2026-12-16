@@ -9,6 +9,8 @@ function product(overrides: Partial<InventoryProduct>): InventoryProduct {
     name: 'Rosa Imperial',
     categoryId: 'per',
     categoryName: 'Perfumes',
+    supplierId: null,
+    supplierName: null,
     priceColones: 38000,
     stock: 6,
     minStock: 3,

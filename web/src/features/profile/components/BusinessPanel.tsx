@@ -9,8 +9,10 @@ import { isValidCatalogName } from '../domain/profile';
 import {
   useAllCategories,
   useAllPaymentMethods,
+  useAllSuppliers,
   useSaveCategory,
   useSavePaymentMethod,
+  useSaveSupplier,
   useUpdateBusinessName,
 } from '../hooks/useProfile';
 import { PROFILE_MESSAGES } from '../messages.es';
@@ -23,17 +25,20 @@ export function BusinessPanel() {
   const paymentMethods = useAllPaymentMethods(true);
   const saveCategory = useSaveCategory();
   const savePaymentMethod = useSavePaymentMethod();
+  const suppliers = useAllSuppliers(true);
+  const saveSupplier = useSaveSupplier();
 
   return (
     <>
       <BusinessNameForm />
-      {categories.isPending || paymentMethods.isPending ? (
+      {categories.isPending || paymentMethods.isPending || suppliers.isPending ? (
         <Loading />
-      ) : categories.isError || paymentMethods.isError ? (
+      ) : categories.isError || paymentMethods.isError || suppliers.isError ? (
         <ErrorState
           onRetry={() => {
             void categories.refetch();
             void paymentMethods.refetch();
+            void suppliers.refetch();
           }}
         />
       ) : (
@@ -59,6 +64,17 @@ export function BusinessPanel() {
             isPending={savePaymentMethod.isPending}
             onSave={(change, message) => savePaymentMethod.save(change, message)}
             addedMessage={PROFILE_MESSAGES.methodAdded}
+          />
+          <CatalogEditor
+            title={PROFILE_MESSAGES.suppliersTitle}
+            hint={PROFILE_MESSAGES.suppliersHint}
+            items={suppliers.data}
+            withPrefix={false}
+            addLabel={PROFILE_MESSAGES.addSupplier}
+            inactiveLabel={PROFILE_MESSAGES.inactiveMethod}
+            isPending={saveSupplier.isPending}
+            onSave={(change, message) => saveSupplier.save(change, message)}
+            addedMessage={PROFILE_MESSAGES.supplierAdded}
           />
         </>
       )}

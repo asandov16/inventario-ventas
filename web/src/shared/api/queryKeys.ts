@@ -12,6 +12,7 @@ export const queryKeys = {
   recentRestocks: () => ['products', 'recent-restocks'] as const,
   categories: () => ['categories'] as const,
   paymentMethods: () => ['payment-methods'] as const,
+  suppliers: () => ['suppliers'] as const,
   customers: (query: string) => ['customers', query] as const,
   sales: () => ['sales'] as const,
   sale: (saleId: string) => ['sale', saleId] as const,

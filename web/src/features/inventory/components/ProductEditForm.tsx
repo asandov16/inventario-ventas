@@ -12,6 +12,7 @@ import { useUpdateProduct } from '../hooks/useStockWrites';
 import { INVENTORY_MESSAGES } from '../messages.es';
 import { countError, moneyError, priceError } from './fieldErrors';
 import styles from './Inventory.module.css';
+import { SupplierChoice } from './SupplierChoice';
 
 interface ProductEditFormProps {
   product: ProductDetail;
@@ -101,6 +102,7 @@ export function ProductEditForm({
       unitCostColones: null,
       countedStock: null,
       active: false,
+      supplierChange: null,
     });
   }
 
@@ -120,6 +122,17 @@ export function ProductEditForm({
         error={issues.name ? INVENTORY_MESSAGES.errors.name : null}
         onChange={(event) => {
           setDraft({ ...draft, name: event.target.value });
+        }}
+      />
+      <SupplierChoice
+        value={draft.supplierId}
+        current={
+          product.supplierId && product.supplierName
+            ? { id: product.supplierId, name: product.supplierName }
+            : null
+        }
+        onChange={(supplierId) => {
+          setDraft({ ...draft, supplierId });
         }}
       />
       <div className={styles.two}>
