@@ -28,6 +28,8 @@ Etapas 0 a 3 completas y probadas en un celular (20 nov 2026). En curso: Etapa 4
 | [Agregar personas](docs/runbooks/crear-usuario.md)               | Dar acceso, cambiar el rol o desactivar a alguien   |
 | [Proyecto pausado](docs/runbooks/proyecto-pausado.md)            | Evitar y resolver la pausa de Supabase Free         |
 | [Respaldos](docs/runbooks/restaurar-respaldo.md)                 | Respaldos nocturnos, qué hacer si fallan, restaurar |
+| [Publicar](docs/runbooks/release.md)                             | Llevar una versión aprobada a producción            |
+| [Volver atrás](docs/runbooks/rollback.md)                        | Qué hacer si una versión publicada falla            |
 
 ## Cómo levantar el proyecto
 

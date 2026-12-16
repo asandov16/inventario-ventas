@@ -4,7 +4,7 @@ name: staging
 # - Pull requests from this repository get a preview of the app at https://pr-<n>.inv-web-326.pages.dev
 # - Every merge to main applies new migrations to inv-staging and publishes https://staging.inv-web-326.pages.dev
 # (Cloudflare assigned the subdomain inv-web-326; deploy-pages.sh reads the real address.)
-# Production deploys arrive in Stage 4 with their own reviewed environment.
+# Production deploys only from a tag, after approval (release.yml, ADR-043).
 
 on:
   pull_request:
@@ -128,3 +128,10 @@ jobs:
         env:
           STAGING_URL: ${{ steps.deploy.outputs.url }}
         run: echo "Staging app ${STAGING_URL}" >> "$GITHUB_STEP_SUMMARY"
+      # Read-only: no sign-in, no writes (ADR-043).
+      - name: Read-only smoke test of staging
+        env:
+          STAGING_URL: ${{ steps.deploy.outputs.url }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: bash scripts/smoke.sh "$STAGING_URL" web/dist "$VITE_SUPABASE_URL" "$VITE_SUPABASE_ANON_KEY"

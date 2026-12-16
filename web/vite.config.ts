@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 
 import react from '@vitejs/plugin-react';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // Generic installed-app name (D-19). Overridable per environment through VITE_APP_NAME.
@@ -21,15 +21,73 @@ function assertBareSupabaseUrl(url: string | undefined) {
   }
 }
 
+/**
+ * Security headers (F8-T10). The only other origin the app talks to is this build's
+ * Supabase project (HTTPS and its Realtime WebSocket); everything else is the site itself.
+ */
+function securityHeaders(supabaseUrl: string | undefined): Record<string, string> {
+  const supabase = supabaseUrl ? new URL(supabaseUrl).origin : null;
+  const realtime = supabase?.replace(/^http/, 'ws') ?? null;
+  const connect = ["'self'", supabase, realtime].filter(Boolean).join(' ');
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    `connect-src ${connect}`,
+    "manifest-src 'self'",
+    "worker-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+  return {
+    'Content-Security-Policy': csp,
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  };
+}
+
+/**
+ * Writes dist/_headers for Cloudflare Pages: the security headers on every path, long
+ * caching for hashed assets, and no caching for the service worker so updates arrive.
+ */
+function pagesHeadersFile(headers: Record<string, string>): Plugin {
+  const lines = [
+    '/*',
+    ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`),
+    '/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '/sw.js',
+    '  Cache-Control: no-cache',
+    '',
+  ];
+  return {
+    name: 'pages-headers-file',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: lines.join('\n') });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, 'VITE_');
   assertBareSupabaseUrl(env.VITE_SUPABASE_URL);
   const appName = env.VITE_APP_NAME ?? DEFAULT_APP_NAME;
   process.env.VITE_APP_NAME = appName;
+  const headers = securityHeaders(env.VITE_SUPABASE_URL);
 
   return {
+    // `vite preview` (the E2E server) sends the same headers, so every test runs under the CSP.
+    preview: { headers },
     plugins: [
       react(),
+      pagesHeadersFile(headers),
       // Installable app (F3-T09, RF-UX-11/12): manifest, provisional icons and a
       // cached shell. The new-version prompt lives in app/UpdatePrompt.tsx.
       VitePWA({
