@@ -4,7 +4,13 @@ import { toAppError } from '@/shared/api/errors';
 import { callRpc } from '@/shared/api/rpc';
 import { supabase } from '@/shared/api/supabaseClient';
 
-import type { ActivityEntry, Analytics, DashboardSummary, HomeAlert } from '../domain/home';
+import type {
+  ActivityEntry,
+  ActivityType,
+  Analytics,
+  DashboardSummary,
+  HomeAlert,
+} from '../domain/home';
 
 const money = z.number().int();
 
@@ -27,20 +33,28 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
   };
 }
 
+const ACTIVITY_TYPES = [
+  'sale',
+  'legacy_balance',
+  'payment',
+  'void',
+  'restock',
+  'adjustment',
+  'product_created',
+  'customer_created',
+  'reminder',
+  'customer_updated',
+] as const satisfies readonly ActivityType[];
+
+function isKnownType(type: string): type is ActivityType {
+  return (ACTIVITY_TYPES as readonly string[]).includes(type);
+}
+
 const activitySchema = z
   .object({
     id: z.number().int(),
-    type: z.enum([
-      'sale',
-      'legacy_balance',
-      'payment',
-      'void',
-      'restock',
-      'adjustment',
-      'product_created',
-      'customer_created',
-      'reminder',
-    ]),
+    // A type this version does not know (from a newer database) is skipped, not fatal.
+    type: z.string(),
     entity: z.enum(['sale', 'product', 'customer']),
     entity_id: z.string(),
     amount: money.nullable(),
@@ -48,16 +62,19 @@ const activitySchema = z
     actor_name: z.string().nullable(),
     created_at: z.string(),
   })
-  .transform((row): ActivityEntry => ({
-    id: row.id,
-    type: row.type,
-    entity: row.entity,
-    entityId: row.entity_id,
-    amountColones: row.amount,
-    data: row.data,
-    actorName: row.actor_name,
-    createdAt: row.created_at,
-  }));
+  .transform((row): ActivityEntry | null => {
+    if (!isKnownType(row.type)) return null;
+    return {
+      id: row.id,
+      type: row.type,
+      entity: row.entity,
+      entityId: row.entity_id,
+      amountColones: row.amount,
+      data: row.data,
+      actorName: row.actor_name,
+      createdAt: row.created_at,
+    };
+  });
 
 export const ACTIVITY_PAGE_SIZE = 30;
 
@@ -77,7 +94,10 @@ export async function fetchActivityPage(beforeId: number | null): Promise<Activi
     .limit(ACTIVITY_PAGE_SIZE + 1);
   if (error) throw toAppError(error);
   const rows = z.array(activitySchema).parse(data);
-  return { entries: rows.slice(0, ACTIVITY_PAGE_SIZE), hasMore: rows.length > ACTIVITY_PAGE_SIZE };
+  const entries = rows
+    .slice(0, ACTIVITY_PAGE_SIZE)
+    .filter((entry): entry is ActivityEntry => entry !== null);
+  return { entries, hasMore: rows.length > ACTIVITY_PAGE_SIZE };
 }
 
 const alertSchema = z

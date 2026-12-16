@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/Button';
 import { Empty } from '@/shared/ui/Empty';
 import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 
-import { activityIcon, dataNumber, dataText, type ActivityEntry } from '../domain/home';
+import { activityIcon, dataList, dataNumber, dataText, type ActivityEntry } from '../domain/home';
 import { useActivity } from '../hooks/useHome';
 import { HOME_MESSAGES } from '../messages.es';
 import styles from './Home.module.css';
@@ -36,6 +36,11 @@ function describe(entry: ActivityEntry): string {
       return t.customer_created(text('customer_name'));
     case 'reminder':
       return t.reminder(text('customer_name'), text('folio'));
+    case 'customer_updated':
+      return t.customer_updated(
+        text('customer_name'),
+        dataList(entry, 'fields').map((field) => HOME_MESSAGES.customerFields[field] ?? field),
+      );
   }
 }
 

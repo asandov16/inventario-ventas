@@ -146,6 +146,16 @@ test.describe('Narrow phones (360 px): no field sticks out', () => {
     const profile = await openData(page);
     await expect(profile.getByLabel('Total de la compra')).toBeVisible();
     await expectNoOverflow(page, profile);
+    // Date fields line up with the text fields: same left edge, width and height.
+    const reference = await profile.getByLabel('Qué se llevó').boundingBox();
+    for (const label of ['Fecha de la compra', 'Primera cuota vence el']) {
+      const box = await profile.getByLabel(label).boundingBox();
+      expect(box && reference, label).toBeTruthy();
+      if (!box || !reference) continue;
+      expect(Math.abs(box.x - reference.x), `${label}: left edge`).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.width - reference.width), `${label}: width`).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.height - reference.height), `${label}: height`).toBeLessThanOrEqual(2);
+    }
     await profile.getByRole('tab', { name: 'Negocio' }).click();
     await expect(profile.getByText('Categorías')).toBeVisible();
     await expectNoOverflow(page, profile);

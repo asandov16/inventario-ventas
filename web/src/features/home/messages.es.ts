@@ -33,7 +33,15 @@ export const HOME_MESSAGES = {
     customer_created: (customer: string) => `Cliente nuevo: ${customer}`,
     reminder: (customer: string, folio: string) =>
       `Recordatorio enviado a ${customer} · venta #${folio}`,
+    customer_updated: (customer: string, fields: string[]) =>
+      fields.length > 0
+        ? `Datos de ${customer} corregidos: ${fields.join(', ')}`
+        : `Datos de ${customer} corregidos`,
   },
+  customerFields: { name: 'nombre', phone: 'teléfono', whatsapp: 'WhatsApp' } as Record<
+    string,
+    string
+  >,
 
   // Estado (F7-T03)
   statusEmptyTitle: '✅ Todo en orden',

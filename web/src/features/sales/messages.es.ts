@@ -130,4 +130,5 @@ export const SALES_MESSAGES = {
   voiding: 'Anulando…',
   voided: (folio: number, units: number) =>
     `Venta #${String(folio)} anulada · ${String(units)} ${units === 1 ? 'producto regresó' : 'productos regresaron'} al inventario`,
+  editCustomer: '✏️ Editar cliente',
 } as const;

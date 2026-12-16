@@ -105,6 +105,8 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
             key={option.key}
             type="button"
             className={styles.quickButton}
+            // The chip whose amount is in the field shows as chosen; typing another amount clears it.
+            aria-pressed={review.amountColones === option.amount}
             onClick={() => {
               setAmountText(String(option.amount));
               setShowError(false);

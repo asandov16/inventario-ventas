@@ -4,7 +4,7 @@ import { callRpc, type RpcResponse } from '@/shared/api/rpc';
 import type { RpcCallContext } from '@/shared/api/useRpcMutation';
 import { toE164 } from '@/shared/domain/phone';
 
-import type { Customer, NewCustomerInput } from '../domain/customer';
+import type { Customer, CustomerContactInput, NewCustomerInput } from '../domain/customer';
 
 const customerSchema = z
   .object({
@@ -58,4 +58,31 @@ export async function createCustomer(
     p_whatsapp_opt_in: input.whatsappOptIn,
   });
   return createResponseSchema.parse(response);
+}
+
+const updateResponseSchema = z.object({
+  status: z.enum(['ok', 'exists']),
+  customer: customerSchema,
+});
+
+export interface UpdateCustomerContactResponse extends RpcResponse {
+  status: 'ok' | 'exists';
+  customer: Customer;
+}
+
+/**
+ * Corrects name, phone and WhatsApp consent only (update_customer_contact); email,
+ * zone and notes are never touched. `exists` means another customer has that phone
+ * (RN-01) and nothing was changed.
+ */
+export async function updateCustomerContact(
+  input: CustomerContactInput,
+): Promise<UpdateCustomerContactResponse> {
+  const response = await callRpc('update_customer_contact', {
+    p_id: input.id,
+    p_name: input.name.trim(),
+    p_phone: toE164(input.phone) ?? input.phone,
+    p_whatsapp_opt_in: input.whatsappOptIn,
+  });
+  return updateResponseSchema.parse(response);
 }

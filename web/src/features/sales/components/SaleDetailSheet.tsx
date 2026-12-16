@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
+
+import { EditCustomerForm } from '@/features/customers';
 
 import { formatDayLabel, formatShortDate, formatTime } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
@@ -88,6 +91,8 @@ interface SaleBodyProps {
 function SaleBody({ sale, justRegistered, onClose, onOpenSale, onOpenAccount }: SaleBodyProps) {
   const canVoid = usePermission('sales.void');
   const canCollect = usePermission('payments.create');
+  const canEditCustomer = usePermission('customers.edit');
+  const [isEditingCustomer, setIsEditingCustomer] = useState(false);
   const isInstallments = sale.type === 'installments';
   const isLegacy = sale.source === 'legacy_import';
   const firstInstallment = sale.installments[0];
@@ -141,6 +146,25 @@ function SaleBody({ sale, justRegistered, onClose, onOpenSale, onOpenAccount }: 
             paymentMethodName={sale.paymentMethodName}
           />
         </div>
+        {canEditCustomer &&
+          (isEditingCustomer ? (
+            <EditCustomerForm
+              customer={sale.customer}
+              onDone={() => {
+                setIsEditingCustomer(false);
+              }}
+            />
+          ) : (
+            <Button
+              variant="light"
+              className={styles.editCustomer}
+              onClick={() => {
+                setIsEditingCustomer(true);
+              }}
+            >
+              {SALES_MESSAGES.editCustomer}
+            </Button>
+          ))}
       </div>
 
       <ul className={styles.lines}>
