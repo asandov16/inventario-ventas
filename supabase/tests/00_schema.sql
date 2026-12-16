@@ -4,11 +4,11 @@ select plan(10);
 
 select tables_are('public', array[
     'businesses', 'permissions', 'roles', 'role_permissions', 'profiles',
-    'categories', 'payment_methods', 'customers',
+    'categories', 'payment_methods', 'suppliers', 'customers',
     'products', 'product_costs', 'inventory_movements', 'inventory_movement_costs',
     'sales', 'sale_items', 'sale_item_costs', 'installments', 'payments',
     'notification_outbox', 'reminders', 'activity_log'
-], 'public schema has exactly the 20 application tables');
+], 'public schema has exactly the 21 application tables');
 
 select is(
     (select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity),

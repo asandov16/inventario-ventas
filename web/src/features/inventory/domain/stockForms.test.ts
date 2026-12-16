@@ -51,6 +51,7 @@ describe('reviewNewProduct (CU-10)', () => {
   const draft = {
     name: '  Perfume   Jazmín 50 ml ',
     categoryId: 'per',
+    supplierId: 's1',
     priceText: '24 000',
     minStockText: '3',
     qtyText: '12',
@@ -61,6 +62,7 @@ describe('reviewNewProduct (CU-10)', () => {
     expect(reviewNewProduct(draft).input).toEqual({
       name: 'Perfume Jazmín 50 ml',
       categoryId: 'per',
+      supplierId: 's1',
       priceColones: 24000,
       minStock: 3,
       initialQty: 12,
@@ -72,6 +74,7 @@ describe('reviewNewProduct (CU-10)', () => {
     const { issues, input } = reviewNewProduct({
       name: ' ',
       categoryId: null,
+      supplierId: null,
       priceText: '₡0',
       minStockText: '',
       qtyText: '',
@@ -98,6 +101,7 @@ describe('reviewProductEdit (CU-11)', () => {
     id: 'p',
     version: 4,
     name: 'Collar perla cultivada',
+    supplierId: 's1',
     priceColones: 14500,
     minStock: 3,
     stock: 5,
@@ -117,6 +121,20 @@ describe('reviewProductEdit (CU-11)', () => {
       countedStock: 4,
       unitCostColones: null,
       active: null,
+    });
+  });
+
+  it('sends the supplier only when it changed, and null clears it', () => {
+    expect(
+      reviewProductEdit(product, { ...unchanged, minStockText: '2' }).input?.supplierChange,
+    ).toBeNull();
+    const changed = reviewProductEdit(product, { ...unchanged, supplierId: 's2' });
+    expect(changed.isDirty).toBe(true);
+    expect(changed.input?.supplierChange).toEqual({ supplierId: 's2' });
+    expect(
+      reviewProductEdit(product, { ...unchanged, supplierId: null }).input?.supplierChange,
+    ).toEqual({
+      supplierId: null,
     });
   });
 

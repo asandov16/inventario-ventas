@@ -26,8 +26,13 @@ export const INVENTORY_MESSAGES = {
   inStock: 'En stock',
   price: 'Precio',
   sold: 'Vendidos',
-  details: (category: string, code: string, minStock: number) =>
-    `Categoría: ${category} · Código ${code} · Mínimo ${String(minStock)}`,
+  details: (category: string, code: string, minStock: number, supplier: string | null) =>
+    [
+      `Categoría: ${category}`,
+      ...(supplier ? [`Proveedor: ${supplier}`] : []),
+      `Código ${code}`,
+      `Mínimo ${String(minStock)}`,
+    ].join(' · '),
   costLine: (formattedCost: string) => `Costo ${formattedCost} por unidad`,
   marginLine: (formattedProfit: string, marginPct: number) =>
     `Ganancia ${formattedProfit} por unidad (${String(marginPct)}%)`,
@@ -73,6 +78,9 @@ export const INVENTORY_MESSAGES = {
   nameLabel: 'Nombre del producto',
   namePlaceholder: 'Ej. Perfume Jazmín 50 ml',
   categoryLabel: 'Categoría',
+  supplierLabel: 'Proveedor',
+  supplierHint: 'opcional',
+  noSupplier: 'Sin proveedor',
   salePrice: 'Precio de venta',
   minStock: 'Stock mínimo',
   saveRestock: '✓ Guardar ingreso',

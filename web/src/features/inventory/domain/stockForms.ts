@@ -95,6 +95,8 @@ export function reviewRestock(draft: RestockDraft): {
 export interface NewProductDraft {
   name: string;
   categoryId: string | null;
+  /** Optional: null = no supplier recorded. */
+  supplierId: string | null;
   priceText: string;
   minStockText: string;
   qtyText: string;
@@ -104,6 +106,7 @@ export interface NewProductDraft {
 export interface NewProductInput {
   name: string;
   categoryId: string;
+  supplierId: string | null;
   priceColones: number;
   minStock: number;
   initialQty: number;
@@ -149,6 +152,7 @@ export function reviewNewProduct(draft: NewProductDraft): {
     input: {
       name,
       categoryId: draft.categoryId,
+      supplierId: draft.supplierId,
       priceColones: price,
       minStock,
       initialQty: qty,
@@ -163,6 +167,7 @@ export interface EditableProduct {
   id: string;
   version: number;
   name: string;
+  supplierId: string | null;
   priceColones: number;
   minStock: number;
   stock: number;
@@ -171,6 +176,7 @@ export interface EditableProduct {
 
 export interface ProductEditDraft {
   name: string;
+  supplierId: string | null;
   priceText: string;
   costText: string;
   stockText: string;
@@ -189,6 +195,8 @@ export interface UpdateProductInput {
   countedStock: number | null;
   /** null = unchanged; false deactivates the product (RF-INV-05). */
   active: boolean | null;
+  /** null = unchanged; otherwise the new supplier (its id, or null to clear it). */
+  supplierChange: { supplierId: string | null } | null;
 }
 
 export type ProductEditField = 'name' | 'price' | 'cost' | 'stock' | 'minStock';
@@ -197,6 +205,7 @@ export type ProductEditField = 'name' | 'price' | 'cost' | 'stock' | 'minStock';
 export function editDraftFrom(product: EditableProduct): ProductEditDraft {
   return {
     name: product.name,
+    supplierId: product.supplierId,
     priceText: String(product.priceColones),
     costText: product.unitCostColones === null ? '' : String(product.unitCostColones),
     stockText: String(product.stock),
@@ -220,6 +229,7 @@ export function reviewProductEdit(
   const original = editDraftFrom(product);
   const isDirty =
     cleanName(draft.name) !== product.name ||
+    draft.supplierId !== product.supplierId ||
     draft.priceText.trim() !== original.priceText ||
     draft.costText.trim() !== original.costText ||
     draft.stockText.trim() !== original.stockText ||
@@ -262,6 +272,8 @@ export function reviewProductEdit(
         cost.value !== null && cost.value !== product.unitCostColones ? cost.value : null,
       countedStock: stock !== product.stock ? stock : null,
       active: null,
+      supplierChange:
+        draft.supplierId !== product.supplierId ? { supplierId: draft.supplierId } : null,
     },
   };
 }

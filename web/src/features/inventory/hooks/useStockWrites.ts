@@ -9,6 +9,7 @@ import { confirm, showToast } from '@/shared/hooks/feedback';
 import {
   createProduct,
   fetchCategories,
+  fetchSuppliers,
   fetchRecentRestocks,
   restockProduct,
   updateProduct,
@@ -33,6 +34,14 @@ export function useCategories() {
   return useQuery({
     queryKey: queryKeys.categories(),
     queryFn: fetchCategories,
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useSuppliers() {
+  return useQuery({
+    queryKey: queryKeys.suppliers(),
+    queryFn: fetchSuppliers,
     staleTime: 5 * 60_000,
   });
 }
