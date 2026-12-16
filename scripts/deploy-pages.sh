@@ -31,9 +31,15 @@ log="$workdir/deploy.log"
 
 # The project's subdomain is assigned by Cloudflare (inv-web.pages.dev was taken), so the
 # stable branch address is read from wrangler's output instead of being assumed.
-url="$(grep -oE 'Deployment alias URL: https://[^ ]+' "$log" | awk '{print $4}' | tail -n 1)"
+# Production deployments print no alias line; `|| true` keeps `set -eo pipefail` from
+# treating that missing line as a failed deploy (it did on the first release, v0.1.0).
+url="$(grep -oE 'Deployment alias URL: https://[^ ]+' "$log" | awk '{print $4}' | tail -n 1 || true)"
 if [ -z "$url" ]; then
-  url="$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' "$log" | tail -n 1)"
+  url="$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' "$log" | tail -n 1 || true)"
+fi
+if [ -z "$url" ]; then
+  echo "Wrangler did not print a deployment address; see the log above." >&2
+  exit 1
 fi
 echo "Published at ${url}"
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
