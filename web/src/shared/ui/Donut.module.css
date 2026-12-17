@@ -1,0 +1,52 @@
+/* Prototype v3 .donut (ADR-048). */
+.donut {
+  flex: none;
+  width: 120px;
+  height: 120px;
+}
+
+.donut circle {
+  fill: none;
+  stroke-width: 14;
+}
+
+.track {
+  stroke: #efe8e1;
+}
+
+.brand {
+  stroke: var(--color-brand);
+}
+
+.gold {
+  stroke: var(--color-gold-bright);
+}
+
+.ok {
+  stroke: var(--color-ok);
+}
+
+.warn {
+  stroke: var(--color-warn);
+}
+
+.bad {
+  stroke: var(--color-bad);
+}
+
+.deep {
+  stroke: var(--color-brand-deep);
+}
+
+.value {
+  fill: var(--color-ink);
+  font-size: 20px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.label {
+  fill: var(--color-muted);
+  font-size: 10px;
+  text-anchor: middle;
+}

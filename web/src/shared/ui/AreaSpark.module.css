@@ -1,0 +1,15 @@
+/* Prototype v3 .spark (ADR-048). */
+.spark {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 10px;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-gold-bright);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
