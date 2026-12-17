@@ -1,0 +1,77 @@
+/* Prototype v3 .tile and .bar (ADR-048). */
+.tile {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+.gold {
+  background: var(--color-gold-soft);
+}
+
+/* Bright gold carries dark text only (10:1). */
+.bright {
+  background: var(--color-gold-bright);
+  color: var(--color-brand-deep);
+}
+
+.label {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bright .label,
+.bright .note {
+  color: var(--color-brand-deep);
+}
+
+.value {
+  margin: 6px 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.note {
+  margin: 6px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: #efe8e1;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+
+.barBrand {
+  background: var(--color-brand);
+}
+
+.barOk {
+  background: var(--color-ok);
+}
+
+.barWarn {
+  background: var(--color-warn);
+}
+
+.barBad {
+  background: var(--color-bad);
+}
+
+.barGold {
+  background: var(--color-gold);
+}

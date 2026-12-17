@@ -35,7 +35,7 @@
     "prepare": "lefthook install",
     "gen:installment-tests": "node scripts/gen-installments-pgtap.ts",
     "test:db": "vitest run --config vitest.db.config.ts",
-    "test:e2e": "pnpm build && pnpm --filter e2e test",
+    "test:e2e": "VITE_SHOWCASE=true pnpm build && pnpm --filter e2e test",
     "db:demo": "node scripts/demo-stage-1.ts",
     "import:products": "node scripts/importar-productos.ts"
   },

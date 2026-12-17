@@ -1,4 +1,4 @@
-/* Ported from prototype v2 (.chips, .chip). */
+/* Interface v2 (prototype v3 .chip, ADR-048): pills; the active one in deep purple. */
 .chips {
   display: flex;
   gap: 8px;
@@ -9,19 +9,29 @@
 }
 
 .chip {
+  display: inline-flex;
   flex: none;
-  min-height: 44px; /* RF-UX-06 */
-  padding: 7px 14px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
+  align-items: center;
+  min-height: 44px; /* RF-UX-06 (v3 shows 42) */
+  padding: 0 16px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
   background: var(--color-card);
   color: var(--color-ink-2);
-  font-size: 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
+.chip:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 .chipSelected {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
+  border-color: var(--color-brand-deep);
+  background: var(--color-brand-deep);
   color: #fff;
 }

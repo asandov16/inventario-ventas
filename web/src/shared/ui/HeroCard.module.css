@@ -1,0 +1,50 @@
+/* Prototype v3 .hero (ADR-048). */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: var(--radius-hero);
+  background: linear-gradient(150deg, #3b1d40, var(--color-brand-deep) 60%);
+  box-shadow: var(--shadow-hero);
+  color: #fff;
+}
+
+.label {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.value {
+  margin: 6px 0 8px;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Gold on deep purple: 10:1. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold-bright);
+  color: var(--color-brand-deep);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.note {
+  opacity: 0.85;
+}

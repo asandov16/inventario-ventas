@@ -116,6 +116,8 @@ jobs:
         run: find web/dist -name '*.map' -delete
       - name: Only public keys in the bundle
         run: bash scripts/check-bundle-keys.sh web/dist
+      - name: No sample page in the bundle
+        run: bash scripts/check-no-showcase.sh web/dist
       - name: Publish to production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

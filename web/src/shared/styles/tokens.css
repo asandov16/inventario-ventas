@@ -17,6 +17,10 @@
   --color-gold: #b8873a;
   --color-gold-soft: #f7eedf;
 
+  /* Interface v2 (ADR-048) */
+  --color-brand-deep: #2b1530;
+  --color-gold-bright: #f0c36a;
+
   /* Chart series */
   --color-series-1: #7d4a80;
   --color-series-2: #b8873a;
@@ -30,9 +34,12 @@
   --color-bad-soft: #fae8ea;
 
   /* Shape */
-  --radius-card: 16px;
+  --radius-card: 24px; /* 16px until Interface v2 (ADR-048) */
+  --radius-hero: 28px;
+  --radius-pill: 999px;
   --radius-control: 12px;
-  --shadow-card: 0 1px 2px rgb(35 26 43 / 6%), 0 4px 14px rgb(35 26 43 / 5%);
+  --shadow-card: 0 1px 2px rgb(35 26 43 / 6%), 0 6px 18px rgb(35 26 43 / 6%);
+  --shadow-hero: 0 10px 30px rgb(43 21 48 / 35%);
   --shadow-floating: 0 8px 24px rgb(35 26 43 / 25%);
 
   /* Sizing rules from RF-UX-06: touch targets >= 44px, text >= 15px */

@@ -43,6 +43,9 @@ jobs:
         run: pnpm --filter e2e exec playwright install --with-deps chromium webkit
       - name: Build
         id: build
+        # The E2E build includes the /muestra sample page (never in staging or production).
+        env:
+          VITE_SHOWCASE: 'true'
         run: pnpm build
       - name: E2E in Chromium
         run: |

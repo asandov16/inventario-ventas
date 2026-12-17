@@ -11,6 +11,8 @@ interface ImportMetaEnv {
   readonly VITE_APP_VERSION?: string;
   /** Environment name for Sentry: production, staging… */
   readonly VITE_APP_ENV?: string;
+  /** 'true' only in the E2E build: registers the /muestra sample page (always on in dev). */
+  readonly VITE_SHOWCASE?: string;
 }
 
 interface ImportMeta {

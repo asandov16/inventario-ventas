@@ -1,0 +1,56 @@
+/* Prototype v3 .it (ADR-048). */
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.md {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.brand {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.gold {
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+}
+
+.ok {
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+}
+
+.warn {
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+}
+
+.bad {
+  background: var(--color-bad-soft);
+  color: var(--color-bad);
+}
+
+.muted {
+  background: #efeaea;
+  color: var(--color-muted);
+}
+
+.deep {
+  background: var(--color-brand-deep);
+  color: var(--color-gold-bright);
+}

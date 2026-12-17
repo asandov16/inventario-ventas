@@ -5,4 +5,5 @@ export const UI_MESSAGES = {
   loadFailed: 'No se pudo cargar. Revisa tu internet y toca Reintentar.',
   loading: 'Cargando…',
   dismiss: 'Cerrar aviso',
+  stepDone: 'Listo',
 } as const;

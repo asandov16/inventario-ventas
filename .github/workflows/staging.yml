@@ -56,6 +56,8 @@ jobs:
         run: pnpm build
       - name: Only public keys in the bundle
         run: bash scripts/check-bundle-keys.sh web/dist
+      - name: No sample page in the bundle
+        run: bash scripts/check-no-showcase.sh web/dist
       - name: Do not publish source maps
         run: find web/dist -name '*.map' -delete
       - name: Publish the preview
@@ -124,6 +126,8 @@ jobs:
         run: pnpm build
       - name: Only public keys in the bundle
         run: bash scripts/check-bundle-keys.sh web/dist
+      - name: No sample page in the bundle
+        run: bash scripts/check-no-showcase.sh web/dist
       - name: Do not publish source maps
         run: find web/dist -name '*.map' -delete
       - name: Publish the staging app (branch alias "staging")
