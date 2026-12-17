@@ -4,14 +4,15 @@ Bitácora de lo completado por etapa. Se actualiza al cerrar cada etapa, junto c
 
 **Estado al 17 dic 2026:** etapas 0 a 3 completas. Etapa 4, Producción y beta ([plan](planes/etapa-4-produccion-y-beta.md)): el Hito A está construido. Hay respaldos nocturnos cifrados con prueba de restauración, publicación con tag y aprobación (`v0.1.4` en producción, sin cuentas), Sentry activo y sin datos personales, ficha del cliente, proveedores, carga de inventario, guías y endurecimiento ([revisión](planes/etapa-4-endurecimiento.md)). Sigue la puerta de revisión: tu recorrido de staging con el [guion](planes/etapa-4-guion-prueba.md); después, el lanzamiento con el runbook `lanzamiento-beta.md`.
 
-| Etapa                   | Fases        | Estado      | Cierre      | PRs            |
-| ----------------------- | ------------ | ----------- | ----------- | -------------- |
-| **0 Fundaciones**       | F0           | ✅ Completa | 3 nov 2026  | #1, #3, #4, #5 |
-| **1 Núcleo de datos**   | F1 + F2      | ✅ Completa | 3 nov 2026  | #6, #7, #8, #9 |
-| **2 App y Vender**      | F3 + F4      | ✅ Completa | 20 nov 2026 | #11–#18        |
-| **3 Operación diaria**  | F6 + F5 + F7 | ✅ Completa | 20 nov 2026 | #24–#34        |
-| **4 Producción y beta** | F8 + F9      | 🔧 En curso | —           | —              |
-| **5 Sin conexión**      | F10          | Pendiente   | —           | —              |
+| Etapa                   | Fases        | Estado                                       | Cierre      | PRs            |
+| ----------------------- | ------------ | -------------------------------------------- | ----------- | -------------- |
+| **0 Fundaciones**       | F0           | ✅ Completa                                  | 3 nov 2026  | #1, #3, #4, #5 |
+| **1 Núcleo de datos**   | F1 + F2      | ✅ Completa                                  | 3 nov 2026  | #6, #7, #8, #9 |
+| **2 App y Vender**      | F3 + F4      | ✅ Completa                                  | 20 nov 2026 | #11–#18        |
+| **3 Operación diaria**  | F6 + F5 + F7 | ✅ Completa                                  | 20 nov 2026 | #24–#34        |
+| **4 Producción y beta** | F8 + F9      | 🔧 En curso                                  | —           | —              |
+| **6 Interfaz v2**       | F11          | Propuesta, antes de la prueba con la familia | —           | —              |
+| **5 Sin conexión**      | F10          | Pendiente                                    | —           | —              |
 
 ## Etapa 0 — Fundaciones (3 nov 2026)
 

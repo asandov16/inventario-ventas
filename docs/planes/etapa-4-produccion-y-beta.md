@@ -1,5 +1,7 @@
 # Plan — Etapa 4: Producción y beta (F8 + F9)
 
+> **17 dic 2026:** el Hito A está construido. Antes de la puerta de revisión y del Hito B va la **Etapa 6, Interfaz v2** ([plan](etapa-6-interfaz-v2.md)): la beta sale con la interfaz nueva.
+
 ## 1. Contexto
 
 Las etapas 0 a 3 están cerradas: los 15 casos de uso funcionan en staging y se probaron en un celular. Hoy **nada llega a producción**:

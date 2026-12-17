@@ -1,0 +1,25 @@
+name: Idea o hallazgo
+description: Algo que se notó usando la app o una idea para más adelante
+title: 'Idea · '
+labels: ['tipo:idea']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Repositorio público: no escribas datos reales de clientes, montos reales ni el nombre del negocio. Sin capturas con clientes.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó o qué se te ocurrió
+    validations:
+      required: true
+  - type: input
+    id: donde
+    attributes:
+      label: Dónde
+      description: Sección o pantalla (Por cobrar → hoja de la venta).
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [Algo confunde, Algo no funciona, Idea nueva]
