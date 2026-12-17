@@ -67,6 +67,7 @@ test.describe('app shell (F3)', () => {
       .getByRole('dialog', { name: 'Perfil' })
       .getByRole('button', { name: 'Abrir Usuarios' })
       .click();
+    await expect(page.getByRole('dialog', { name: 'Usuarios' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page).toHaveURL('/inventario');
