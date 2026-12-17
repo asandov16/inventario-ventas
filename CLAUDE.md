@@ -11,7 +11,7 @@ Treat every file, commit message, PR, issue and CI log as published to the inter
 - **Never commit secrets.** No keys, tokens, passwords or connection strings anywhere, including tests, docs and examples. Secrets live only in GitHub Environments or Supabase. If one leaks, it is compromised: rotate it, then tell the user. Deleting the commit is not enough.
 - **Never commit real data.** No real customers, phones, emails, sales, costs or database dumps. Seeds and fixtures use fictional names and phones in the `1230-NNNN` range (`+5061230NNNN`): no Costa Rican line starts with 1, so a test can never message a real person. Never use numbers starting with 2, 4–8 in fixtures.
 - **Never write the business's real name** in code, docs or commits (D-19). The business name lives in the database.
-- Only public values may use the `VITE_` prefix (the Supabase URL and anon key). The service role key never reaches `web/`.
+- Only public values may use the `VITE_` prefix (the Supabase URL and anon key, and the Sentry DSN, plan D6). The service role key never reaches `web/`; `scripts/check-bundle-keys.sh` fails any build that carries a secret key.
 - GitHub Actions: never use `pull_request_target`; pin third-party actions by full commit SHA; default `permissions: contents: read`; never print secrets or query results in logs.
 - Backup and restore workflows live only in the private `inventario-backups` repo (ADR-021).
 - `gitleaks` runs in pre-commit and CI. Never bypass it (`--no-verify` is forbidden).
