@@ -102,6 +102,7 @@ SQL: lowercase keywords (sqlfluff enforces it), `snake_case`; plural tables; `_a
 
 ## Workflow
 
+- **Beta freeze (plan D7):** from the `v0.9.0-beta` tag until the beta closes, `main` takes **fixes only** (each released as `v0.9.x-beta` after staging). New features wait: the customer score, offline mode (F10) and any new idea. Remove this line when the beta closes.
 - Work stage by stage (`docs/plan-implementacion.md` §2). Never start the next stage without the user's approval.
 - Plan first, then implement task by task. Write tests first for business rules.
 - Branch: `<type>/stage-<n>-<topic>` (e.g. `feat/stage-2-sales-checkout`). Small PRs, one task or group of 2–4 tasks.
