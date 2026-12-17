@@ -1,6 +1,6 @@
 # ADR-048 — Sistema visual v2
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada (17 dic 2026)
 - **Fecha:** 2026-12-17
 - **Origen:** Plan de la Etapa 6 (Interfaz v2)
 

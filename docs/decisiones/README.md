@@ -47,9 +47,9 @@ Cada decisión tiene un registro corto. ADR-001 a ADR-019 corresponden a D-01 a 
 | [ADR-041](ADR-041-dod-de-pwa-sin-lighthouse.md)                                   | DoD de la PWA sin la auditoría PWA de Lighthouse                           | Aceptada                | Etapa 2      |
 | [ADR-042](ADR-042-keep-alive-adelantado-a-la-etapa-2.md)                          | Keep-alive adelantado a la Etapa 2                                         | Aceptada                | Etapa 2      |
 | [ADR-043](ADR-043-e2e-local-y-smoke-de-solo-lectura.md)                           | E2E completo en local; staging y producción solo con smoke de solo lectura | Aceptada                | Etapa 4      |
-| [ADR-044](ADR-044-perfil-desde-el-avatar.md)                                      | Perfil desde el avatar; barra de cinco secciones                           | Propuesta               | Etapa 6      |
-| [ADR-045](ADR-045-un-lugar-para-cada-tarea.md)                                    | Un lugar para cada tarea y hoja única de venta                             | Propuesta               | Etapa 6      |
-| [ADR-046](ADR-046-inicio-como-tablero.md)                                         | Inicio como tablero con periodo y comparación                              | Propuesta               | Etapa 6      |
-| [ADR-047](ADR-047-guias-interactivas-en-modo-practica.md)                         | Guías interactivas en modo práctica                                        | Propuesta               | Etapa 6      |
-| [ADR-048](ADR-048-sistema-visual-v2.md)                                           | Sistema visual v2                                                          | Propuesta               | Etapa 6      |
-| [ADR-049](ADR-049-diseno-adaptable-por-contenedor.md)                             | Diseño adaptable por ancho del contenedor                                  | Propuesta               | Etapa 6      |
+| [ADR-044](ADR-044-perfil-desde-el-avatar.md)                                      | Perfil desde el avatar; barra de cinco secciones                           | Aceptada                | Etapa 6      |
+| [ADR-045](ADR-045-un-lugar-para-cada-tarea.md)                                    | Un lugar para cada tarea y hoja única de venta                             | Aceptada                | Etapa 6      |
+| [ADR-046](ADR-046-inicio-como-tablero.md)                                         | Inicio como tablero con periodo y comparación                              | Aceptada                | Etapa 6      |
+| [ADR-047](ADR-047-guias-interactivas-en-modo-practica.md)                         | Guías interactivas en modo práctica                                        | Aceptada                | Etapa 6      |
+| [ADR-048](ADR-048-sistema-visual-v2.md)                                           | Sistema visual v2                                                          | Aceptada                | Etapa 6      |
+| [ADR-049](ADR-049-diseno-adaptable-por-contenedor.md)                             | Diseño adaptable por ancho del contenedor                                  | Aceptada                | Etapa 6      |
