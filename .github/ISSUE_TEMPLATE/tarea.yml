@@ -1,0 +1,37 @@
+name: Tarea
+description: Trabajo concreto que entra en un PR
+title: 'F11-Txx · '
+labels: ['tipo:tarea']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Repositorio público: no escribas datos reales de clientes, montos reales ni el nombre del negocio.
+  - type: input
+    id: historia
+    attributes:
+      label: Historia
+      description: Issue de la historia a la que pertenece (#12).
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué hay que hacer
+    validations:
+      required: true
+  - type: textarea
+    id: terminado
+    attributes:
+      label: Terminado cuando
+      description: Pruebas (pgTAP, Vitest, E2E) y lo que se ve en pantalla.
+    validations:
+      required: true
+  - type: dropdown
+    id: tamano
+    attributes:
+      label: Tamaño
+      options: ['S (una sesión corta)', 'M (una sesión larga)', 'L (varias sesiones)']
+  - type: input
+    id: rama
+    attributes:
+      label: Rama
+      placeholder: feat/stage-6-…

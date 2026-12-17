@@ -1,0 +1,41 @@
+name: Historia de usuario
+description: Algo que una persona quiere lograr con la app
+title: 'V2-Hxx · '
+labels: ['tipo:historia']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Repositorio público: no escribas datos reales de clientes, montos reales ni el nombre del negocio.
+  - type: textarea
+    id: historia
+    attributes:
+      label: Historia
+      description: Como <rol>, quiero <qué>, para <para qué>.
+      placeholder: Como vendedora, quiero …, para …
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Uno por línea, en forma "Dado … cuando … entonces …".
+    validations:
+      required: true
+  - type: textarea
+    id: tareas
+    attributes:
+      label: Tareas
+      description: Lista de issues de tarea (- [ ] #123).
+  - type: input
+    id: referencias
+    attributes:
+      label: Referencias
+      description: Requerimientos, ADR o sección del plan (RF-DSH-02, ADR-046, plan §4.2).
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options: [Debe, Debería, Podría]
+    validations:
+      required: true
