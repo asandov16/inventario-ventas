@@ -8,6 +8,7 @@ import { Button } from '@/shared/ui/Button';
 import { BusyButton } from '@/shared/ui/BusyButton';
 import { ChoiceGroup } from '@/shared/ui/ChoiceGroup';
 import { Sheet } from '@/shared/ui/Sheet';
+import { StepHeader } from '@/shared/ui/StepHeader';
 import { TextField } from '@/shared/ui/TextField';
 
 import type { PaymentMethod } from '../domain/catalog';
@@ -112,43 +113,67 @@ export function CheckoutSheet({
       {cart.lines.length === 0 ? (
         <p className={styles.sheetNote}>{SALES_MESSAGES.emptyCartInSheet}</p>
       ) : (
-        <ul className={styles.lines}>
-          {cart.lines.map(({ product, quantity, subtotalColones }) => (
-            <li key={product.id} className={styles.line}>
-              <div className={styles.lineInfo}>
-                <p className={styles.lineName}>{product.name}</p>
-                <p className={styles.lineMeta}>
-                  {SALES_MESSAGES.perUnit(formatColones(product.priceColones))}
-                </p>
-              </div>
-              <div className={styles.quantity}>
-                <button
-                  type="button"
-                  aria-label={SALES_MESSAGES.less(product.name)}
-                  onClick={() => {
-                    changeForm(cart.decrement)(product.id);
-                  }}
-                >
-                  −
-                </button>
-                <span>{quantity}</span>
-                <button
-                  type="button"
-                  aria-label={SALES_MESSAGES.more(product.name)}
-                  onClick={() => {
-                    changeForm(cart.add)(product);
-                  }}
-                >
-                  +
-                </button>
-              </div>
-              <p className={styles.lineTotal}>{formatColones(subtotalColones)}</p>
-            </li>
-          ))}
-        </ul>
+        <>
+          <div className={styles.checkoutTotal}>
+            <p className={styles.checkoutTotalLabel}>
+              {SALES_MESSAGES.checkoutTotal(SALES_MESSAGES.cartUnits(cart.units))}
+            </p>
+            <p className={styles.checkoutTotalValue}>{formatColones(cart.totalColones)}</p>
+          </div>
+          <ul className={styles.lines}>
+            {cart.lines.map(({ product, quantity, subtotalColones }) => (
+              <li key={product.id} className={styles.line}>
+                <div className={styles.lineInfo}>
+                  <p className={styles.lineName}>{product.name}</p>
+                  <p className={styles.lineMeta}>
+                    {SALES_MESSAGES.perUnit(formatColones(product.priceColones))}
+                  </p>
+                </div>
+                <div className={styles.quantity}>
+                  <button
+                    type="button"
+                    aria-label={SALES_MESSAGES.less(product.name)}
+                    onClick={() => {
+                      changeForm(cart.decrement)(product.id);
+                    }}
+                  >
+                    −
+                  </button>
+                  <span>{quantity}</span>
+                  <button
+                    type="button"
+                    aria-label={SALES_MESSAGES.more(product.name)}
+                    onClick={() => {
+                      changeForm(cart.add)(product);
+                    }}
+                  >
+                    +
+                  </button>
+                </div>
+                <p className={styles.lineTotal}>{formatColones(subtotalColones)}</p>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
+      <div className={styles.customerSlot}>
+        <StepHeader
+          number={1}
+          title={SALES_MESSAGES.customer}
+          hint={customer ? undefined : SALES_MESSAGES.customerRequiredHint}
+          done={customer !== null}
+        />
+        <CustomerPicker
+          value={customer}
+          onChange={changeForm(setCustomer)}
+          warnOverdue={isInstallments}
+        />
+      </div>
+
+      <StepHeader number={2} title={SALES_MESSAGES.saleType} />
       <ChoiceGroup<SaleType>
+        hideLabel
         label={SALES_MESSAGES.saleType}
         value={saleType}
         onChange={changeForm(setSaleType)}
@@ -161,18 +186,6 @@ export function CheckoutSheet({
           },
         ]}
       />
-
-      <div className={styles.customerSlot}>
-        <p className={styles.customerLabel}>
-          {SALES_MESSAGES.customer} *
-          <span className={styles.customerHint}> · {SALES_MESSAGES.customerRequiredHint}</span>
-        </p>
-        <CustomerPicker
-          value={customer}
-          onChange={changeForm(setCustomer)}
-          warnOverdue={isInstallments}
-        />
-      </div>
 
       {isInstallments && (
         <>
@@ -189,7 +202,6 @@ export function CheckoutSheet({
           />
           <TextField
             label={SALES_MESSAGES.downPayment}
-            hint={SALES_MESSAGES.downPaymentHint}
             inputMode="numeric"
             placeholder="₡0"
             value={downPaymentText}
@@ -204,7 +216,7 @@ export function CheckoutSheet({
           />
           {review.issue === 'down_payment_covers_total' && (
             <Button
-              variant="light"
+              variant="go"
               block
               onClick={() => {
                 changeForm(setSaleType)('cash');
@@ -241,6 +253,7 @@ export function CheckoutSheet({
               <span>{SALES_MESSAGES.financed}</span>
               <span>{formatColones(review.financedColones)}</span>
             </p>
+            <p className={styles.planHeading}>{SALES_MESSAGES.checkoutPlanTitle}</p>
             <InstallmentPlan installments={review.plan} />
             <p className={styles.sheetNote}>{SALES_MESSAGES.planNote}</p>
           </>
@@ -253,12 +266,14 @@ export function CheckoutSheet({
 
       <BusyButton
         block
+        variant="save"
+        size="lg"
         busy={isPending}
         busyLabel={SALES_MESSAGES.registering}
         disabled={review.issue !== null}
         onClick={() => void submit()}
       >
-        {SALES_MESSAGES.register}
+        {SALES_MESSAGES.register(formatColones(cart.totalColones))}
       </BusyButton>
       {review.issue &&
         review.issue !== 'down_payment_covers_total' &&

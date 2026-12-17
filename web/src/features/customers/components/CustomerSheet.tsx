@@ -90,7 +90,7 @@ function RecordBody({
             />
           ) : (
             <Button
-              variant="light"
+              variant="ghost"
               className={styles.edit}
               onClick={() => {
                 setIsEditing(true);

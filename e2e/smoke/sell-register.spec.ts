@@ -22,14 +22,14 @@ async function addAndCharge(page: Page, productName: string, times = 1) {
   for (let i = 0; i < times; i++) {
     await sell.getByRole('button', { name: `Agregar ${productName}` }).click();
   }
-  await sell.getByRole('button', { name: 'Cobrar →' }).click();
-  const sheet = page.getByRole('dialog', { name: 'Confirmar venta' });
+  await sell.getByRole('button', { name: /^Cobrar · / }).click();
+  const sheet = page.getByRole('dialog', { name: 'Cobrar' });
   await expect(sheet).toBeVisible();
   return sheet;
 }
 
 async function chooseCustomer(page: Page, search: string, fullName: string) {
-  const sheet = page.getByRole('dialog', { name: 'Confirmar venta' });
+  const sheet = page.getByRole('dialog', { name: 'Cobrar' });
   await sheet.getByRole('searchbox', { name: 'Buscar cliente' }).fill(search);
   await sheet.getByRole('button', { name: `Elegir a ${fullName}` }).click();
   await expect(sheet.getByText(fullName)).toBeVisible();
@@ -42,7 +42,7 @@ test('CU-01: cash sale with an existing customer, in under a minute', async ({ p
   await chooseCustomer(page, 'barquero', 'Ana Celia Barquero');
 
   await sheet.getByRole('radio', { name: 'SINPE Móvil' }).click();
-  await sheet.getByRole('button', { name: '✓ Registrar venta' }).click();
+  await sheet.getByRole('button', { name: /^Registrar venta · / }).click();
 
   await expect(page.getByRole('status').filter({ hasText: 'registrada · ₡22 000' })).toBeVisible();
   const done = page.getByRole('dialog', { name: /^Venta #\d+$/ });
@@ -70,13 +70,13 @@ test('CU-02: installment sale shows the plan and saves the database plan', async
   await chooseCustomer(page, 'danae', 'Danae Zeledón');
   await expect(sheet.getByText(/Este cliente tiene ₡.* vencido/)).toBeVisible();
 
-  await sheet.getByLabel('Prima / abono inicial').fill('1000');
+  await sheet.getByLabel('Prima: lo que paga hoy (puede ser ₡0)').fill('1000');
   await expect(sheet.getByText('Saldo a financiar')).toBeVisible();
   await expect(sheet.locator('li', { hasText: /^Cuota \d/ })).toHaveCount(3);
   await expect(sheet.locator('li', { hasText: 'Cuota 1' })).toContainText('₡10 000');
 
   await sheet.getByRole('radio', { name: 'Efectivo' }).click();
-  await sheet.getByRole('button', { name: '✓ Registrar venta' }).click();
+  await sheet.getByRole('button', { name: /^Registrar venta · / }).click();
 
   await expect(
     page.getByRole('status').filter({ hasText: 'a 3 meses registrada · primera cuota ₡10 000' }),
@@ -90,12 +90,12 @@ test('CU-02: a down payment that covers the total suggests a cash sale', async (
   const sheet = await addAndCharge(page, 'Aretes argolla dorada');
   await sheet.getByRole('radio', { name: /A pagos/ }).click();
   await chooseCustomer(page, 'kenia', 'Kenia Brizuela');
-  await sheet.getByLabel('Prima / abono inicial').fill('6500');
+  await sheet.getByLabel('Prima: lo que paga hoy (puede ser ₡0)').fill('6500');
 
   await expect(
     sheet.getByText('La prima cubre todo el total. Regístrala como venta de contado.'),
   ).toBeVisible();
-  await expect(sheet.getByRole('button', { name: '✓ Registrar venta' })).toBeDisabled();
+  await expect(sheet.getByRole('button', { name: /^Registrar venta · / })).toBeDisabled();
   await sheet.getByRole('button', { name: 'Registrar como contado' }).click();
   await expect(sheet.getByRole('radio', { name: /De contado/ })).toHaveAttribute(
     'aria-checked',
@@ -109,7 +109,7 @@ test('CU-03: new customer inside the sale, and a repeated phone', async ({ page 
 
   await sheet.getByRole('searchbox', { name: 'Buscar cliente' }).fill('Zoila Prueba');
   await expect(sheet.getByText('No encontramos a “Zoila Prueba”')).toBeVisible();
-  await sheet.getByRole('button', { name: '＋ Nuevo cliente' }).click();
+  await sheet.getByRole('button', { name: '＋ Es un cliente nuevo' }).click();
   await expect(sheet.getByLabel('Nombre completo')).toHaveValue('Zoila Prueba');
 
   // A phone without 8 digits is pointed out on the field.
@@ -126,7 +126,7 @@ test('CU-03: new customer inside the sale, and a repeated phone', async ({ page 
 
   // Same phone as an existing customer: "¿Es la misma persona?"
   await sheet.getByRole('button', { name: 'Cambiar' }).click();
-  await sheet.getByRole('button', { name: '＋ Nuevo cliente' }).click();
+  await sheet.getByRole('button', { name: '＋ Es un cliente nuevo' }).click();
   await sheet.getByLabel('Nombre completo').fill('Tamara O.');
   await sheet.getByLabel('Teléfono (8 números)').fill('12300001');
   await sheet.getByRole('button', { name: 'Guardar cliente' }).click();
@@ -142,7 +142,7 @@ test('a double tap registers one sale; repeating it asks first (RN-18)', async (
   await openVender(page);
   let sheet = await addAndCharge(page, 'Splash Coco Fresh 250 ml');
   await chooseCustomer(page, 'graciela', customer);
-  await sheet.getByRole('button', { name: '✓ Registrar venta' }).dblclick();
+  await sheet.getByRole('button', { name: /^Registrar venta · / }).dblclick();
   const done = page.getByRole('dialog', { name: /^Venta #\d+$/ });
   await expect(done).toBeVisible();
   expect(await countSalesOf(customer)).toBe(before + 1);
@@ -151,7 +151,7 @@ test('a double tap registers one sale; repeating it asks first (RN-18)', async (
   await done.getByRole('button', { name: 'Nueva venta' }).click();
   sheet = await addAndCharge(page, 'Splash Coco Fresh 250 ml');
   await chooseCustomer(page, 'graciela', customer);
-  await sheet.getByRole('button', { name: '✓ Registrar venta' }).click();
+  await sheet.getByRole('button', { name: /^Registrar venta · / }).click();
   const dialog = page.getByRole('alertdialog', { name: '¿Registrar otra venta igual?' });
   await expect(dialog).toContainText(`a ${customer} con los mismos productos`);
   await dialog.getByRole('button', { name: 'No, cancelar' }).click();
@@ -165,7 +165,7 @@ test('stock sold elsewhere meanwhile: says how many are left', async ({ page }) 
   await chooseCustomer(page, 'priscila', 'Priscila Obando');
 
   await setStock('BIS-005', 1);
-  await sheet.getByRole('button', { name: '✓ Registrar venta' }).click();
+  await sheet.getByRole('button', { name: /^Registrar venta · / }).click();
   await expect(sheet.getByRole('alert')).toContainText(
     'Solo quedan 1 de Tobillera plata 925; ajusta la cantidad.',
   );

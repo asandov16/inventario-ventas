@@ -7,7 +7,7 @@ import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
 import { cx } from '@/shared/ui/cx';
 import { Empty } from '@/shared/ui/Empty';
 import { ErrorState, Loading } from '@/shared/ui/ErrorState';
-import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
+import { HeroCard } from '@/shared/ui/HeroCard';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { Segmented } from '@/shared/ui/Segmented';
 import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
@@ -50,27 +50,27 @@ export function ReceivablesSection() {
       <PageTitle title={RECEIVABLES_MESSAGES.title} aside={RECEIVABLES_MESSAGES.aside} />
 
       {summary.data && accounts.data && (
-        <KpiGrid>
-          <Kpi
-            label={RECEIVABLES_MESSAGES.totalLabel}
+        <div className={styles.heroBlock}>
+          <HeroCard
+            label={RECEIVABLES_MESSAGES.totalLabel(open.length)}
             value={formatColones(summary.data.receivableColones)}
-            hint={RECEIVABLES_MESSAGES.accountsHint(open.length)}
-          />
-          <Kpi
-            label={RECEIVABLES_MESSAGES.overdueLabel}
-            value={
-              <span className={cx(summary.data.overdueColones > 0 && styles.badText)}>
-                {formatColones(summary.data.overdueColones)}
-              </span>
-            }
-            hint={RECEIVABLES_MESSAGES.customersHint(overdueCustomers(open))}
-          />
-          <Kpi
-            label={RECEIVABLES_MESSAGES.next7Label}
-            value={formatColones(summary.data.dueNext7DaysColones)}
-            hint={RECEIVABLES_MESSAGES.next7Hint}
-          />
-        </KpiGrid>
+          >
+            <div className={styles.heroSplit}>
+              <p className={styles.heroBox}>
+                <span>{RECEIVABLES_MESSAGES.overdueLabel(overdueCustomers(open))}</span>
+                <strong className={styles.heroOverdue}>
+                  {formatColones(summary.data.overdueColones)}
+                </strong>
+              </p>
+              <p className={styles.heroBox}>
+                <span>{RECEIVABLES_MESSAGES.next7Label}</span>
+                <strong className={styles.heroNext}>
+                  {formatColones(summary.data.dueNext7DaysColones)}
+                </strong>
+              </p>
+            </div>
+          </HeroCard>
+        </div>
       )}
 
       <Segmented<Tab>
@@ -111,7 +111,14 @@ export function ReceivablesSection() {
                   accountSheet.open(account.saleId);
                 }}
               >
-                <span className={styles.avatar} aria-hidden="true">
+                <span
+                  className={cx(
+                    styles.avatar,
+                    account.status === 'overdue' && styles.avatarBad,
+                    account.balanceColones === 0 && styles.avatarOk,
+                  )}
+                  aria-hidden="true"
+                >
                   {account.customerName.charAt(0)}
                 </span>
                 <span className={styles.main}>
@@ -127,6 +134,9 @@ export function ReceivablesSection() {
                   <strong>{formatColones(account.balanceColones)}</strong>
                   <span className={styles.meta}>
                     {RECEIVABLES_MESSAGES.rowOf(formatColones(account.totalColones))}
+                  </span>
+                  <span className={styles.meta}>
+                    {RECEIVABLES_MESSAGES.rowPaid(Math.min(100, account.progressPct))}
                   </span>
                 </span>
               </button>

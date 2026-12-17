@@ -32,7 +32,7 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     page,
   }) => {
     const receivables = await openReceivables(page);
-    await expect(receivables.getByText('Total por cobrar')).toBeVisible();
+    await expect(receivables.getByText(/^Te deben · \d+ cuentas?$/)).toBeVisible();
     // Overdue accounts come first, in red.
     await expect(
       receivables.getByRole('button', { name: /^Cuenta de / }).first(),

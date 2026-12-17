@@ -190,6 +190,8 @@ export function ProductEditForm({
       <BusyButton
         type="submit"
         block
+        variant="save"
+        size="lg"
         busy={isPending}
         busyLabel={INVENTORY_MESSAGES.savingChanges}
         disabled={!review.isDirty}
@@ -200,7 +202,7 @@ export function ProductEditForm({
       {product.active && (
         <Button
           block
-          variant="light"
+          variant="danger"
           className={styles.deactivate}
           disabled={isPending}
           onClick={() => {

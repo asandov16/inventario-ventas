@@ -110,3 +110,10 @@ export function unitMargin(
   const profitColones = priceColones - unitCostColones;
   return { profitColones, marginPct: Math.round((profitColones / priceColones) * 100) };
 }
+
+/** How many products are OK, low and sold out (the three-color bar, prototype v3). */
+export function stockCounts(products: readonly InventoryProduct[]): Record<StockStatus, number> {
+  const counts: Record<StockStatus, number> = { ok: 0, low: 0, out: 0 };
+  for (const product of products) counts[product.stockStatus] += 1;
+  return counts;
+}

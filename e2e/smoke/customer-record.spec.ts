@@ -50,7 +50,7 @@ test('the record opens from a sale and shows what the customer buys', async ({ p
   await expect(record.getByText('Aretes argolla dorada')).toBeVisible();
   await expect(record.getByText('2 unidades')).toBeVisible();
   await expect(record.getByText('sin cuotas vencidas')).toBeVisible();
-  await expect(record.getByRole('button', { name: '✏️ Corregir datos' })).toBeVisible();
+  await expect(record.getByRole('button', { name: '✏️ Corregir datos del cliente' })).toBeVisible();
 
   // The phone's back closes it.
   await page.goBack();

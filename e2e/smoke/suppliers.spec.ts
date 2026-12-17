@@ -29,13 +29,13 @@ test('an admin adds a supplier, creates a product with it and clears it', async 
   await tab(page, 'Inventario').click();
   const inventory = page.getByRole('region', { name: 'Inventario' });
   await inventory.getByRole('tab', { name: '＋ Agregar stock' }).click();
-  await inventory.getByRole('radio', { name: /Producto nuevo/ }).click();
+  await inventory.getByRole('radio', { name: /Un producto nuevo/ }).click();
   await inventory.getByLabel('Nombre del producto').fill(PRODUCT);
   await inventory.getByRole('radio', { name: 'Perfumes' }).click();
   await inventory.getByRole('radio', { name: SUPPLIER }).click();
   await inventory.getByLabel('Precio de venta').fill('9100');
   await inventory.getByLabel('Cantidad inicial').fill('2');
-  await inventory.getByRole('button', { name: '✓ Guardar ingreso' }).click();
+  await inventory.getByRole('button', { name: 'Guardar ingreso' }).click();
   await expect(toast(page)).toContainText(new RegExp(`Producto creado · ${PRODUCT}`));
 
   // The product sheet (an admin sees the edit form) has the supplier chosen.

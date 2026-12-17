@@ -127,7 +127,7 @@ export const GUIDES_MESSAGES = {
         { title: 'Agregar stock', body: 'Toca Agregar stock.' },
         {
           title: 'Escribe lo que llegó',
-          body: 'Busca el producto, escribe cuántas unidades y el costo de cada una, y guarda. Si es un producto nuevo, toca Producto nuevo.',
+          body: 'En ¿Qué llegó?, busca el producto, escribe cuántas unidades llegaron y el costo de cada una, y guarda. Si es un producto nuevo, toca Un producto nuevo.',
         },
       ],
     },
@@ -162,8 +162,8 @@ export const GUIDES_MESSAGES = {
         { title: 'Ve a Historial', body: 'Toca Historial en la barra de secciones.' },
         { title: 'Clientes', body: 'Toca Clientes y abre el cliente.' },
         {
-          title: 'Corregir datos',
-          body: 'En su ficha, toca Corregir datos, cambia el nombre o el teléfono y guarda. Si el teléfono ya es de otro cliente, la app te dice de quién. También llegas a la ficha tocando el cliente en una venta.',
+          title: 'Corregir datos del cliente',
+          body: 'En su ficha, toca Corregir datos del cliente, cambia el nombre o el teléfono y guarda. Si el teléfono ya es de otro cliente, la app te dice de quién. También llegas a la ficha tocando el cliente en una venta.',
         },
       ],
     },

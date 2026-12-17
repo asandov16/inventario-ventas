@@ -13,6 +13,8 @@ interface ChoiceGroupProps<T extends string> {
   label: string;
   /** Short note next to the label, e.g. "obligatorio en toda venta". */
   labelHint?: string;
+  /** The label is read aloud but not shown, when a step title above already says it. */
+  hideLabel?: boolean;
   choices: readonly Choice<T>[];
   value: T | null;
   onChange: (value: T) => void;
@@ -22,6 +24,7 @@ interface ChoiceGroupProps<T extends string> {
 export function ChoiceGroup<T extends string>({
   label,
   labelHint,
+  hideLabel = false,
   choices,
   value,
   onChange,
@@ -29,7 +32,7 @@ export function ChoiceGroup<T extends string>({
   const labelId = useId();
   return (
     <div className={styles.group}>
-      <p id={labelId} className={styles.label}>
+      <p id={labelId} className={cx(styles.label, hideLabel && styles.srOnly)}>
         {label}
         {labelHint && <span className={styles.labelHint}> · {labelHint}</span>}
       </p>

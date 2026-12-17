@@ -7,13 +7,12 @@ import { Button } from '@/shared/ui/Button';
 import { Empty } from '@/shared/ui/Empty';
 import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 import { FilterChips } from '@/shared/ui/FilterChips';
-import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { SearchInput } from '@/shared/ui/SearchInput';
 import { Segmented } from '@/shared/ui/Segmented';
 import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
-import { categoriesOf, filterInventory } from '../domain/inventory';
+import { categoriesOf, filterInventory, stockCounts } from '../domain/inventory';
 import { useInventory, useInventorySummary } from '../hooks/useInventory';
 import { INVENTORY_MESSAGES } from '../messages.es';
 import { AddStockPanel } from './AddStockPanel';
@@ -48,6 +47,7 @@ export function InventorySection() {
 
   const products = useMemo(() => inventory.data ?? [], [inventory.data]);
   const categories = useMemo(() => categoriesOf(products), [products]);
+  const counts = useMemo(() => stockCounts(products), [products]);
   const visible = useMemo(
     () => filterInventory(products, { query, categoryId, lowOnly }),
     [products, query, categoryId, lowOnly],
@@ -63,7 +63,11 @@ export function InventorySection() {
     <>
       <PageTitle
         title={INVENTORY_MESSAGES.title}
-        aside={inventory.data ? INVENTORY_MESSAGES.productsCount(products.length) : undefined}
+        aside={
+          inventory.data
+            ? INVENTORY_MESSAGES.headerCount(products.length, counts.low + counts.out)
+            : undefined
+        }
       />
 
       {canRestock && (
@@ -91,19 +95,43 @@ export function InventorySection() {
       ) : (
         <>
           {summary.data && (
-            <KpiGrid>
-              <Kpi label={INVENTORY_MESSAGES.units} value={summary.data.units} />
-              <Kpi
-                label={INVENTORY_MESSAGES.valueAtPrice}
-                value={formatColones(summary.data.valueAtPriceColones)}
-              />
+            <section className={styles.stockCard} aria-label={INVENTORY_MESSAGES.units}>
+              <p className={styles.stockLabel}>{INVENTORY_MESSAGES.units}</p>
+              <p className={styles.stockUnits}>{summary.data.units}</p>
+              <div
+                className={styles.stockBar}
+                role="img"
+                aria-label={INVENTORY_MESSAGES.stockBarLabel(counts.ok, counts.low, counts.out)}
+              >
+                {(['ok', 'low', 'out'] as const).map(
+                  (status) =>
+                    counts[status] > 0 && (
+                      <i
+                        key={status}
+                        className={styles[`stock_${status}`]}
+                        style={{ flexGrow: counts[status] }}
+                      />
+                    ),
+                )}
+              </div>
+              <ul className={styles.stockLegend} aria-hidden="true">
+                {(['ok', 'low', 'out'] as const).map((status) => (
+                  <li key={status} className={styles[`legend_${status}`]}>
+                    {INVENTORY_MESSAGES.stockLegend(counts.ok, counts.low, counts.out)[status]}
+                  </li>
+                ))}
+              </ul>
+              <p className={styles.valueLine}>
+                <span>{INVENTORY_MESSAGES.valueAtPrice}</span>
+                <strong>{formatColones(summary.data.valueAtPriceColones)}</strong>
+              </p>
               {canSeeCosts && summary.data.valueAtCostColones !== null && (
-                <Kpi
-                  label={INVENTORY_MESSAGES.valueAtCost}
-                  value={formatColones(summary.data.valueAtCostColones)}
-                />
+                <p className={styles.valueLine}>
+                  <span>{INVENTORY_MESSAGES.valueAtCost}</span>
+                  <strong>{formatColones(summary.data.valueAtCostColones)}</strong>
+                </p>
               )}
-            </KpiGrid>
+            </section>
           )}
 
           <SearchInput
@@ -151,7 +179,7 @@ export function InventorySection() {
           ) : visible.length === 0 ? (
             <Empty title={INVENTORY_MESSAGES.noResultsTitle}>
               <p>{INVENTORY_MESSAGES.noResultsBody}</p>
-              <Button variant="light" onClick={clearFilters}>
+              <Button variant="ghost" onClick={clearFilters}>
                 {INVENTORY_MESSAGES.clearFilters}
               </Button>
             </Empty>

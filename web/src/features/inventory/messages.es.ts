@@ -1,15 +1,24 @@
-// Spanish copy for the inventory feature (CU-08, F6-T01/T02, prototype v2).
+// Spanish copy for the inventory feature (CU-08 to CU-11, prototype v3, Stage 6 table 4.5).
 export const INVENTORY_MESSAGES = {
   title: 'Inventario',
   productsCount: (count: number) => `${String(count)} ${count === 1 ? 'producto' : 'productos'}`,
-  units: 'Unidades',
+  headerCount: (count: number, toRestock: number) =>
+    `${String(count)} ${count === 1 ? 'producto' : 'productos'} · ${String(toRestock)} por reponer`,
+  units: 'Unidades en stock',
+  stockLegend: (ok: number, low: number, out: number) => ({
+    ok: `${String(ok)} OK`,
+    low: `${String(low)} bajo`,
+    out: `${String(out)} ${out === 1 ? 'agotado' : 'agotados'}`,
+  }),
+  stockBarLabel: (ok: number, low: number, out: number) =>
+    `${String(ok)} productos OK, ${String(low)} bajos y ${String(out)} agotados`,
   valueAtPrice: 'Valor a precio de venta',
   valueAtCost: 'Valor a costo',
   searchPlaceholder: 'Buscar producto o código',
   searchLabel: 'Buscar en el inventario',
   filtersLabel: 'Filtros del inventario',
   allCategories: 'Todos',
-  lowStockChip: '⚠️ Stock bajo',
+  lowStockChip: 'Por reponer',
   stockStatus: { ok: 'OK', low: 'Bajo', out: 'Agotado' },
   loading: 'Cargando inventario…',
   noProductsTitle: 'Todavía no hay productos',
@@ -23,7 +32,7 @@ export const INVENTORY_MESSAGES = {
 
   productSheetTitle: 'Producto',
   loadingProduct: 'Cargando producto…',
-  inStock: 'En stock',
+  inStock: 'Quedan',
   price: 'Precio',
   sold: 'Vendidos',
   details: (category: string, code: string, minStock: number, supplier: string | null) =>
@@ -31,7 +40,7 @@ export const INVENTORY_MESSAGES = {
       `Categoría: ${category}`,
       ...(supplier ? [`Proveedor: ${supplier}`] : []),
       `Código ${code}`,
-      `Mínimo ${String(minStock)}`,
+      `Avisar con ${String(minStock)}`,
     ].join(' · '),
   costLine: (formattedCost: string) => `Costo ${formattedCost} por unidad`,
   marginLine: (formattedProfit: string, marginPct: number) =>
@@ -58,19 +67,19 @@ export const INVENTORY_MESSAGES = {
   restockShortcut: '📦 Ingresar stock',
 
   // Agregar stock (CU-09, CU-10)
-  whatLabel: '¿Qué vas a ingresar?',
-  modeExisting: '📦 Producto existente',
+  whatLabel: '¿Qué llegó?',
+  modeExisting: 'Algo que ya vendo',
   modeExistingHint: 'Sumar unidades',
-  modeNew: '✨ Producto nuevo',
+  modeNew: 'Un producto nuevo',
   modeNewHint: 'Crear y cargar',
   productLabel: 'Producto',
   productPlaceholder: 'Selecciona…',
   productOption: (name: string, stock: number) => `${name} (hay ${String(stock)})`,
-  quantity: 'Cantidad',
+  quantity: '¿Cuántas unidades llegaron?',
   initialQuantity: 'Cantidad inicial',
   less: 'Una unidad menos',
   more: 'Una unidad más',
-  unitCost: 'Costo unitario',
+  unitCost: 'Costo de cada unidad',
   unitCostPlaceholder: '₡ (opcional)',
   unitCostHint: 'Déjalo vacío si no cambió.',
   nameLabel: 'Nombre del producto',
@@ -80,8 +89,8 @@ export const INVENTORY_MESSAGES = {
   supplierHint: 'opcional',
   noSupplier: 'Sin proveedor',
   salePrice: 'Precio de venta',
-  minStock: 'Stock mínimo',
-  saveRestock: '✓ Guardar ingreso',
+  minStock: 'Avisar con (unidades)',
+  saveRestock: 'Guardar ingreso',
   savingRestock: 'Guardando ingreso…',
   savingProduct: 'Guardando producto…',
   restockDone: 'Ingreso guardado',
@@ -124,7 +133,7 @@ export const INVENTORY_MESSAGES = {
 
   // Editar producto (CU-11, RF-INV-05)
   editTitle: (code: string) => `Editar producto · ${code}`,
-  countedStock: 'Stock (conteo físico)',
+  countedStock: 'Unidades que contaste',
   marginPreview: (marginPct: number, formattedProfit: string) =>
     `Margen: ${String(marginPct)}% · ganancia ${formattedProfit} por unidad`,
   saveChanges: 'Guardar cambios',
@@ -140,7 +149,7 @@ export const INVENTORY_MESSAGES = {
   belowCostCancel: 'Corregir precio',
   changedWhileEditing:
     'Este producto cambió mientras editabas. Ya cargamos los datos nuevos: revísalos y guarda otra vez.',
-  deactivate: 'Desactivar producto',
+  deactivate: 'Ya no lo vendo: desactivar',
   deactivating: 'Desactivando…',
   deactivateTitle: '¿Desactivar este producto?',
   deactivateMessage: (name: string) =>

@@ -52,9 +52,9 @@ test.describe('Vender: catalog and cart (F4-T01 to T03)', () => {
   test('the checkout sheet adjusts quantities and opens by URL', async ({ page }) => {
     const sell = page.getByRole('region', { name: 'Vender' });
     await sell.getByRole('button', { name: 'Agregar Aretes argolla dorada' }).click();
-    await sell.getByRole('button', { name: 'Cobrar →' }).click();
+    await sell.getByRole('button', { name: /^Cobrar · / }).click();
 
-    const sheet = page.getByRole('dialog', { name: 'Confirmar venta' });
+    const sheet = page.getByRole('dialog', { name: 'Cobrar' });
     await expect(sheet).toBeVisible();
     await expect(page).toHaveURL('/vender?cobrar=1');
 
@@ -66,7 +66,7 @@ test.describe('Vender: catalog and cart (F4-T01 to T03)', () => {
     );
 
     // Without a customer the sale cannot be registered (RN-01).
-    await expect(sheet.getByRole('button', { name: '✓ Registrar venta' })).toBeDisabled();
+    await expect(sheet.getByRole('button', { name: /^Registrar venta · / })).toBeDisabled();
 
     await sheet.getByRole('button', { name: 'Uno menos de Aretes argolla dorada' }).click();
     await sheet.getByRole('button', { name: 'Uno menos de Aretes argolla dorada' }).click();

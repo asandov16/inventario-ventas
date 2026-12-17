@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { categoriesOf, filterInventory, unitMargin, type InventoryProduct } from './inventory';
+import {
+  categoriesOf,
+  filterInventory,
+  stockCounts,
+  unitMargin,
+  type InventoryProduct,
+} from './inventory';
 
 function product(overrides: Partial<InventoryProduct>): InventoryProduct {
   return {
@@ -57,6 +63,13 @@ describe('filterInventory', () => {
       'b3',
       'p2',
     ]);
+  });
+});
+
+describe('stockCounts', () => {
+  it('counts OK, low and sold-out products', () => {
+    expect(stockCounts(products)).toEqual({ ok: 1, low: 1, out: 1 });
+    expect(stockCounts([])).toEqual({ ok: 0, low: 0, out: 0 });
   });
 });
 

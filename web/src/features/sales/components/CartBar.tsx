@@ -11,7 +11,7 @@ interface CartBarProps {
   onCharge: () => void;
 }
 
-/** Sticky bar at the bottom of Vender: units, total, empty and Cobrar (F4-T02). */
+/** Sticky bar at the bottom of Vender: units, empty and "Cobrar · ₡X" (F4-T02, prototype v3). */
 export function CartBar({ units, totalColones, onClear, onCharge }: CartBarProps) {
   return (
     <div className={styles.cartBar} data-guide={GUIDE_TARGETS.sellCart}>
@@ -27,10 +27,9 @@ export function CartBar({ units, totalColones, onClear, onCharge }: CartBarProps
             {SALES_MESSAGES.clearCart}
           </button>
         </p>
-        <p className={styles.cartTotal}>{formatColones(totalColones)}</p>
       </div>
       <button type="button" className={styles.chargeButton} onClick={onCharge}>
-        {SALES_MESSAGES.charge}
+        {SALES_MESSAGES.charge(formatColones(totalColones))}
       </button>
     </div>
   );
