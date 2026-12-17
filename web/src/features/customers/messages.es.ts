@@ -4,7 +4,7 @@ export const CUSTOMERS_MESSAGES = {
   searchPlaceholder: 'Buscar por nombre o teléfono',
   searching: 'Buscando…',
   noMatch: (query: string) => `No encontramos a “${query}”. Regístralo como cliente nuevo.`,
-  newCustomer: '＋ Nuevo cliente',
+  newCustomer: '＋ Es un cliente nuevo',
   overdue: (amount: string) => `vencido ${amount}`,
   owes: (amount: string) => `debe ${amount}`,
   choose: (name: string) => `Elegir a ${name}`,
@@ -42,7 +42,7 @@ export const CUSTOMERS_MESSAGES = {
   record: {
     sheetTitle: 'Cliente',
     loading: 'Cargando cliente…',
-    edit: '✏️ Corregir datos',
+    edit: '✏️ Corregir datos del cliente',
     whatsappYes: 'Acepta recordatorios por WhatsApp',
     whatsappNo: 'No ha aceptado recordatorios por WhatsApp',
     owes: 'Debe',

@@ -46,7 +46,7 @@ export function CustomerPicker({ value, onChange, warnOverdue }: CustomerPickerP
             </p>
           </div>
           <Button
-            variant="light"
+            variant="ghost"
             onClick={() => {
               onChange(null);
             }}
@@ -136,7 +136,7 @@ export function CustomerPicker({ value, onChange, warnOverdue }: CustomerPickerP
         <p className={styles.note}>{CUSTOMERS_MESSAGES.noMatch(search.debouncedQuery)}</p>
       )}
       <Button
-        variant="light"
+        variant="ghost"
         block
         onClick={() => {
           setIsCreating(true);

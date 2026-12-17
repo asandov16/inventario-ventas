@@ -40,24 +40,6 @@
   outline-offset: -2px;
 }
 
-.icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  font-size: 18px;
-}
-
-.iconCash {
-  background: var(--color-brand-soft);
-}
-
-.iconInstallments {
-  background: var(--color-gold-soft);
-}
-
 .main {
   display: flex;
   flex: 1;

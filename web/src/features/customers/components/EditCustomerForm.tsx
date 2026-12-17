@@ -113,10 +113,11 @@ export function EditCustomerForm({ customer, onDone }: EditCustomerFormProps) {
         {CUSTOMERS_MESSAGES.whatsappOptIn}
       </label>
       <div className={styles.formActions}>
-        <Button variant="light" onClick={onDone}>
+        <Button variant="ghost" onClick={onDone}>
           {CUSTOMERS_MESSAGES.cancel}
         </Button>
         <BusyButton
+          variant="save"
           type="submit"
           busy={isPending}
           busyLabel={CUSTOMERS_MESSAGES.saving}

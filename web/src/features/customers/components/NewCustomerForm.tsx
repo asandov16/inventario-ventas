@@ -89,10 +89,11 @@ export function NewCustomerForm({ initial, onCancel, onDone }: NewCustomerFormPr
         {CUSTOMERS_MESSAGES.whatsappOptIn}
       </label>
       <div className={styles.formActions}>
-        <Button variant="light" onClick={onCancel}>
+        <Button variant="ghost" onClick={onCancel}>
           {CUSTOMERS_MESSAGES.cancel}
         </Button>
         <BusyButton
+          variant="save"
           busy={isPending}
           busyLabel={CUSTOMERS_MESSAGES.saving}
           onClick={() => void save()}

@@ -82,7 +82,7 @@ export function SellSection() {
       ) : visible.length === 0 ? (
         <Empty title={SALES_MESSAGES.noResultsTitle}>
           <Button
-            variant="light"
+            variant="ghost"
             onClick={() => {
               setQuery('');
               setCategoryId(null);

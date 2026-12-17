@@ -190,7 +190,7 @@ function SalesHistory({ switcher }: { switcher: ReactNode }) {
           <p>{filtered ? HISTORY_MESSAGES.noResultsBody : HISTORY_MESSAGES.emptyBody}</p>
           {filtered && (
             <Button
-              variant="light"
+              variant="ghost"
               onClick={() => {
                 setFilter(EMPTY_FILTER);
               }}
@@ -228,7 +228,7 @@ function SalesHistory({ switcher }: { switcher: ReactNode }) {
               <Loading label={HISTORY_MESSAGES.loadingMore} />
             ) : hasNextPage ? (
               <Button
-                variant="light"
+                variant="ghost"
                 onClick={() => {
                   void fetchNextPage();
                 }}

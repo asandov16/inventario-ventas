@@ -1,16 +1,51 @@
-/* Ported from prototype v2 (.list, .row, .bar, .card, .opts). */
+/* Por cobrar (prototype v3: .hero, accounts as .card with a bar). */
 .list {
+  display: grid;
+  gap: 10px;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.list > li {
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--color-card);
   box-shadow: var(--shadow-card);
-  list-style: none;
 }
 
-.list li + li {
-  border-top: 1px solid var(--color-line);
+.heroBlock {
+  margin-bottom: 12px;
+}
+
+.heroSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.heroBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 10%);
+  font-size: 13px;
+}
+
+.heroBox > strong {
+  font-size: 20px;
+}
+
+.heroOverdue {
+  color: #ffb3bd;
+}
+
+.heroNext {
+  color: var(--color-gold-bright);
 }
 
 .row {
@@ -40,9 +75,19 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-gold-soft);
-  color: #8a6223;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
   font-weight: 700;
+}
+
+.avatarBad {
+  background: var(--color-bad-soft);
+  color: var(--color-bad);
+}
+
+.avatarOk {
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
 }
 
 .main {

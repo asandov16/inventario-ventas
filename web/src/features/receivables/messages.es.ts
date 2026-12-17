@@ -2,12 +2,12 @@
 export const RECEIVABLES_MESSAGES = {
   title: 'Cuentas por cobrar',
   aside: 'Ventas a pagos',
-  totalLabel: 'Total por cobrar',
-  accountsHint: (count: number) => `${String(count)} ${count === 1 ? 'cuenta' : 'cuentas'}`,
-  overdueLabel: 'Vencido',
-  customersHint: (count: number) => `${String(count)} ${count === 1 ? 'cliente' : 'clientes'}`,
-  next7Label: 'Próx. 7 días',
-  next7Hint: 'cuotas',
+  totalLabel: (count: number) =>
+    `Te deben · ${String(count)} ${count === 1 ? 'cuenta' : 'cuentas'}`,
+  overdueLabel: (count: number) =>
+    `Vencido · ${String(count)} ${count === 1 ? 'cliente' : 'clientes'}`,
+  next7Label: 'Vence en 7 días',
+  rowPaid: (pct: number) => `${String(pct)} % pagado`,
   tabsLabel: 'Cuentas',
   tabOpen: (count: number) => `Pendientes (${String(count)})`,
   tabSettled: (count: number) => `Liquidadas (${String(count)})`,

@@ -133,9 +133,9 @@ test.describe('Narrow phones (360 px): no field sticks out', () => {
     await tab(page, 'Inventario').click();
     const inventory = page.getByRole('region', { name: 'Inventario' });
     await inventory.getByRole('tab', { name: '＋ Agregar stock' }).click();
-    await expect(inventory.getByLabel('Costo unitario')).toBeVisible();
+    await expect(inventory.getByLabel('Costo de cada unidad')).toBeVisible();
     await expectNoOverflow(page, inventory);
-    await inventory.getByRole('radio', { name: /Producto nuevo/ }).click();
+    await inventory.getByRole('radio', { name: /Un producto nuevo/ }).click();
     await expectNoOverflow(page, inventory);
   });
 

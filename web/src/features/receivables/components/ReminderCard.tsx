@@ -56,7 +56,7 @@ export function ReminderCard({ sale }: { sale: SaleDetail }) {
         <p className={styles.muted}>{RECEIVABLES_MESSAGES.askBody}</p>
         <div className={styles.two}>
           <Button
-            variant="light"
+            variant="ghost"
             disabled={isPending}
             onClick={() => {
               setIsAsking(false);
@@ -127,7 +127,7 @@ export function ReminderCard({ sale }: { sale: SaleDetail }) {
       )}
       <Button
         block
-        variant="light"
+        variant="ghost"
         className={styles.copy}
         onClick={() => {
           void copyMessage();

@@ -85,11 +85,11 @@
   gap: 12px;
   align-items: center;
   margin-top: 14px;
-  padding: 12px 12px 12px 16px;
-  border-radius: 16px;
-  background: var(--color-ink);
+  padding: 8px 8px 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
   box-shadow: var(--shadow-floating);
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .cartInfo {
@@ -98,8 +98,8 @@
 
 .cartUnits {
   margin: 0;
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .cartClear {
@@ -119,19 +119,14 @@
   content: '';
 }
 
-.cartTotal {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
 .chargeButton {
   min-height: var(--touch-target-min);
-  padding: 10px 18px;
+  padding: 12px 22px;
   border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-gold);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
   color: #fff;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -210,16 +205,27 @@
   margin-bottom: 14px;
 }
 
-.customerLabel {
-  margin: 0 0 6px;
-  color: var(--color-ink-2);
-  font-size: 14px;
+.checkoutTotal {
+  margin: 2px 0 12px;
+  text-align: center;
+}
+
+.checkoutTotalLabel {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
   font-weight: 600;
 }
 
-.customerHint {
-  color: var(--color-muted);
-  font-weight: 400;
+.checkoutTotalValue {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.planHeading {
+  margin: 12px 0 6px;
+  font-weight: 700;
 }
 
 .summary {

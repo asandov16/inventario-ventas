@@ -247,3 +247,90 @@
   margin-top: 10px;
   color: var(--color-bad);
 }
+
+/* "Unidades en stock" with the three-color bar (prototype v3). */
+.stockCard {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+.stockLabel {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stockUnits {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stockBar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+}
+
+.stockBar > i {
+  border-radius: var(--radius-pill);
+}
+
+.stock_ok,
+.legend_ok {
+  --dot: var(--color-ok);
+
+  background: var(--color-ok);
+}
+
+.stock_low,
+.legend_low {
+  --dot: var(--color-warn);
+
+  background: var(--color-warn);
+}
+
+.stock_out,
+.legend_out {
+  --dot: var(--color-bad);
+
+  background: var(--color-bad);
+}
+
+.stockLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 8px 0 10px;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  list-style: none;
+}
+
+.stockLegend li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: none;
+}
+
+.stockLegend li::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--dot);
+  content: '';
+}
+
+.valueLine {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  font-size: 15px;
+}

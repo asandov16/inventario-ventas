@@ -4,6 +4,7 @@ import { formatRelativeTime } from '@/shared/domain/dates';
 import { Badge } from '@/shared/ui/Badge';
 import { Banner } from '@/shared/ui/Banner';
 import { BusyButton } from '@/shared/ui/BusyButton';
+import { StepHeader } from '@/shared/ui/StepHeader';
 import { Button } from '@/shared/ui/Button';
 import { ChoiceGroup } from '@/shared/ui/ChoiceGroup';
 import { TextField } from '@/shared/ui/TextField';
@@ -170,7 +171,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
           {done.productId && (
             <div className={styles.two}>
               <Button
-                variant="light"
+                variant="ghost"
                 onClick={() => {
                   if (done.productId) onViewProduct(done.productId);
                 }}
@@ -178,7 +179,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
                 {INVENTORY_MESSAGES.viewProduct}
               </Button>
               <Button
-                variant="light"
+                variant="ghost"
                 onClick={() => {
                   setDone(null);
                   setMode('new');
@@ -199,7 +200,9 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
           void (mode === 'existing' ? saveRestock() : saveProduct(false));
         }}
       >
+        <StepHeader number={1} title={INVENTORY_MESSAGES.whatLabel} />
         <ChoiceGroup<Mode>
+          hideLabel
           label={INVENTORY_MESSAGES.whatLabel}
           value={mode}
           onChange={changeMode}
@@ -350,7 +353,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
               <Button
                 key={candidate.id}
                 block
-                variant="light"
+                variant="ghost"
                 onClick={() => {
                   addToExisting(candidate);
                 }}
@@ -360,7 +363,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
             ))}
             <BusyButton
               block
-              variant="light"
+              variant="ghost"
               busy={isCreating}
               busyLabel={INVENTORY_MESSAGES.savingProduct}
               onClick={() => {
@@ -377,6 +380,8 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
         <BusyButton
           type="submit"
           block
+          variant="save"
+          size="lg"
           busy={mode === 'existing' ? isRestocking : isCreating}
           busyLabel={
             mode === 'existing'

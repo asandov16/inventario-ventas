@@ -160,7 +160,7 @@ function ProductBody({ product, onDirtyChange, onClose, onRestock }: ProductBody
       {canRestock && (
         <Button
           block
-          variant="light"
+          variant="ghost"
           onClick={() => {
             onRestock(product.id);
           }}

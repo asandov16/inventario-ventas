@@ -41,17 +41,17 @@ test.describe('Inventario: list and product detail (CU-08, F6-T01/T02)', () => {
     await signInAndWait(page, USERS.seller);
     const inventory = await openInventory(page);
 
-    await expect(inventory.getByText('Unidades')).toBeVisible();
+    await expect(inventory.getByText('Unidades en stock')).toBeVisible();
     await expect(inventory.getByText('Valor a precio de venta')).toBeVisible();
     await expect(inventory.getByText('Valor a costo')).toHaveCount(0);
 
-    // RN-10 labels and the "Stock bajo" chip.
+    // RN-10 labels and the "Por reponer" chip.
     await expect(productRow(inventory, PULSERA)).toContainText('Agotado');
     await expect(productRow(inventory, AMBAR)).toContainText('Bajo');
-    await inventory.getByRole('button', { name: '⚠️ Stock bajo' }).click();
+    await inventory.getByRole('button', { name: 'Por reponer' }).click();
     await expect(productRow(inventory, ROSA)).toHaveCount(0);
     await expect(productRow(inventory, AMBAR)).toBeVisible();
-    await inventory.getByRole('button', { name: '⚠️ Stock bajo' }).click();
+    await inventory.getByRole('button', { name: 'Por reponer' }).click();
 
     // Search by code, without accents.
     await inventory.getByRole('searchbox', { name: 'Buscar en el inventario' }).fill('per-001');
@@ -99,7 +99,7 @@ test.describe('Inventario: list and product detail (CU-08, F6-T01/T02)', () => {
     await productRow(inventory, ROSA).click();
     const sheet = page.getByRole('dialog', { name: ROSA });
     // The admin's detail is the edit form: the cost field and the live margin.
-    await expect(sheet.getByLabel('Costo unitario')).toHaveValue('19000');
+    await expect(sheet.getByLabel('Costo de cada unidad')).toHaveValue('19000');
     await expect(sheet.getByText(/^Margen: 50% · ganancia ₡19.000 por unidad$/)).toBeVisible();
   });
 });

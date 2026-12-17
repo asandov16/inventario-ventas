@@ -37,7 +37,7 @@ test('a seller corrects a phone typo from the record; a taken phone says whose i
 
   let record = await openHerRecord(page);
   await expect(record.getByText('📱 1230-0005')).toBeVisible();
-  await record.getByRole('button', { name: '✏️ Corregir datos' }).click();
+  await record.getByRole('button', { name: '✏️ Corregir datos del cliente' }).click();
   const form = record.getByRole('form', { name: 'Editar cliente' });
   const save = form.getByRole('button', { name: 'Guardar cambios' });
   await expect(save).toBeDisabled();
@@ -69,7 +69,7 @@ test('a seller corrects a phone typo from the record; a taken phone says whose i
 
   // Put the seed back.
   record = await openHerRecord(page);
-  await record.getByRole('button', { name: '✏️ Corregir datos' }).click();
+  await record.getByRole('button', { name: '✏️ Corregir datos del cliente' }).click();
   await record.getByLabel('Teléfono (8 números)').fill('12300005');
   await record.getByRole('button', { name: 'Guardar cambios' }).click();
   await expect(record.getByText('📱 1230-0005')).toBeVisible();

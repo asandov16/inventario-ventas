@@ -111,7 +111,7 @@ export function VoidPanel({ sale }: { sale: SaleDetail }) {
       {failure && <Banner kind="error" title={failure} />}
       <div className={styles.two}>
         <Button
-          variant="light"
+          variant="ghost"
           disabled={isPending}
           onClick={() => {
             setIsOpen(false);

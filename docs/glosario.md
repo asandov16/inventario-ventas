@@ -36,7 +36,8 @@ La interfaz y los documentos usan el lenguaje del negocio, en español. El códi
 | Ficha del cliente      | `customer record`       | `get_customer_detail`, `v_customers_list`; se abre con `?cliente=<id>`                                        |
 | Guía (¿Cómo se hace?)  | `guide`                 | Feature `guides`; los elementos señalados llevan `data-guide` (`GUIDE_TARGETS`)                               |
 | Stock / Quedan N       | `stock`                 | `products.stock`                                                                                              |
-| Stock mínimo           | `min stock`             | `products.min_stock`                                                                                          |
+| Stock mínimo           | `min stock`             | `products.min_stock`; en pantalla: "Avisar con (unidades)"                                                    |
+| Por reponer            | `low or out of stock`   | `stock_status in ('low', 'out')`; chip de Inventario (antes "Stock bajo")                                     |
 | Ingreso de stock       | `restock`               | `inventory_movements.type = 'restock'`                                                                        |
 | Ajuste de conteo       | `adjustment`            | `inventory_movements.type = 'adjustment'`                                                                     |
 | Costo                  | `unit cost`             | `product_costs`, `sale_item_costs`, `inventory_movement_costs` (ADR-036)                                      |
