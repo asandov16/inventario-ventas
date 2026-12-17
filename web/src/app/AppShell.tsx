@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { CustomerSheet } from '@/features/customers';
 import { GUIDES_SHEET_PARAM, GuideOverlay, GuidesSheet, WelcomeBanner } from '@/features/guides';
 import { useBadgeCounts } from '@/features/home';
+import { PROFILE_SHEET_PARAM, ProfileSheet } from '@/features/profile';
 import { AccountSheet } from '@/features/receivables';
 import { SaleDetailSheet } from '@/features/sales';
 import { useCurrentProfile } from '@/features/session';
@@ -15,7 +16,7 @@ import { cx } from '@/shared/ui/cx';
 import styles from './AppShell.module.css';
 import { Header } from './Header';
 import { APP_MESSAGES } from './messages.es';
-import { SECTIONS, sectionIndexForPath } from './sections';
+import { legacyProfileRedirect, SECTIONS, sectionIndexForPath } from './sections';
 import { OfflineBanner } from './StatusBanners';
 import { SwipeHint } from './SwipeHint';
 import { TabBar } from './TabBar';
@@ -32,7 +33,7 @@ function isModalOpen(): boolean {
   return document.querySelector('[aria-modal="true"]') !== null;
 }
 
-/** Header + swipeable Track of the six sections + TabBar (RF-UX-01 to 04). */
+/** Header + swipeable Track of the five sections + TabBar (RF-UX-01 to 04). */
 export function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -40,6 +41,7 @@ export function AppShell() {
   const activeSection = SECTIONS[activeIndex] ?? SECTIONS[0];
   const profile = useCurrentProfile();
   const guidesSheet = useUrlSheet(GUIDES_SHEET_PARAM);
+  const profileSheet = useUrlSheet(PROFILE_SHEET_PARAM);
   // Other phones' changes refresh this one (RNF-04, F7-T06).
   useRealtimeSync(profile.business.id);
   // Red counters of the tab bar (RF-UX-04, F7-T05).
@@ -49,6 +51,12 @@ export function AppShell() {
     receivables: badgeCounts.data?.overdueAccounts ?? 0,
     inventory: badgeCounts.data?.stockAlerts ?? 0,
   };
+
+  // Old /perfil addresses open Inicio with the Perfil sheet (ADR-044); replace, so back works.
+  useEffect(() => {
+    const target = legacyProfileRedirect(location.pathname);
+    if (target) void navigate(target, { replace: true });
+  }, [location.pathname, navigate]);
 
   // Changing section replaces the history entry: "back" closes sheets or
   // leaves the app instead of walking through every section visited.
@@ -80,7 +88,7 @@ export function AppShell() {
       <Header
         sectionLabel={activeSection?.label ?? ''}
         onOpenProfile={() => {
-          goTo(SECTIONS.findIndex((section) => section.id === 'profile'));
+          profileSheet.open();
         }}
         onOpenHelp={() => {
           guidesSheet.open();
@@ -94,6 +102,7 @@ export function AppShell() {
       <SaleDetailSheet />
       <AccountSheet />
       <CustomerSheet />
+      <ProfileSheet />
       <GuidesSheet />
       <GuideOverlay />
       <button

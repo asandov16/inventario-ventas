@@ -74,6 +74,27 @@ const backupLabels: BackupLabels = {
 
 export const PROFILE_MESSAGES = {
   title: 'Perfil',
+  // Perfil as a sheet from the avatar (Interface v2, ADR-044, RF-NAV-03)
+  sheet: {
+    accountTitle: 'Mi cuenta',
+    businessTitle: 'El negocio',
+    adminOnly: 'Administrador',
+    back: 'Atrás',
+    open: (what: string) => `Abrir ${what}`,
+    rows: {
+      permisos: { title: 'Lo que puedo hacer', hint: 'Lo que tu cuenta te permite' },
+      contrasena: { title: 'Cambiar contraseña', hint: 'Al menos 10 caracteres' },
+      privacidad: { title: 'Uso de los datos', hint: 'Qué se guarda y quién lo ve' },
+      guias: { title: 'Guías: ¿cómo se hace?', hint: 'Te enseñan paso a paso' },
+      negocio: {
+        title: 'Negocio',
+        hint: 'Nombre, categorías, métodos de pago y proveedores',
+      },
+      datos: { title: 'Datos', hint: 'Respaldo en Excel y saldos del cuaderno' },
+      usuarios: { title: 'Usuarios', hint: 'Personas que usan la app' },
+      acerca: { title: 'Acerca de la app', hint: 'Versión y ayuda' },
+    },
+  },
   tabsLabel: 'Secciones del perfil',
   tabs: { account: 'Mi cuenta', business: 'Negocio', data: 'Datos', users: 'Usuarios' },
 

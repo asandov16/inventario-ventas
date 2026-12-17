@@ -1,2 +1,2 @@
 // Public API of the profile feature: the only entry point for other modules.
-export { ProfileSection } from './components/ProfileSection';
+export { PROFILE_SHEET_PARAM, ProfileSheet } from './components/ProfileSheet';

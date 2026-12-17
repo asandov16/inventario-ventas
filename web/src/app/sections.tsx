@@ -3,17 +3,16 @@ import type { ComponentType, ReactNode } from 'react';
 import { HistorySection } from '@/features/history';
 import { HomeSection } from '@/features/home';
 import { InventorySection } from '@/features/inventory';
-import { ProfileSection } from '@/features/profile';
 import { ReceivablesSection } from '@/features/receivables';
 import { SellSection } from '@/features/sales';
 
 import { APP_MESSAGES } from './messages.es';
 
 /**
- * The six sections of the app, in Track order (RF-UX-01). Paths are the
+ * The five sections of the app (Interface v2, ADR-044: Perfil opens from the avatar), in Track order (RF-UX-01). Paths are the
  * visible Spanish routes; ids are the English names used in code.
  */
-export type SectionId = keyof typeof APP_MESSAGES.sections;
+export type SectionId = 'home' | 'sell' | 'history' | 'receivables' | 'inventory';
 
 export interface Section {
   id: SectionId;
@@ -80,18 +79,6 @@ export const SECTIONS: readonly Section[] = [
     ),
     Component: InventorySection,
   },
-  {
-    id: 'profile',
-    path: '/perfil',
-    label: APP_MESSAGES.sections.profile,
-    icon: (
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-      </>
-    ),
-    Component: ProfileSection,
-  },
 ];
 
 /** Index of the section for a path; unknown paths fall back to Inicio. */
@@ -99,4 +86,13 @@ export function sectionIndexForPath(pathname: string): number {
   const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : pathname;
   const index = SECTIONS.findIndex((section) => section.path === normalized);
   return index === -1 ? 0 : index;
+}
+
+/** Old Perfil address (links, installed shortcuts): Inicio with the Perfil sheet (ADR-044). */
+export const PROFILE_PATH = '/perfil';
+
+/** Where an old /perfil address goes now, or null when the path needs no redirect. */
+export function legacyProfileRedirect(pathname: string): string | null {
+  const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : pathname;
+  return normalized === PROFILE_PATH ? '/?perfil=1' : null;
 }

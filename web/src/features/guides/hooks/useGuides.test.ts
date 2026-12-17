@@ -54,11 +54,9 @@ describe('buildGuide', () => {
 });
 
 describe('targets marked outside the features', () => {
-  it('match the names the app shell writes (TabBar: tab-<section id>, Header: help)', () => {
-    const shell = ['home', 'sell', 'history', 'receivables', 'inventory', 'profile'].map(
-      (id) => `tab-${id}`,
-    );
+  it('match the names the app shell writes (TabBar: tab-<section id>, Header: help, avatar)', () => {
+    const shell = ['home', 'sell', 'history', 'receivables', 'inventory'].map((id) => `tab-${id}`);
     const known = new Set<string>(Object.values(GUIDE_TARGETS));
-    for (const name of [...shell, 'help']) expect(known.has(name)).toBe(true);
+    for (const name of [...shell, 'help', 'avatar']) expect(known.has(name)).toBe(true);
   });
 });

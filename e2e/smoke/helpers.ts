@@ -34,3 +34,28 @@ export async function signInAndWait(page: Page, email: string) {
 export function tab(page: Page, label: string) {
   return page.getByRole('navigation', { name: 'Secciones' }).getByRole('button', { name: label });
 }
+
+/** Perfil panels (Interface v2, ADR-044): each one is a row of the Perfil sheet. */
+export type ProfilePanel =
+  | 'Lo que puedo hacer'
+  | 'Cambiar contraseña'
+  | 'Uso de los datos'
+  | 'Negocio'
+  | 'Datos'
+  | 'Usuarios'
+  | 'Acerca de la app';
+
+/**
+ * Opens Perfil from the avatar and, if asked, one of its panels. Returns the sheet (its
+ * accessible name is the panel's title, or "Perfil" for the list).
+ */
+export async function openProfile(page: Page, panel?: ProfilePanel) {
+  await page.getByRole('button', { name: 'Abrir perfil' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Perfil' });
+  await expect(sheet).toBeVisible();
+  if (!panel) return sheet;
+  await sheet.getByRole('button', { name: `Abrir ${panel}` }).click();
+  const panelSheet = page.getByRole('dialog', { name: panel });
+  await expect(panelSheet).toBeVisible();
+  return panelSheet;
+}

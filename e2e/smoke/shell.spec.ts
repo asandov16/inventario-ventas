@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { signIn, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
+import { openProfile, signIn, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
 
 const SECTIONS = [
   { label: 'Inicio', path: '/' },
@@ -8,7 +8,6 @@ const SECTIONS = [
   { label: 'Historial', path: '/historial' },
   { label: 'Por cobrar', path: '/por-cobrar' },
   { label: 'Inventario', path: '/inventario' },
-  { label: 'Perfil', path: '/perfil' },
 ] as const;
 
 test.describe('app shell (F3)', () => {
@@ -16,9 +15,13 @@ test.describe('app shell (F3)', () => {
     await skipSwipeHint(page);
   });
 
-  test('admin signs in, visits the six sections and signs out', async ({ page }) => {
+  test('admin signs in, visits the five sections and signs out', async ({ page }) => {
     await signInAndWait(page, USERS.admin);
     await expect(page.getByRole('heading', { level: 1, name: 'Mi Negocio' })).toBeVisible();
+    // Five sections (Interface v2, ADR-044): Perfil is not a tab any more.
+    await expect(
+      page.getByRole('navigation', { name: 'Secciones' }).getByRole('button'),
+    ).toHaveCount(5);
 
     for (const section of SECTIONS) {
       await tab(page, section.label).click();
@@ -33,24 +36,49 @@ test.describe('app shell (F3)', () => {
     });
     await expect(page).toHaveURL('/historial');
 
-    // Sign out asks first, then returns to the sign-in screen.
-    await tab(page, 'Perfil').click();
-    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    // Sign out (last in the Perfil sheet) asks first, then returns to the sign-in screen.
+    const profile = await openProfile(page);
+    await profile.getByRole('button', { name: 'Cerrar sesión' }).click();
     const dialog = page.getByRole('alertdialog', { name: '¿Cerrar sesión?' });
     await dialog.getByRole('button', { name: 'Cerrar sesión' }).click();
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
   });
 
-  test('the phone back button closes a sheet instead of leaving', async ({ page }) => {
+  test('the avatar opens Perfil over the section; back returns step by step', async ({ page }) => {
     await signInAndWait(page, USERS.admin);
-    await tab(page, 'Perfil').click();
-    await page.getByRole('button', { name: 'Acerca de la app' }).click();
-    await expect(page.getByRole('dialog', { name: 'Acerca de la app' })).toBeVisible();
-    await expect(page).toHaveURL('/perfil?acerca=1');
+    await tab(page, 'Inventario').click();
+    const about = await openProfile(page, 'Acerca de la app');
+    await expect(page).toHaveURL('/inventario?perfil=acerca');
 
+    // Back: from the panel to the list, then out of Perfil, still in Inventario.
     await page.goBack();
-    await expect(page.getByRole('dialog', { name: 'Acerca de la app' })).toBeHidden();
-    await expect(page).toHaveURL('/perfil');
+    await expect(about).toBeHidden();
+    await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    await expect(page).toHaveURL('/inventario?perfil=1');
+    await page.goBack();
+    await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeHidden();
+    await expect(page).toHaveURL('/inventario');
+
+    // The panel's own Atrás also returns to the list; Escape (or Cerrar) closes Perfil.
+    await openProfile(page, 'Usuarios');
+    await page.getByRole('button', { name: 'Atrás' }).click();
+    await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    await page
+      .getByRole('dialog', { name: 'Perfil' })
+      .getByRole('button', { name: 'Abrir Usuarios' })
+      .click();
+    await expect(page.getByRole('dialog', { name: 'Usuarios' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page).toHaveURL('/inventario');
+  });
+
+  test('an old /perfil address opens Inicio with the Perfil sheet', async ({ page }) => {
+    await signInAndWait(page, USERS.admin);
+    await page.goto('/perfil');
+    await expect(page).toHaveURL('/?perfil=1');
+    await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    await expect(tab(page, 'Inicio')).toHaveAttribute('aria-current', 'page');
   });
 
   test('the seller does not see cost data; the admin does', async ({ page }) => {
@@ -88,4 +116,25 @@ test('first visit on a phone shows the swipe hint once', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Entendido' })).toHaveCount(0);
+});
+
+test.describe('Floating bar (Interface v2, 360 px)', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('the bar never covers the last row of a list', async ({ page }) => {
+    await skipSwipeHint(page);
+    await signInAndWait(page, USERS.admin);
+    await tab(page, 'Historial').click();
+    const history = page.getByRole('region', { name: 'Historial' });
+    await expect(history.getByRole('button', { name: /^Venta #\d+ a / }).first()).toBeVisible();
+    // Scroll the section to its end, then compare the last sale with the top of the bar.
+    await history.evaluate((section) => {
+      section.closest('[class*="panel"]')?.scrollTo({ top: 1e6, behavior: 'instant' });
+    });
+    const last = history.getByRole('button', { name: /^Venta #\d+ a / }).last();
+    const lastBox = await last.boundingBox();
+    const barBox = await page.getByRole('navigation', { name: 'Secciones' }).boundingBox();
+    expect(lastBox && barBox).toBeTruthy();
+    if (lastBox && barBox) expect(lastBox.y + lastBox.height).toBeLessThanOrEqual(barBox.y);
+  });
 });
