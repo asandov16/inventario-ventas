@@ -1,15 +1,53 @@
-/* Ported from prototype v2 (.list, .row, .alert, .ai, .chart, .legend, .hbar, .mix). */
-.list {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+/* Inicio as the dashboard (prototype v3: .hero, .tile, .card, .row, .bar, ADR-046). */
+.dashboard {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.summary {
+  display: grid;
+  gap: 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  padding: 14px;
   border-radius: var(--radius-card);
   background: var(--color-card);
   box-shadow: var(--shadow-card);
+}
+
+.cardTitle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.countBadge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bad-soft);
+  color: var(--color-bad);
+  font-size: 13px;
+}
+
+.list {
+  margin: 0 -14px;
+  padding: 0;
   list-style: none;
 }
 
-.list li + li {
+.list li + li,
+.list li + .row,
+.row + .row {
   border-top: 1px solid var(--color-line);
 }
 
@@ -25,11 +63,10 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
 }
 
-.row:disabled {
-  cursor: default;
+button.row {
+  cursor: pointer;
 }
 
 .row:focus-visible {
@@ -37,8 +74,12 @@
   outline-offset: -2px;
 }
 
-.icon,
-.mark {
+/* Something saved in the last minutes (RF-FB-07). */
+.justSaved {
+  background: var(--color-ok-soft);
+}
+
+.icon {
   display: grid;
   flex: none;
   place-items: center;
@@ -47,20 +88,6 @@
   border-radius: 12px;
   background: var(--color-brand-soft);
   font-size: 17px;
-}
-
-.mark {
-  font-weight: 700;
-}
-
-.markBad {
-  background: var(--color-bad-soft);
-  color: var(--color-bad);
-}
-
-.markWarn {
-  background: var(--color-warn-soft);
-  color: var(--color-warn);
 }
 
 .main {
@@ -75,123 +102,137 @@
 }
 
 .meta {
+  margin: 0;
   color: var(--color-muted);
   font-size: 13px;
 }
 
+.urgent {
+  color: var(--color-bad);
+}
+
 .amount {
+  display: flex;
   flex: none;
+  flex-direction: column;
+  align-items: flex-end;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.warnText {
-  color: var(--color-warn);
+.chevron {
+  flex: none;
+  color: var(--color-muted);
+  font-size: 22px;
 }
 
-.more {
-  display: grid;
-  place-items: center;
-  margin-top: 12px;
-}
-
-.period {
-  max-width: 260px;
-}
-
-.card {
-  margin-bottom: 12px;
-  padding: 14px;
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  box-shadow: var(--shadow-card);
-}
-
-.cardTitle {
-  margin: 0 0 8px;
-  font-size: 15px;
-}
-
-.chart {
+.moreLink {
   display: block;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  min-height: var(--touch-target-min);
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.allGood {
+  margin: 0;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 28px 14px;
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.donut {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0;
 }
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 8px 0 0;
-  color: var(--color-ink-2);
-  font-size: 12px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.legend i {
+.legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legendName {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.legendName i {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 5px;
-  border-radius: 3px;
-  vertical-align: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
 }
 
 .swatchCash {
-  background: var(--color-series-1);
+  background: var(--color-brand-deep);
 }
 
 .swatchInstallments {
-  background: var(--color-series-2);
+  background: var(--color-gold-bright);
 }
 
-.mix {
+.bars {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
   display: flex;
-  gap: 2px;
-  height: 14px;
-  margin: 6px 0;
-  overflow: hidden;
-  border-radius: 7px;
-}
-
-.mix i {
-  display: block;
-  height: 100%;
-}
-
-.hbar {
-  display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  margin: 8px 0;
-  font-size: 13px;
 }
 
-.hbarLabel {
-  width: 42%;
+.rank {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-weight: 800;
+}
+
+.track {
+  height: 6px;
+  margin-top: 8px;
   overflow: hidden;
-  color: var(--color-ink-2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
 }
 
-.hbarTrack {
-  flex: 1;
-  height: 10px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: #f1ece6;
-}
-
-.hbarTrack i {
+.track > i {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
-  background: var(--color-series-1);
-}
-
-.hbarValue {
-  width: 72px;
-  font-weight: 600;
-  text-align: right;
+  border-radius: inherit;
+  background: var(--color-brand);
 }

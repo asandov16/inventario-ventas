@@ -1,4 +1,4 @@
-// Spanish copy for the home feature (CU-12, CU-13, F7-T01 to T05, prototype v2).
+// Spanish copy for Inicio, the dashboard (CU-12, CU-13, ADR-046, prototype v3).
 export const HOME_MESSAGES = {
   title: 'Inicio',
   greeting: {
@@ -6,19 +6,60 @@ export const HOME_MESSAGES = {
     afternoon: (name: string) => `Buenas tardes, ${name}`,
     evening: (name: string) => `Buenas noches, ${name}`,
   },
-  salesToday: 'Ventas de hoy',
-  sales30Days: 'Últimos 30 días',
-  receivable: 'Por cobrar',
-  lowStock: 'Stock bajo',
-  lowStockHint: (count: number) => (count === 1 ? 'producto' : 'productos'),
-  tabsLabel: 'Vista de Inicio',
-  tabs: { activity: 'Actividad', status: 'Estado', analytics: 'Análisis' },
+  periodLabel: 'Periodo',
+  periods: { 1: 'Hoy', 7: '7 días', 30: '30 días' },
+  loading: 'Calculando…',
+
+  // Main card (RF-DSH-03)
+  soldLabel: { 1: 'Vendido · hoy', 7: 'Vendido · últimos 7 días', 30: 'Vendido · últimos 30 días' },
+  previousName: { 1: 'ayer a esta hora', 7: 'los 7 días anteriores', 30: 'los 30 días anteriores' },
+  change: (pct: number) => `${pct >= 0 ? '▲' : '▼'} ${String(Math.abs(pct))} %`,
+  versus: (previous: string, sales: string) => `vs. ${previous} · ${sales}`,
+  nothingToCompare: (sales: string, previous: string) =>
+    `${sales} · sin ventas ${previous} para comparar`,
+  salesCount: (count: number) => `${String(count)} ${count === 1 ? 'venta' : 'ventas'}`,
+  trendLabel: { 1: 'Ventas por hora de hoy', 7: 'Ventas por día', 30: 'Ventas por día' },
+
+  // Tiles (RF-DSH-04)
+  collected: 'Cobrado',
+  paymentsCount: (count: number) =>
+    `${String(count)} ${count === 1 ? 'pago recibido' : 'pagos recibidos'}`,
+  profit: 'Ganancia',
+  margin: (pct: number) => `${String(pct)} % de margen`,
+  average: 'Venta promedio',
+  averageHint: 'por venta',
+
+  // Necesita atención (RF-DSH-05)
+  attentionTitle: 'Necesita atención',
+  attentionCount: (count: number) => `${String(count)} ${count === 1 ? 'aviso' : 'avisos'}`,
+  attentionAll: (count: number) => `Ver las ${String(count)}`,
+  attentionLess: 'Ver menos',
+  allGood: '✅ Todo en orden',
+  allGoodBody: 'No hay cuentas vencidas ni productos por reponer.',
+  urgent: 'Urgente',
+
+  // Charts (RF-DSH-06, 07, 10)
+  emptyTitle: 'No hay ventas en este periodo',
+  emptyBody: 'Cuando registres ventas, aquí verás cómo pagan y qué se vende más.',
+  mixTitle: '¿Cómo pagan?',
+  mixCenter: (count: number) => (count === 1 ? 'venta' : 'ventas'),
+  mixDescription: (cashPct: number, installmentsPct: number) =>
+    `De contado ${String(cashPct)} %, a pagos ${String(installmentsPct)} %`,
+  cash: 'De contado',
+  installments: 'A pagos',
+  byCategoryTitle: 'Por categoría',
+  units: (count: number) => `${String(count)} ${count === 1 ? 'unidad' : 'unidades'}`,
+  topTitle: 'Lo que más se vende',
+  topQty: (qty: number) => `${String(qty)} ${qty === 1 ? 'vendido' : 'vendidos'}`,
+
+  // Lo último que pasó (RF-DSH-08)
+  latestTitle: 'Lo último que pasó',
+  justSaved: 'Nuevo',
 
   // Actividad (F7-T02)
   activityEmptyTitle: 'Sin actividad todavía',
   activityEmptyBody: 'Las ventas, abonos y movimientos de inventario aparecerán aquí.',
   activityLoading: 'Cargando actividad…',
-  activityMore: 'Ver más',
   activityMeta: (when: string, actor: string | null) => (actor ? `${when} · ${actor}` : when),
   activity: {
     sale: (folio: string, customer: string) => `Venta #${folio} a ${customer}`,
@@ -43,11 +84,7 @@ export const HOME_MESSAGES = {
     string
   >,
 
-  // Estado (F7-T03)
-  statusEmptyTitle: '✅ Todo en orden',
-  statusEmptyBody: 'No hay cuentas vencidas ni productos con stock bajo.',
-  statusLoading: 'Revisando…',
-  severity: { urgent: 'Urgente', attention: 'Atención' },
+  // Avisos (v_alerts, RF-DSH-05)
   alert: {
     overdue_installment: (customer: string, amount: string) =>
       `${customer} tiene ${amount} vencido`,
@@ -58,33 +95,6 @@ export const HOME_MESSAGES = {
     out_of_stock: (product: string) => `${product} está agotado`,
     low_stock: (product: string, left: string) => `${product}: quedan ${left}`,
     productDetail: 'Toca para ver el producto',
+    saleDetail: 'Toca para ver la venta',
   },
-
-  // Análisis (F7-T04)
-  periodLabel: 'Período',
-  period: (days: number) => `${String(days)} días`,
-  analyticsLoading: 'Calculando…',
-  analyticsEmptyTitle: 'No hay ventas en este periodo',
-  analyticsEmptyBody: 'Cuando registres ventas, aquí verás el resumen.',
-  sold: 'Vendido',
-  salesCount: (count: number) => `${String(count)} ${count === 1 ? 'venta' : 'ventas'}`,
-  collected: 'Cobrado',
-  collectedHint: 'dinero recibido',
-  average: 'Venta promedio',
-  averageHint: 'por venta',
-  profit: 'Ganancia bruta',
-  marginHint: (pct: number) => `${String(pct)}% margen`,
-  salesLabel: 'Ventas',
-  salesHint: 'en el periodo',
-  byDay: 'Ventas por día',
-  byDayLabel: 'Ventas por día, contado y a pagos',
-  barTitle: (day: string, total: string) => `${day}: ${total}`,
-  cash: 'Contado',
-  installments: 'A pagos',
-  legend: (label: string, amount: string) => `${label} ${amount}`,
-  mixTitle: 'Contado vs. a pagos',
-  mixLegend: (label: string, pct: number) => `${label} · ${String(pct)}%`,
-  topTitle: 'Productos más vendidos',
-  topQty: (qty: number) => `×${String(qty)}`,
-  byCategoryTitle: 'Por categoría',
 } as const;

@@ -9,6 +9,8 @@ export const GUIDE_TARGETS = {
   tabReceivables: 'tab-receivables',
   tabInventory: 'tab-inventory',
   help: 'help',
+  homePeriod: 'home-period',
+  homeAttention: 'home-attention',
   sellSearch: 'sell-search',
   sellCatalog: 'sell-catalog',
   sellCart: 'sell-cart',

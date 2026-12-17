@@ -4,34 +4,9 @@ import { toAppError } from '@/shared/api/errors';
 import { callRpc } from '@/shared/api/rpc';
 import { supabase } from '@/shared/api/supabaseClient';
 
-import type {
-  ActivityEntry,
-  ActivityType,
-  Analytics,
-  DashboardSummary,
-  HomeAlert,
-} from '../domain/home';
+import type { ActivityEntry, ActivityType, Analytics, HomeAlert, Period } from '../domain/home';
 
 const money = z.number().int();
-
-const summarySchema = z.object({
-  status: z.literal('ok'),
-  sales_today: money,
-  sales_30_days: money,
-  receivable_total: money,
-  low_stock_count: z.number().int(),
-});
-
-/** The four numbers of Inicio (get_dashboard_summary, RF-DSH-01). */
-export async function fetchDashboardSummary(): Promise<DashboardSummary> {
-  const row = summarySchema.parse(await callRpc('get_dashboard_summary', {}));
-  return {
-    salesTodayColones: row.sales_today,
-    sales30DaysColones: row.sales_30_days,
-    receivableColones: row.receivable_total,
-    lowStockCount: row.low_stock_count,
-  };
-}
 
 const ACTIVITY_TYPES = [
   'sale',
@@ -134,34 +109,57 @@ export async function fetchAlerts(): Promise<HomeAlert[]> {
 const analyticsSchema = z
   .object({
     status: z.literal('ok'),
-    days: z.union([z.literal(7), z.literal(30)]),
+    days: z.union([z.literal(1), z.literal(7), z.literal(30)]),
     sold: money,
     sales_count: z.number().int(),
+    sold_previous: money,
+    sales_count_previous: z.number().int(),
     average_sale: money,
     collected: money,
+    payments_count: z.number().int(),
     gross_profit: money.nullable().optional(),
     margin_pct: z.number().nullable().optional(),
     daily: z.array(z.object({ date: z.string(), cash: money, installments: money })),
-    mix: z.object({ cash: money, installments: money }),
+    hourly: z.array(z.object({ hour: z.number().int(), sold: money })).nullable(),
+    mix: z.object({
+      cash: money,
+      installments: money,
+      cash_count: z.number().int(),
+      installments_count: z.number().int(),
+    }),
     top_products: z.array(
       z.object({ product_id: z.string(), name: z.string(), qty: z.number().int(), amount: money }),
     ),
-    by_category: z.array(z.object({ category: z.string(), amount: money })),
+    by_category: z.array(
+      z.object({
+        category_id: z.string(),
+        category: z.string(),
+        prefix: z.string(),
+        units: z.number().int(),
+        amount: money,
+      }),
+    ),
   })
   .transform((row): Analytics => ({
     days: row.days,
     soldColones: row.sold,
     salesCount: row.sales_count,
+    soldPreviousColones: row.sold_previous,
+    salesCountPrevious: row.sales_count_previous,
     averageSaleColones: row.average_sale,
     collectedColones: row.collected,
+    paymentsCount: row.payments_count,
     grossProfitColones: row.gross_profit ?? null,
     marginPct: row.margin_pct ?? null,
-    daily: row.daily.map((day) => ({
-      date: day.date,
-      cashColones: day.cash,
-      installmentsColones: day.installments,
-    })),
-    mix: { cashColones: row.mix.cash, installmentsColones: row.mix.installments },
+    trend: row.hourly
+      ? row.hourly.map((hour) => hour.sold)
+      : row.daily.map((day) => day.cash + day.installments),
+    mix: {
+      cashColones: row.mix.cash,
+      installmentsColones: row.mix.installments,
+      cashCount: row.mix.cash_count,
+      installmentsCount: row.mix.installments_count,
+    },
     topProducts: row.top_products.map((product) => ({
       productId: product.product_id,
       name: product.name,
@@ -169,13 +167,16 @@ const analyticsSchema = z
       amountColones: product.amount,
     })),
     byCategory: row.by_category.map((category) => ({
+      categoryId: category.category_id,
       category: category.category,
+      prefix: category.prefix,
+      units: category.units,
       amountColones: category.amount,
     })),
   }));
 
-/** Análisis (get_analytics, CU-13): profit and margin come back only with analytics.profit. */
-export async function fetchAnalytics(days: 7 | 30): Promise<Analytics> {
+/** The dashboard (get_analytics, ADR-046): profit and margin only with analytics.profit. */
+export async function fetchAnalytics(days: Period): Promise<Analytics> {
   return analyticsSchema.parse(await callRpc('get_analytics', { p_days: days }));
 }
 

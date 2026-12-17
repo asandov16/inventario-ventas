@@ -83,9 +83,9 @@ test.describe('app shell (F3)', () => {
 
   test('the seller does not see cost data; the admin does', async ({ page }) => {
     await signInAndWait(page, USERS.seller);
-    await page.getByRole('tab', { name: 'Análisis' }).click();
-    await expect(page.getByText('Venta promedio')).toBeVisible();
-    await expect(page.getByTestId('profit-card')).toHaveCount(0);
+    const inicio = page.getByRole('region', { name: 'Inicio' });
+    await expect(inicio.getByText('Venta promedio')).toBeVisible();
+    await expect(inicio.getByText('Ganancia', { exact: true })).toHaveCount(0);
 
     await page.evaluate(() => {
       localStorage.clear();
@@ -93,8 +93,9 @@ test.describe('app shell (F3)', () => {
     await page.context().clearCookies();
     await skipSwipeHint(page);
     await signInAndWait(page, USERS.admin);
-    await page.getByRole('tab', { name: 'Análisis' }).click();
-    await expect(page.getByTestId('profit-card')).toBeVisible();
+    await expect(
+      page.getByRole('region', { name: 'Inicio' }).getByText('Ganancia', { exact: true }),
+    ).toBeVisible();
   });
 
   test('a wrong password says so plainly', async ({ page }) => {

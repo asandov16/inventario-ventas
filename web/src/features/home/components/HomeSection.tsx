@@ -1,93 +1,64 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-
 import { useCurrentProfile } from '@/features/session';
 import { formatLongDate } from '@/shared/domain/dates';
-import { formatColones } from '@/shared/domain/money';
-import { cx } from '@/shared/ui/cx';
-import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
+import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { Segmented } from '@/shared/ui/Segmented';
 
-import { firstName, greetingFor } from '../domain/home';
-import { useDashboardSummary } from '../hooks/useHome';
+import { firstName, greetingFor, parsePeriod, PERIODS } from '../domain/home';
+import { useAnalytics, usePeriod } from '../hooks/useHome';
 import { HOME_MESSAGES } from '../messages.es';
-import { ActivityFeed } from './ActivityFeed';
-import { AnalyticsPanel, type Period } from './AnalyticsPanel';
+import { AttentionCard } from './AttentionCard';
 import styles from './Home.module.css';
-import { StatusList } from './StatusList';
+import { LatestActivity } from './LatestActivity';
+import { SalesCharts } from './SalesCharts';
+import { SalesSummary } from './SalesSummary';
 
-type Tab = 'activity' | 'status' | 'analytics';
-
-/** Inicio (CU-12, CU-13, F7-T01): greeting, four tappable numbers and three views. */
+/**
+ * Inicio is the dashboard (ADR-046, CU-12, CU-13): one period for everything, what
+ * was sold and collected, what needs attention, how customers pay, what sells and
+ * what just happened.
+ */
 export function HomeSection() {
   const profile = useCurrentProfile();
-  const summary = useDashboardSummary();
-  const navigate = useNavigate();
-  const [tab, setTab] = useState<Tab>('activity');
-  const [period, setPeriod] = useState<Period>(7);
+  const { period, setPeriod } = usePeriod(profile.userId);
+  const analytics = useAnalytics(period);
   const now = new Date();
+  const m = HOME_MESSAGES;
 
   return (
     <>
       <PageTitle
-        title={HOME_MESSAGES.greeting[greetingFor(now.getHours())](firstName(profile.fullName))}
+        title={m.greeting[greetingFor(now.getHours())](firstName(profile.fullName))}
         aside={formatLongDate(now)}
       />
-
-      {summary.data && (
-        <KpiGrid>
-          <Kpi
-            label={HOME_MESSAGES.salesToday}
-            value={formatColones(summary.data.salesTodayColones)}
-            onClick={() => {
-              void navigate('/historial', { replace: true });
-            }}
-          />
-          <Kpi
-            label={HOME_MESSAGES.sales30Days}
-            value={formatColones(summary.data.sales30DaysColones)}
-            onClick={() => {
-              setPeriod(30);
-              setTab('analytics');
-            }}
-          />
-          <Kpi
-            label={HOME_MESSAGES.receivable}
-            value={formatColones(summary.data.receivableColones)}
-            onClick={() => {
-              void navigate('/por-cobrar', { replace: true });
-            }}
-          />
-          <Kpi
-            label={HOME_MESSAGES.lowStock}
-            value={
-              <span className={cx(summary.data.lowStockCount > 0 && styles.warnText)}>
-                {summary.data.lowStockCount}
-              </span>
-            }
-            hint={HOME_MESSAGES.lowStockHint(summary.data.lowStockCount)}
-            onClick={() => {
-              void navigate('/inventario', { replace: true });
-            }}
-          />
-        </KpiGrid>
-      )}
-
-      <Segmented<Tab>
-        label={HOME_MESSAGES.tabsLabel}
-        value={tab}
-        onChange={setTab}
-        segments={[
-          { value: 'activity', label: HOME_MESSAGES.tabs.activity },
-          { value: 'status', label: HOME_MESSAGES.tabs.status },
-          { value: 'analytics', label: HOME_MESSAGES.tabs.analytics },
-        ]}
+      <Segmented<string>
+        label={m.periodLabel}
+        value={String(period)}
+        onChange={(value) => {
+          setPeriod(parsePeriod(value));
+        }}
+        segments={PERIODS.map((days) => ({ value: String(days), label: m.periods[days] }))}
+        guide={GUIDE_TARGETS.homePeriod}
       />
 
-      {tab === 'activity' && <ActivityFeed />}
-      {tab === 'status' && <StatusList />}
-      {tab === 'analytics' && <AnalyticsPanel period={period} onPeriodChange={setPeriod} />}
+      <div className={styles.dashboard}>
+        {analytics.isPending ? (
+          <Loading label={m.loading} />
+        ) : analytics.isError ? (
+          <ErrorState
+            message={analytics.error.message}
+            onRetry={() => {
+              void analytics.refetch();
+            }}
+          />
+        ) : (
+          <SalesSummary analytics={analytics.data} />
+        )}
+        <AttentionCard />
+        {analytics.data && <SalesCharts analytics={analytics.data} />}
+        <LatestActivity />
+      </div>
     </>
   );
 }

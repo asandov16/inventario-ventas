@@ -29,7 +29,7 @@ export const GUIDES_MESSAGES = {
         },
         {
           title: 'Inicio',
-          body: 'Lo de hoy: ventas, cobros y avisos de cuotas vencidas o de productos por agotarse.',
+          body: 'Cómo va el negocio. Elige Hoy, 7 o 30 días y todo cambia: lo vendido, lo cobrado y lo que más se vende. Más abajo, Necesita atención muestra cuotas vencidas y productos por reponer.',
         },
         {
           title: 'Vender',

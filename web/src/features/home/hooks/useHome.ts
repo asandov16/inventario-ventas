@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
 
 import { queryKeys } from '@/shared/api/queryKeys';
 
@@ -7,11 +8,37 @@ import {
   fetchAlerts,
   fetchAnalytics,
   fetchBadgeCounts,
-  fetchDashboardSummary,
 } from '../api/homeRepository';
+import { parsePeriod, type Period } from '../domain/home';
 
-export function useDashboardSummary() {
-  return useQuery({ queryKey: queryKeys.homeSummary(), queryFn: fetchDashboardSummary });
+function periodKey(userId: string): string {
+  return `inicio.periodo.${userId}`;
+}
+
+/**
+ * The dashboard's period (RF-DSH-02): 7 días by default, remembered for each person
+ * on this phone. A local preference, not business data.
+ */
+export function usePeriod(userId: string) {
+  const [period, setPeriodState] = useState<Period>(() => {
+    try {
+      return parsePeriod(localStorage.getItem(periodKey(userId)));
+    } catch {
+      return parsePeriod(null);
+    }
+  });
+  const setPeriod = useCallback(
+    (next: Period) => {
+      setPeriodState(next);
+      try {
+        localStorage.setItem(periodKey(userId), String(next));
+      } catch {
+        // Private mode: the choice lasts until the app is closed.
+      }
+    },
+    [userId],
+  );
+  return { period, setPeriod };
 }
 
 export function useActivity() {
@@ -28,7 +55,7 @@ export function useAlerts() {
   return useQuery({ queryKey: ['alerts'], queryFn: fetchAlerts });
 }
 
-export function useAnalytics(days: 7 | 30) {
+export function useAnalytics(days: Period) {
   return useQuery({ queryKey: ['analytics', days], queryFn: () => fetchAnalytics(days) });
 }
 
