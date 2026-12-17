@@ -1,6 +1,6 @@
 # Plan — Etapa 6: Interfaz v2 (F11)
 
-Sistema de Inventario y Ventas · 17 dic 2026 · Estado: **propuesta, pendiente de visto bueno**
+Sistema de Inventario y Ventas · 17 dic 2026 · Estado: **aprobado el 17 dic 2026** (ADR-044 a ADR-049 aceptados)
 
 > **Decisión del 17 dic 2026:** la Etapa 6 se construye **antes de la prueba con la familia**. Producción todavía no tiene usuarios, así que la beta sale directamente con la interfaz nueva: la familia aprende una sola interfaz y las guías se escriben una vez. El orden queda: Etapa 4 hasta el Hito A → Etapa 6 → puerta de revisión y Hito B de la Etapa 4 → Etapa 5. Esto responde P-1.
 
