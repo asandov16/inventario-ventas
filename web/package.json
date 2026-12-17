@@ -9,21 +9,21 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {
-    "@sentry/react": "11.25.0",
-    "@supabase/supabase-js": "2.119.0",
-    "@tanstack/react-query": "5.107.1",
+    "@sentry/react": "11.27.0",
+    "@supabase/supabase-js": "2.120.0",
+    "@tanstack/react-query": "5.108.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "8.5.1",
+    "react-router": "8.5.4",
     "workbox-window": "7.4.1",
-    "write-excel-file": "4.1.1",
+    "write-excel-file": "4.1.17",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
-    "vite": "8.3.8",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.3",
     "vite-plugin-pwa": "2.0.0"
   }
 }
