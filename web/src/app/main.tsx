@@ -6,13 +6,22 @@ import { createRoot } from 'react-dom/client';
 
 import '@/shared/styles/tokens.css';
 import { App } from './App';
+import { reportError, startMonitoring } from './monitoring';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Root element #root not found in index.html');
 }
 
-createRoot(rootElement).render(
+startMonitoring();
+
+// Errors that break a screen are reported too (only when monitoring is on).
+createRoot(rootElement, {
+  onUncaughtError: (error, info) => {
+    console.error(error, info.componentStack);
+    reportError(error);
+  },
+}).render(
   <StrictMode>
     <App />
   </StrictMode>,

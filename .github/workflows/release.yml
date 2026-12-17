@@ -91,7 +91,27 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Public by design (plan D6). Empty until the Sentry project exists: no reporting.
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_APP_VERSION: ${{ github.ref_name }}
+          VITE_APP_ENV: production
         run: pnpm build
+      # Maps go to Sentry (to read stack traces) and are deleted before publishing, never served.
+      - name: Upload source maps to Sentry
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          RELEASE: ${{ github.ref_name }}
+        run: |
+          if [ -z "$SENTRY_AUTH_TOKEN" ] || [ -z "$SENTRY_ORG" ] || [ -z "$SENTRY_PROJECT" ]; then
+            echo "Sentry is not configured yet: maps are not uploaded."
+            exit 0
+          fi
+          pnpm dlx @sentry/cli@4.8.0 sourcemaps inject web/dist
+          pnpm dlx @sentry/cli@4.8.0 sourcemaps upload --release "$RELEASE" web/dist
+      - name: Do not publish source maps
+        run: find web/dist -name '*.map' -delete
       - name: Only public keys in the bundle
         run: bash scripts/check-bundle-keys.sh web/dist
       - name: Publish to production

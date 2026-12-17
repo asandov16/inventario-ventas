@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {
+    "@sentry/react": "11.25.0",
     "@supabase/supabase-js": "2.119.0",
     "@tanstack/react-query": "5.107.1",
     "react": "19.3.1",

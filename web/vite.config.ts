@@ -22,13 +22,18 @@ function assertBareSupabaseUrl(url: string | undefined) {
 }
 
 /**
- * Security headers (F8-T10). The only other origin the app talks to is this build's
- * Supabase project (HTTPS and its Realtime WebSocket); everything else is the site itself.
+ * Security headers (F8-T10). The only other origins the app talks to are this build's
+ * Supabase project (HTTPS and its Realtime WebSocket) and, when error reporting is on,
+ * the Sentry address of its DSN; everything else is the site itself.
  */
-function securityHeaders(supabaseUrl: string | undefined): Record<string, string> {
+function securityHeaders(
+  supabaseUrl: string | undefined,
+  sentryDsn: string | undefined,
+): Record<string, string> {
   const supabase = supabaseUrl ? new URL(supabaseUrl).origin : null;
   const realtime = supabase?.replace(/^http/, 'ws') ?? null;
-  const connect = ["'self'", supabase, realtime].filter(Boolean).join(' ');
+  const sentry = sentryDsn ? new URL(sentryDsn).origin : null;
+  const connect = ["'self'", supabase, realtime, sentry].filter(Boolean).join(' ');
   const csp = [
     "default-src 'self'",
     "script-src 'self'",
@@ -80,7 +85,7 @@ export default defineConfig(({ mode }) => {
   assertBareSupabaseUrl(env.VITE_SUPABASE_URL);
   const appName = env.VITE_APP_NAME ?? DEFAULT_APP_NAME;
   process.env.VITE_APP_NAME = appName;
-  const headers = securityHeaders(env.VITE_SUPABASE_URL);
+  const headers = securityHeaders(env.VITE_SUPABASE_URL, env.VITE_SENTRY_DSN);
 
   return {
     // `vite preview` (the E2E server) sends the same headers, so every test runs under the CSP.
@@ -128,7 +133,9 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      sourcemap: true,
+      // Maps are made for Sentry but not linked from the code; the deploy deletes them
+      // after the release uploads them, so they are never served (plan PR 3).
+      sourcemap: 'hidden',
     },
   };
 });
