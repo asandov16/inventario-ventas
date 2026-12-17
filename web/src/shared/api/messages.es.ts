@@ -31,6 +31,7 @@ export const BUSINESS_ERROR_MESSAGES: Record<string, (detail: Detail) => string>
     `Los precios cambiaron. El total ahora es ${amount(d.total)}; revisa la venta antes de registrarla.`,
   payment_method_required: () => 'Elige el método de pago.',
   sale_not_found: () => 'No encontramos esa venta. Actualiza la lista.',
+  customer_not_found: () => 'No encontramos ese cliente. Actualiza la lista.',
   sale_voided: (d) => `La venta #${text(d.folio)} está anulada.`,
   invalid_amount: () => 'Escribe un monto mayor a ₡0.',
   payment_exceeds_balance: (d) =>

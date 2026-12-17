@@ -496,6 +496,12 @@ isOneToOne: false
       referencedRelation: "v_customer_balances"
       referencedColumns: ["customer_id"]
     },{
+      foreignKeyName: "reminders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "v_customers_list"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "reminders_outbox_id_fkey"
       columns: ["outbox_id"]
 isOneToOne: false
@@ -686,6 +692,12 @@ isOneToOne: false
       referencedRelation: "v_customer_balances"
       referencedColumns: ["customer_id"]
     },{
+      foreignKeyName: "sales_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "v_customers_list"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "sales_payment_method_id_fkey"
       columns: ["payment_method_id"]
 isOneToOne: false
@@ -803,6 +815,20 @@ isOneToOne: false
                 },"v_customer_balances": {
                   Row: {
                     "balance": number | null,"business_id": string,"customer_id": string,"open_sales": number | null,"overdue_amount": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "customers_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_customers_list": {
+                  Row: {
+                    "balance": number | null,"business_id": string,"id": string,"last_purchase_at": string | null,"name": string,"overdue_amount": number | null,"phone_e164": string,"purchases": number | null,"total_bought": number | null,"whatsapp_opt_in": boolean
                   }
                   ComputedFields: never
                   Relationships: [
@@ -934,6 +960,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_customer_balances"
       referencedColumns: ["customer_id"]
+    },{
+      foreignKeyName: "sales_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "v_customers_list"
+      referencedColumns: ["id"]
     }
                   ]
                 },"v_recent_restocks": {
@@ -986,6 +1018,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_customer_balances"
       referencedColumns: ["customer_id"]
+    },{
+      foreignKeyName: "sales_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "v_customers_list"
+      referencedColumns: ["id"]
     }
                   ]
                 },"v_sales_list": {
@@ -1012,6 +1050,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_customer_balances"
       referencedColumns: ["customer_id"]
+    },{
+      foreignKeyName: "sales_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "v_customers_list"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "sales_seller_id_fkey"
       columns: ["seller_id"]
@@ -1077,6 +1121,9 @@ isOneToOne: false
                            },
 "get_badge_counts":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"get_customer_detail":
+{ Args: { "p_id": string }; Returns: Json
                            },
 "get_dashboard_summary":
 { Args: Record<PropertyKey, never>; Returns: Json

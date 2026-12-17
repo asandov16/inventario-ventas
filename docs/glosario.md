@@ -31,6 +31,7 @@ La interfaz y los documentos usan el lenguaje del negocio, en español. El códi
 | Código de producto     | `code`                  | `PER-001`; se dice "código", nunca "SKU"                                 |
 | Categoría              | `category`              | Tabla `categories`, con `prefix`                                         |
 | Proveedor              | `supplier`              | Tabla `suppliers`; `products.supplier_id` (opcional)                     |
+| Ficha del cliente      | `customer record`       | `get_customer_detail`, `v_customers_list`; se abre con `?cliente=<id>`   |
 | Stock / Quedan N       | `stock`                 | `products.stock`                                                         |
 | Stock mínimo           | `min stock`             | `products.min_stock`                                                     |
 | Ingreso de stock       | `restock`               | `inventory_movements.type = 'restock'`                                   |

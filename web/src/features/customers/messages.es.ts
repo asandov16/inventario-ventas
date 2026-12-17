@@ -38,4 +38,58 @@ export const CUSTOMERS_MESSAGES = {
   updated: (name: string, phone: string) => `Cliente actualizado · ${name} · ${phone}`,
   phoneTakenBy: (name: string, phone: string) =>
     `Ese teléfono ya es de ${name} (${phone}). Revisa el número.`,
+
+  // Ficha del cliente (plan PR 5): facts only, no score.
+  record: {
+    sheetTitle: 'Cliente',
+    loading: 'Cargando cliente…',
+    edit: '✏️ Editar cliente',
+    whatsappYes: 'Acepta recordatorios por WhatsApp',
+    whatsappNo: 'No ha aceptado recordatorios por WhatsApp',
+    owes: 'Debe',
+    owesHint: (overdue: string | null) => (overdue ? `vencido ${overdue}` : 'al día'),
+    purchases: 'Compras',
+    purchasesHint: (cash: number, installments: number) =>
+      `${String(cash)} de contado · ${String(installments)} a pagos`,
+    totalBought: 'Total comprado',
+    totalBoughtHint: (first: string | null) => (first ? `desde ${first}` : 'sin compras'),
+    onTime: 'Pagó a tiempo',
+    onTimeValue: (paid: number, counted: number) => `${String(paid)} de ${String(counted)}`,
+    onTimeHint: (counted: number) => (counted === 1 ? 'cuota' : 'cuotas'),
+    onTimeNone: '—',
+    onTimeNoneHint: 'sin cuotas vencidas',
+    topProductsTitle: 'Lo que más compra',
+    topProductLine: (qty: number) => (qty === 1 ? '1 unidad' : `${String(qty)} unidades`),
+    recentTitle: 'Últimas compras',
+    recentLine: (folio: number, day: string) => `#${String(folio)} · ${day}`,
+    openSale: (folio: number) => `Ver la venta #${String(folio)}`,
+    noPurchases: 'Todavía no tiene compras.',
+    status: {
+      cash: 'Contado',
+      installments: 'A pagos',
+      legacy: 'Saldo anterior',
+      paid: 'Pagada',
+      overdue: 'Vencida',
+      voided: 'Anulada',
+    },
+    viewRecord: '👤 Ver ficha del cliente',
+  },
+
+  // Historial → Clientes
+  list: {
+    searchLabel: 'Buscar cliente',
+    searchPlaceholder: 'Buscar por nombre o teléfono',
+    count: (count: number) => `${String(count)} ${count === 1 ? 'cliente' : 'clientes'}`,
+    loading: 'Cargando clientes…',
+    rowMeta: (purchases: number, day: string | null) =>
+      purchases === 0
+        ? 'Sin compras'
+        : `${String(purchases)} ${purchases === 1 ? 'compra' : 'compras'} · última ${day ?? ''}`,
+    owes: (amount: string) => `debe ${amount}`,
+    rowLabel: (name: string) => `Ver la ficha de ${name}`,
+    emptyTitle: 'Todavía no hay clientes',
+    emptyBody: 'Se registran al hacer una venta.',
+    noResultsTitle: 'No hay clientes que coincidan',
+    noResultsBody: 'Prueba con otro nombre o teléfono.',
+  },
 } as const;

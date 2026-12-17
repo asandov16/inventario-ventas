@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { CustomerSheet } from '@/features/customers';
 import { useBadgeCounts } from '@/features/home';
 import { AccountSheet } from '@/features/receivables';
 import { SaleDetailSheet } from '@/features/sales';
@@ -85,6 +86,7 @@ export function AppShell() {
       <SwipeHint />
       <SaleDetailSheet />
       <AccountSheet />
+      <CustomerSheet />
       <button
         type="button"
         className={cx(styles.navButton, styles.navPrevious)}
