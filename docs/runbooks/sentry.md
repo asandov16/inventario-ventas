@@ -40,7 +40,7 @@ Los datos entran con la siguiente publicación (runbook `release.md`). En ese re
 
 ### 4. Probar que llega
 
-1. Abre la app de producción en la computadora y entra.
+1. Abre `https://inv-web-326.pages.dev` en una **ventana privada** de la computadora (así carga la versión nueva y no una guardada) y espera unos 10 segundos. No hace falta entrar: Sentry arranca también en la pantalla de entrada.
 2. Abre la consola del navegador (F12 → Console) y escribe:
 
    ```js
