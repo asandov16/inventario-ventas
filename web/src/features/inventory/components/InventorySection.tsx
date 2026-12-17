@@ -11,6 +11,7 @@ import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { SearchInput } from '@/shared/ui/SearchInput';
 import { Segmented } from '@/shared/ui/Segmented';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
 import { categoriesOf, filterInventory } from '../domain/inventory';
 import { useInventory, useInventorySummary } from '../hooks/useInventory';
@@ -67,6 +68,7 @@ export function InventorySection() {
 
       {canRestock && (
         <Segmented<Tab>
+          guide={GUIDE_TARGETS.inventoryTabs}
           label={INVENTORY_MESSAGES.tabsLabel}
           value={tab}
           onChange={setTab}

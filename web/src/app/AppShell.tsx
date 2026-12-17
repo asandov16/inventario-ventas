@@ -2,12 +2,14 @@ import { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { CustomerSheet } from '@/features/customers';
+import { GUIDES_SHEET_PARAM, GuideOverlay, GuidesSheet, WelcomeBanner } from '@/features/guides';
 import { useBadgeCounts } from '@/features/home';
 import { AccountSheet } from '@/features/receivables';
 import { SaleDetailSheet } from '@/features/sales';
 import { useCurrentProfile } from '@/features/session';
 import { usePermission } from '@/shared/hooks/usePermission';
 import { useRealtimeSync } from '@/shared/hooks/useRealtimeSync';
+import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
 import { cx } from '@/shared/ui/cx';
 
 import styles from './AppShell.module.css';
@@ -37,6 +39,7 @@ export function AppShell() {
   const activeIndex = sectionIndexForPath(location.pathname);
   const activeSection = SECTIONS[activeIndex] ?? SECTIONS[0];
   const profile = useCurrentProfile();
+  const guidesSheet = useUrlSheet(GUIDES_SHEET_PARAM);
   // Other phones' changes refresh this one (RNF-04, F7-T06).
   useRealtimeSync(profile.business.id);
   // Red counters of the tab bar (RF-UX-04, F7-T05).
@@ -79,14 +82,20 @@ export function AppShell() {
         onOpenProfile={() => {
           goTo(SECTIONS.findIndex((section) => section.id === 'profile'));
         }}
+        onOpenHelp={() => {
+          guidesSheet.open();
+        }}
       />
       <OfflineBanner />
+      <WelcomeBanner />
       <Track activeIndex={activeIndex} sections={SECTIONS} onSwipe={goTo} />
       <TabBar activeIndex={activeIndex} sections={SECTIONS} onSelect={goTo} badges={badges} />
       <SwipeHint />
       <SaleDetailSheet />
       <AccountSheet />
       <CustomerSheet />
+      <GuidesSheet />
+      <GuideOverlay />
       <button
         type="button"
         className={cx(styles.navButton, styles.navPrevious)}

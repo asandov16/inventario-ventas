@@ -7,6 +7,7 @@ import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 import { FilterChips } from '@/shared/ui/FilterChips';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { SearchInput } from '@/shared/ui/SearchInput';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
 import { categoriesOf, filterCatalog } from '../domain/catalog';
 import { useAddFromLink } from '../hooks/useAddFromLink';
@@ -48,6 +49,7 @@ export function SellSection() {
         onChange={setQuery}
         placeholder={SALES_MESSAGES.searchPlaceholder}
         label={SALES_MESSAGES.searchLabel}
+        guide={GUIDE_TARGETS.sellSearch}
       />
       {categories.length > 1 && (
         <FilterChips
@@ -90,7 +92,7 @@ export function SellSection() {
           </Button>
         </Empty>
       ) : (
-        <div className={styles.grid}>
+        <div className={styles.grid} data-guide={GUIDE_TARGETS.sellCatalog}>
           {visible.map((product) => (
             <ProductCard
               key={product.id}

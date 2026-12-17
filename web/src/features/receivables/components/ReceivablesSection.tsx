@@ -10,6 +10,7 @@ import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { Segmented } from '@/shared/ui/Segmented';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
 import { overdueCustomers, splitAccounts, type ReceivableAccount } from '../domain/receivables';
 import { useReceivables, useReceivablesSummary } from '../hooks/useReceivables';
@@ -73,6 +74,7 @@ export function ReceivablesSection() {
       )}
 
       <Segmented<Tab>
+        guide={GUIDE_TARGETS.receivablesTabs}
         label={RECEIVABLES_MESSAGES.tabsLabel}
         value={tab}
         onChange={setTab}
@@ -98,7 +100,7 @@ export function ReceivablesSection() {
           }
         />
       ) : (
-        <ul className={styles.list}>
+        <ul className={styles.list} data-guide={GUIDE_TARGETS.receivablesList}>
           {list.map((account) => (
             <li key={account.saleId}>
               <button

@@ -5,6 +5,7 @@ import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { Segmented, type Segment } from '@/shared/ui/Segmented';
 import { Sheet } from '@/shared/ui/Sheet';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
 import { PROFILE_MESSAGES } from '../messages.es';
 import { AccountPanel } from './AccountPanel';
@@ -44,6 +45,7 @@ export function ProfileSection() {
       <PageTitle title={PROFILE_MESSAGES.title} />
       {segments.length > 1 && (
         <Segmented<Tab>
+          guide={GUIDE_TARGETS.profileTabs}
           label={PROFILE_MESSAGES.tabsLabel}
           value={tab}
           onChange={setTab}

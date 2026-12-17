@@ -1,4 +1,5 @@
 import { cx } from './cx';
+import type { GuideTarget } from '../domain/guideTargets';
 import styles from './Segmented.module.css';
 
 export interface Segment<T extends string> {
@@ -11,6 +12,8 @@ interface SegmentedProps<T extends string> {
   segments: readonly Segment<T>[];
   value: T;
   onChange: (value: T) => void;
+  /** Marks the control for the quick guides. */
+  guide?: GuideTarget;
 }
 
 /** Two or three views of the same section (prototype v2 .seg): "Inventario actual | Agregar stock". */
@@ -19,9 +22,10 @@ export function Segmented<T extends string>({
   segments,
   value,
   onChange,
+  guide,
 }: SegmentedProps<T>) {
   return (
-    <div className={styles.seg} role="tablist" aria-label={label}>
+    <div className={styles.seg} role="tablist" aria-label={label} data-guide={guide}>
       {segments.map((segment) => (
         <button
           key={segment.value}

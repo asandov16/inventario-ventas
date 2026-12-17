@@ -14,6 +14,7 @@ import { PageTitle } from '@/shared/ui/PageTitle';
 import { SearchInput } from '@/shared/ui/SearchInput';
 import { Segmented } from '@/shared/ui/Segmented';
 import { TextField } from '@/shared/ui/TextField';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 
 import {
   EMPTY_FILTER,
@@ -38,6 +39,7 @@ export function HistorySection() {
   const [view, setView] = useState<View>('sales');
   const switcher = (
     <Segmented<View>
+      guide={GUIDE_TARGETS.historyViews}
       label={HISTORY_MESSAGES.viewsLabel}
       value={view}
       onChange={setView}
@@ -199,12 +201,15 @@ function SalesHistory({ switcher }: { switcher: ReactNode }) {
         </Empty>
       ) : (
         <>
-          {groups.map((group) => (
+          {groups.map((group, index) => (
             <section key={group.key} aria-label={group.label}>
               <h3 className={styles.dayHeader}>
                 {HISTORY_MESSAGES.dayHeader(group.label, formatColones(group.totalColones))}
               </h3>
-              <ul className={styles.list}>
+              <ul
+                className={styles.list}
+                data-guide={index === 0 ? GUIDE_TARGETS.historyList : undefined}
+              >
                 {group.sales.map((sale) => (
                   <li key={sale.id}>
                     <SaleRow
