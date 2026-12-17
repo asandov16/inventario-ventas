@@ -108,8 +108,10 @@ jobs:
             echo "Sentry is not configured yet: maps are not uploaded."
             exit 0
           fi
-          pnpm dlx @sentry/cli@4.8.0 sourcemaps inject web/dist
-          pnpm dlx @sentry/cli@4.8.0 sourcemaps upload --release "$RELEASE" web/dist
+          # The package has two commands (sentry, sentry-cli): name the one to run.
+          cli=(pnpm dlx --package=@sentry/cli@4.8.0 sentry-cli)
+          "${cli[@]}" sourcemaps inject web/dist
+          "${cli[@]}" sourcemaps upload --release "$RELEASE" web/dist
       - name: Do not publish source maps
         run: find web/dist -name '*.map' -delete
       - name: Only public keys in the bundle
