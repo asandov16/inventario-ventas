@@ -1,17 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { signIn, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
+import { openProfile, signIn, signInAndWait, skipSwipeHint, USERS } from './helpers';
 
 // Seed users (supabase/seed.sql): Ximena Ledezma (admin), Bruno Arrieta (seller), password
 // "devpassword-local". Later specs sign in with that password and expect "Mi Negocio", so
 // every test here puts back what it changes.
 const SEED_PASSWORD = 'devpassword-local';
-
-async function openProfile(page: Page) {
-  await tab(page, 'Perfil').click();
-  await expect(page).toHaveURL('/perfil');
-  return page.getByRole('region', { name: 'Perfil' });
-}
 
 function toast(page: Page) {
   return page.locator('[role="status"][aria-live="polite"]');
@@ -35,16 +29,22 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     const profile = await openProfile(page);
     await expect(profile.getByText('Bruno Arrieta')).toBeVisible();
     await expect(profile.getByText('Mis ventas (30 días)')).toBeVisible();
-    await expect(profile.getByText('Registrar abonos')).toBeVisible();
-    await expect(profile.getByText('Anular ventas')).toHaveCount(0);
+    // A seller has only "Mi cuenta": no business rows.
+    await expect(profile.getByRole('button', { name: 'Abrir Negocio' })).toHaveCount(0);
+    await expect(profile.getByRole('button', { name: 'Abrir Usuarios' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    const permissions = await openProfile(page, 'Lo que puedo hacer');
+    await expect(permissions.getByText('Registrar abonos')).toBeVisible();
+    await expect(permissions.getByText('Anular ventas')).toHaveCount(0);
     await expect(
-      profile.getByText('Los costos y las ganancias no se muestran en tu cuenta.'),
+      permissions.getByText('Los costos y las ganancias no se muestran en tu cuenta.'),
     ).toBeVisible();
-    // A seller has only "Mi cuenta".
-    await expect(profile.getByRole('tab', { name: 'Negocio' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
     // Data-use notice (Ley 8968, F9-T06).
-    await expect(profile.getByRole('heading', { name: 'Uso de los datos' })).toBeVisible();
-    await expect(profile.getByText(/No se venden ni se comparten con nadie/)).toBeVisible();
+    const privacy = await openProfile(page, 'Uso de los datos');
+    await expect(privacy.getByText(/No se venden ni se comparten con nadie/)).toBeVisible();
   });
 
   test('CU-14: changing the password; the new one works on the next sign-in', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     // lock the others out.
     const email = 'admin2@test.local';
     await signInAndWait(page, email);
-    const profile = await openProfile(page);
+    const profile = await openProfile(page, 'Cambiar contraseña');
 
     // Errors beside the fields.
     await profile.getByLabel('Contraseña nueva').fill('corta');
@@ -66,7 +66,11 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     // The new password works on the next sign-in; then the seed password goes back.
     await changePassword(profile, 'una-clave-nueva-1');
     await expect(toast(page)).toContainText('Contraseña cambiada');
-    await profile.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await page.getByRole('button', { name: 'Atrás' }).click();
+    await page
+      .getByRole('dialog', { name: 'Perfil' })
+      .getByRole('button', { name: 'Cerrar sesión' })
+      .click();
     await page
       .getByRole('alertdialog', { name: '¿Cerrar sesión?' })
       .getByRole('button', { name: 'Cerrar sesión' })
@@ -75,7 +79,7 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
     await signIn(page, email, 'una-clave-nueva-1');
     await expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible();
-    await changePassword(await openProfile(page), SEED_PASSWORD);
+    await changePassword(await openProfile(page, 'Cambiar contraseña'), SEED_PASSWORD);
     await expect(toast(page)).toContainText('Contraseña cambiada');
   });
 
@@ -83,8 +87,7 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     page,
   }) => {
     await signInAndWait(page, USERS.admin);
-    const profile = await openProfile(page);
-    await profile.getByRole('tab', { name: 'Negocio' }).click();
+    const profile = await openProfile(page, 'Negocio');
 
     // D-19: the name changes in the header right away.
     await profile.getByRole('textbox', { name: 'Nombre del negocio' }).fill('Tienda de Prueba');
@@ -119,8 +122,7 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
 
   test('F7-T10: an admin sees the people who use the app, read-only', async ({ page }) => {
     await signInAndWait(page, USERS.admin);
-    const profile = await openProfile(page);
-    await profile.getByRole('tab', { name: 'Usuarios' }).click();
+    const profile = await openProfile(page, 'Usuarios');
     await expect(profile.getByText('Ximena Ledezma')).toBeVisible();
     await expect(profile.getByText('Bruno Arrieta')).toBeVisible();
     await expect(profile.getByText(/contacta a soporte/)).toBeVisible();

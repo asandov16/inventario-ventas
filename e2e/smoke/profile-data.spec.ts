@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
+import { openProfile, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
 
 // Perfil → Datos (CU-15, F7-T09, F7-T12) and the narrow-phone layout check.
 // Selene Matarrita (seed, 1230-0010) is used by no other spec, so the balance loaded
@@ -20,11 +20,7 @@ function costaRicaDate(days: number): string {
 }
 
 async function openData(page: Page) {
-  await tab(page, 'Perfil').click();
-  await expect(page).toHaveURL('/perfil');
-  const profile = page.getByRole('region', { name: 'Perfil' });
-  await profile.getByRole('tab', { name: 'Datos' }).click();
-  return profile;
+  return openProfile(page, 'Datos');
 }
 
 /** Nothing sticks out to the right: no sideways scroll, every field inside the screen. */
@@ -51,10 +47,9 @@ test.describe('Perfil → Datos (CU-15, F7-T09, F7-T12)', () => {
 
   test('a seller has no "Datos"', async ({ page }) => {
     await signInAndWait(page, USERS.seller);
-    await tab(page, 'Perfil').click();
-    const profile = page.getByRole('region', { name: 'Perfil' });
+    const profile = await openProfile(page);
     await expect(profile.getByText('Mis ventas (30 días)')).toBeVisible();
-    await expect(profile.getByRole('tab', { name: 'Datos' })).toHaveCount(0);
+    await expect(profile.getByRole('button', { name: 'Abrir Datos' })).toHaveCount(0);
   });
 
   test('F7-T09: "Descargar respaldo" saves an Excel file named with the date', async ({ page }) => {
@@ -116,6 +111,8 @@ test.describe('Perfil → Datos (CU-15, F7-T09, F7-T12)', () => {
     await expect(form.getByLabel('Qué se llevó')).toHaveValue('');
 
     // It is owed like any installment sale.
+    await page.keyboard.press('Escape');
+    await expect(profile).toBeHidden();
     await tab(page, 'Por cobrar').click();
     const receivables = page.getByRole('region', { name: 'Por cobrar' });
     await expect(
@@ -156,8 +153,13 @@ test.describe('Narrow phones (360 px): no field sticks out', () => {
       expect(Math.abs(box.width - reference.width), `${label}: width`).toBeLessThanOrEqual(1);
       expect(Math.abs(box.height - reference.height), `${label}: height`).toBeLessThanOrEqual(2);
     }
-    await profile.getByRole('tab', { name: 'Negocio' }).click();
-    await expect(profile.getByText('Categorías')).toBeVisible();
-    await expectNoOverflow(page, profile);
+    await page.getByRole('button', { name: 'Atrás' }).click();
+    await page
+      .getByRole('dialog', { name: 'Perfil' })
+      .getByRole('button', { name: 'Abrir Negocio' })
+      .click();
+    const business = page.getByRole('dialog', { name: 'Negocio' });
+    await expect(business.getByText('Categorías')).toBeVisible();
+    await expectNoOverflow(page, business);
   });
 });

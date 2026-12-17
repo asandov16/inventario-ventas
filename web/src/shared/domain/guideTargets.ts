@@ -8,7 +8,6 @@ export const GUIDE_TARGETS = {
   tabHistory: 'tab-history',
   tabReceivables: 'tab-receivables',
   tabInventory: 'tab-inventory',
-  tabProfile: 'tab-profile',
   help: 'help',
   sellSearch: 'sell-search',
   sellCatalog: 'sell-catalog',
@@ -18,7 +17,7 @@ export const GUIDE_TARGETS = {
   inventoryTabs: 'inventory-tabs',
   historyViews: 'history-views',
   historyList: 'history-list',
-  profileTabs: 'profile-tabs',
+  avatar: 'avatar',
 } as const;
 
 export type GuideTarget = (typeof GUIDE_TARGETS)[keyof typeof GUIDE_TARGETS];

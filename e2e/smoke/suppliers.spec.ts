@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
+import { openProfile, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
 
 // Suppliers (Stage 4, real inventory load): the list lives in Perfil → Negocio and each
 // product can record its supplier. Runs late (alphabetical order) and only adds data
@@ -17,13 +17,13 @@ test('an admin adds a supplier, creates a product with it and clears it', async 
   await signInAndWait(page, USERS.admin);
 
   // Perfil → Negocio → Proveedores.
-  await tab(page, 'Perfil').click();
-  const profile = page.getByRole('region', { name: 'Perfil' });
-  await profile.getByRole('tab', { name: 'Negocio' }).click();
+  const profile = await openProfile(page, 'Negocio');
   const suppliers = profile.getByRole('form', { name: 'Agregar proveedor' });
   await suppliers.getByLabel('Nombre').fill(SUPPLIER);
   await suppliers.getByRole('button', { name: 'Agregar proveedor' }).click();
   await expect(toast(page)).toContainText(`Proveedor agregado · ${SUPPLIER}`);
+  await page.keyboard.press('Escape');
+  await expect(profile).toBeHidden();
 
   // A new product with that supplier.
   await tab(page, 'Inventario').click();

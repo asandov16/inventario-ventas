@@ -47,7 +47,6 @@ const SELL = '/vender';
 const HISTORY = '/historial';
 const RECEIVABLES = '/por-cobrar';
 const INVENTORY = '/inventario';
-const PROFILE = '/perfil';
 
 /** Where each step happens, in the same order as its text in messages.es.ts. */
 const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }> = {
@@ -60,7 +59,7 @@ const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }>
       { path: null, target: T.tabHistory },
       { path: null, target: T.tabReceivables },
       { path: null, target: T.tabInventory },
-      { path: null, target: T.tabProfile },
+      { path: null, target: T.avatar },
       { path: null, target: T.help },
     ],
   },
@@ -128,9 +127,9 @@ const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }>
   legacyBalance: {
     permission: 'legacy_balances.import',
     steps: [
-      { path: null, target: T.tabProfile },
-      { path: PROFILE, target: T.profileTabs },
-      { path: PROFILE, target: null },
+      { path: null, target: T.avatar },
+      { path: null, target: null },
+      { path: null, target: null },
     ],
   },
 };

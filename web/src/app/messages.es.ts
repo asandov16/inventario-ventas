@@ -7,7 +7,6 @@ export const APP_MESSAGES = {
     history: 'Historial',
     receivables: 'Por cobrar',
     inventory: 'Inventario',
-    profile: 'Perfil',
   },
   sectionsNavLabel: 'Secciones',
   previousSection: 'Sección anterior',

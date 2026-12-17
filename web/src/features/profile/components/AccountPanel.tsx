@@ -1,89 +1,61 @@
 import { useState } from 'react';
 
-import { SESSION_MESSAGES, useCurrentProfile, useSignOut } from '@/features/session';
-import { formatColones } from '@/shared/domain/money';
+import { useCurrentProfile } from '@/features/session';
 import { usePermission } from '@/shared/hooks/usePermission';
 import { BusyButton } from '@/shared/ui/BusyButton';
-import { Button } from '@/shared/ui/Button';
-import { Kpi, KpiGrid } from '@/shared/ui/Kpi';
 import { TextField } from '@/shared/ui/TextField';
 
 import { MIN_PASSWORD_LENGTH, orderedPermissions, reviewPassword } from '../domain/profile';
-import { useChangePassword, useMySales } from '../hooks/useProfile';
+import { useChangePassword } from '../hooks/useProfile';
 import { PROFILE_MESSAGES } from '../messages.es';
 import styles from './ProfileSection.module.css';
 
-/** Mi cuenta (CU-14, F7-T07): who I am, what I can do, my sales, my password. */
-export function AccountPanel({ onAbout }: { onAbout: () => void }) {
+/** Lo que puedo hacer (CU-14): the person's permissions in plain words. */
+export function PermissionsPanel() {
   const profile = useCurrentProfile();
-  const signOut = useSignOut();
   const canSeeCosts = usePermission('costs.read');
-  const mySales = useMySales(profile.userId);
-
   return (
-    <>
-      <section className={styles.card}>
-        <div className={styles.identity}>
-          <span className={styles.avatar} aria-hidden="true">
-            {profile.fullName.charAt(0)}
-          </span>
-          <div>
-            <p className={styles.name}>{profile.fullName}</p>
-            <p className={styles.muted}>
-              {profile.roleName} · {profile.business.name}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {mySales.data && (
-        <KpiGrid>
-          <Kpi label={PROFILE_MESSAGES.mySales} value={mySales.data.count} />
-          <Kpi
-            label={PROFILE_MESSAGES.mySalesAmount}
-            value={formatColones(mySales.data.totalColones)}
-          />
-        </KpiGrid>
-      )}
-
-      <section className={styles.card} aria-labelledby="permissions-title">
-        <h3 id="permissions-title" className={styles.cardTitle}>
-          {PROFILE_MESSAGES.permissionsTitle}
-        </h3>
-        <ul className={styles.permissions}>
-          {orderedPermissions(profile.permissions).map((code) => (
-            <li key={code}>{PROFILE_MESSAGES.permissions[code]}</li>
-          ))}
-        </ul>
-        {!canSeeCosts && <p className={styles.muted}>{PROFILE_MESSAGES.noCostsNote}</p>}
-      </section>
-
-      <PasswordForm />
-
-      <section className={styles.card} aria-labelledby="privacy-title">
-        <h3 id="privacy-title" className={styles.cardTitle}>
-          {PROFILE_MESSAGES.dataUseTitle}
-        </h3>
-        <ul className={styles.permissions}>
-          {PROFILE_MESSAGES.dataUse.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </section>
-
-      <div className={styles.actions}>
-        <Button variant="light" block onClick={onAbout}>
-          {PROFILE_MESSAGES.aboutButton}
-        </Button>
-        <Button variant="light" block onClick={() => void signOut()}>
-          {SESSION_MESSAGES.signOut}
-        </Button>
-      </div>
-    </>
+    <section className={styles.card} aria-labelledby="permissions-title">
+      <h3 id="permissions-title" className={styles.cardTitle}>
+        {PROFILE_MESSAGES.permissionsTitle}
+      </h3>
+      <ul className={styles.permissions}>
+        {orderedPermissions(profile.permissions).map((code) => (
+          <li key={code}>{PROFILE_MESSAGES.permissions[code]}</li>
+        ))}
+      </ul>
+      {!canSeeCosts && <p className={styles.muted}>{PROFILE_MESSAGES.noCostsNote}</p>}
+    </section>
   );
 }
 
-function PasswordForm() {
+/** Uso de los datos (RNF-06, Ley 8968, F9-T06). */
+export function PrivacyPanel() {
+  return (
+    <section className={styles.card} aria-labelledby="privacy-title">
+      <h3 id="privacy-title" className={styles.cardTitle}>
+        {PROFILE_MESSAGES.dataUseTitle}
+      </h3>
+      <ul className={styles.permissions}>
+        {PROFILE_MESSAGES.dataUse.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Acerca de la app. */
+export function AboutPanel() {
+  return (
+    <section className={styles.card}>
+      <p>{PROFILE_MESSAGES.aboutBody}</p>
+    </section>
+  );
+}
+
+/** Cambiar contraseña (CU-14). */
+export function PasswordForm() {
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [showErrors, setShowErrors] = useState(false);

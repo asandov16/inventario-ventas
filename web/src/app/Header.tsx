@@ -39,6 +39,8 @@ export function Header({ sectionLabel, onOpenProfile, onOpenHelp }: HeaderProps)
       <button
         type="button"
         className={styles.avatar}
+        // Same name as GUIDE_TARGETS.avatar (checked in useGuides.test.ts).
+        data-guide="avatar"
         aria-label={APP_MESSAGES.openProfile}
         onClick={onOpenProfile}
       >

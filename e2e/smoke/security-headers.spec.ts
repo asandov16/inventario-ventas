@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-import { signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
+import { openProfile, signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
 
 // F8-T10: the preview server sends the same headers as Cloudflare Pages (dist/_headers).
 // Every action below runs under the Content-Security-Policy; any blocked script, style,
 // image or connection is recorded by the page and fails the test.
 
-const SECTIONS = ['Vender', 'Historial', 'Por cobrar', 'Inventario', 'Perfil', 'Inicio'];
+const SECTIONS = ['Vender', 'Historial', 'Por cobrar', 'Inventario', 'Inicio'];
 
 test('security headers are sent and nothing breaks under the CSP', async ({ page }) => {
   await page.addInitScript(() => {
@@ -36,9 +36,7 @@ test('security headers are sent and nothing breaks under the CSP', async ({ page
     await tab(page, section).click();
     await expect(page.getByRole('region', { name: section })).toBeVisible();
   }
-  await tab(page, 'Perfil').click();
-  const profile = page.getByRole('region', { name: 'Perfil' });
-  await profile.getByRole('tab', { name: 'Datos' }).click();
+  const profile = await openProfile(page, 'Datos');
   const download = page.waitForEvent('download');
   await profile.getByRole('button', { name: 'Descargar respaldo' }).click();
   await download;

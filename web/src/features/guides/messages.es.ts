@@ -49,7 +49,7 @@ export const GUIDES_MESSAGES = {
         },
         {
           title: 'Perfil',
-          body: 'Tu cuenta y, si eres Administrador, los datos del negocio.',
+          body: 'Toca tu inicial, arriba a la derecha: tu cuenta y, si eres Administrador, los datos del negocio.',
         },
         {
           title: 'Cambiar de sección',
@@ -171,8 +171,8 @@ export const GUIDES_MESSAGES = {
       title: 'Cargar un saldo anterior',
       summary: 'Pasar una deuda del cuaderno a la app.',
       steps: [
-        { title: 'Ve a Perfil', body: 'Toca Perfil en la barra de secciones.' },
-        { title: 'Datos', body: 'Toca Datos.' },
+        { title: 'Abre tu perfil', body: 'Toca tu inicial, arriba a la derecha.' },
+        { title: 'Datos', body: 'En el perfil, toca Datos.' },
         {
           title: 'Cargar saldo anterior',
           body: 'Elige el cliente y escribe lo que compró, el total, lo que ya pagó, cuántas cuotas faltan y cuándo vence la primera. Revisa las cuotas y guarda.',

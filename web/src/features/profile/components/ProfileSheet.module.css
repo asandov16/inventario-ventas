@@ -1,0 +1,136 @@
+/* Perfil as a sheet (Interface v2, prototype v3 shProfile). */
+.identity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: var(--radius-hero);
+  background: linear-gradient(150deg, #3b1d40, var(--color-brand-deep) 60%);
+  box-shadow: var(--shadow-hero);
+  color: #fff;
+}
+
+.initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 12%);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.name {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.role {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold-bright);
+  color: var(--color-brand-deep);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.business {
+  margin: 6px 0 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.group {
+  margin-top: 18px;
+}
+
+.groupTitle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 2px 8px;
+  font-size: 16px;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowTitle {
+  display: block;
+  font-weight: 700;
+}
+
+.rowHint {
+  display: block;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.chevron {
+  color: var(--color-muted);
+  font-size: 22px;
+}
+
+.signOut {
+  margin-top: 20px;
+}
+
+.back {
+  margin-bottom: 12px;
+}
