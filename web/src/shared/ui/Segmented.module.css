@@ -10,7 +10,7 @@
 
 .segment {
   flex: 1;
-  min-height: 40px;
+  min-height: 44px; /* RF-UX-06 */
   padding: 8px 10px;
   border: 0;
   border-radius: 9px;

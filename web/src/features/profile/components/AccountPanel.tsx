@@ -60,6 +60,17 @@ export function AccountPanel({ onAbout }: { onAbout: () => void }) {
 
       <PasswordForm />
 
+      <section className={styles.card} aria-labelledby="privacy-title">
+        <h3 id="privacy-title" className={styles.cardTitle}>
+          {PROFILE_MESSAGES.dataUseTitle}
+        </h3>
+        <ul className={styles.permissions}>
+          {PROFILE_MESSAGES.dataUse.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
+
       <div className={styles.actions}>
         <Button variant="light" block onClick={onAbout}>
           {PROFILE_MESSAGES.aboutButton}

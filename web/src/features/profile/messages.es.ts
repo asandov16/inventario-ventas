@@ -77,6 +77,16 @@ export const PROFILE_MESSAGES = {
   tabsLabel: 'Secciones del perfil',
   tabs: { account: 'Mi cuenta', business: 'Negocio', data: 'Datos', users: 'Usuarios' },
 
+  // Aviso de uso de datos (RNF-06, Ley 8968, F9-T06)
+  dataUseTitle: 'Uso de los datos',
+  dataUse: [
+    'La app guarda el nombre, el teléfono, las compras y los pagos de cada cliente solo para vender, cobrar y llevar el inventario del negocio.',
+    'Solo las personas del negocio con cuenta los ven. No se venden ni se comparten con nadie.',
+    'Los recordatorios por WhatsApp se mandan solo a clientes que aceptaron recibirlos.',
+    'Si un cliente pide corregir sus datos o no recibir más mensajes, se hace desde su ficha con Editar cliente.',
+    'Las copias de seguridad se guardan cifradas.',
+  ],
+
   // Datos → respaldo (F7-T09, RNF-07)
   backup: {
     title: 'Respaldo en Excel',
