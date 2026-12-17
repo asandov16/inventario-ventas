@@ -5,8 +5,8 @@ import { CustomerSheet } from '@/features/customers';
 import { GUIDES_SHEET_PARAM, GuideOverlay, GuidesSheet, WelcomeBanner } from '@/features/guides';
 import { useBadgeCounts } from '@/features/home';
 import { PROFILE_SHEET_PARAM, ProfileSheet } from '@/features/profile';
-import { AccountSheet } from '@/features/receivables';
-import { SaleDetailSheet } from '@/features/sales';
+import { SaleAccount } from '@/features/receivables';
+import { SALE_SHEET_PARAM, SaleDetailSheet } from '@/features/sales';
 import { useCurrentProfile } from '@/features/session';
 import { usePermission } from '@/shared/hooks/usePermission';
 import { useRealtimeSync } from '@/shared/hooks/useRealtimeSync';
@@ -16,7 +16,12 @@ import { cx } from '@/shared/ui/cx';
 import styles from './AppShell.module.css';
 import { Header } from './Header';
 import { APP_MESSAGES } from './messages.es';
-import { legacyProfileRedirect, SECTIONS, sectionIndexForPath } from './sections';
+import {
+  legacyAccountRedirect,
+  legacyProfileRedirect,
+  SECTIONS,
+  sectionIndexForPath,
+} from './sections';
 import { OfflineBanner } from './StatusBanners';
 import { SwipeHint } from './SwipeHint';
 import { TabBar } from './TabBar';
@@ -57,6 +62,12 @@ export function AppShell() {
     const target = legacyProfileRedirect(location.pathname);
     if (target) void navigate(target, { replace: true });
   }, [location.pathname, navigate]);
+
+  // Old ?cuenta=<id> links open the sale sheet, now also the account (ADR-045).
+  useEffect(() => {
+    const search = legacyAccountRedirect(location.search, SALE_SHEET_PARAM);
+    if (search) void navigate({ pathname: location.pathname, search }, { replace: true });
+  }, [location.pathname, location.search, navigate]);
 
   // Changing section replaces the history entry: "back" closes sheets or
   // leaves the app instead of walking through every section visited.
@@ -99,8 +110,7 @@ export function AppShell() {
       <Track activeIndex={activeIndex} sections={SECTIONS} onSwipe={goTo} />
       <TabBar activeIndex={activeIndex} sections={SECTIONS} onSelect={goTo} badges={badges} />
       <SwipeHint />
-      <SaleDetailSheet />
-      <AccountSheet />
+      <SaleDetailSheet accountSection={SaleAccount} />
       <CustomerSheet />
       <ProfileSheet />
       <GuidesSheet />

@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { CUSTOMER_SHEET_PARAM, EditCustomerForm } from '@/features/customers';
+import { CUSTOMER_SHEET_PARAM } from '@/features/customers';
 
 import { formatDayLabel, formatShortDate, formatTime } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { formatPhone } from '@/shared/domain/phone';
 import { usePermission } from '@/shared/hooks/usePermission';
+import { useUnsavedChangesGuard } from '@/shared/hooks/useUnsavedChangesGuard';
 import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
 import { Banner } from '@/shared/ui/Banner';
 import { Button } from '@/shared/ui/Button';
@@ -25,24 +26,39 @@ import { VoidPanel } from './VoidPanel';
 export const SALE_SHEET_PARAM = 'venta';
 /** Set by Vender right after registering: the sheet opens with the confirmation. */
 export const JUST_REGISTERED_PARAM = 'registrada';
-/** The account sheet of Por cobrar (payments and reminders): ?cuenta=<sale id>. */
-export const ACCOUNT_SHEET_PARAM = 'cuenta';
+
+/**
+ * What the account block of an installment sale receives (ADR-045). The block
+ * lives in Por cobrar and the app shell passes it in, so sales never imports it.
+ */
+export interface SaleAccountSectionProps {
+  sale: SaleDetail;
+  /** True while a typed payment would be lost by closing the sheet. */
+  onDirtyChange: (isDirty: boolean) => void;
+}
 
 function dayAndTime(instant: string): string {
   const date = new Date(instant);
   return `${formatDayLabel(date)} · ${formatTime(date)}`;
 }
 
+interface SaleDetailSheetProps {
+  /** Payments, installments and the reminder of an installment sale. */
+  accountSection?: ComponentType<SaleAccountSectionProps>;
+}
+
 /**
- * The sale sheet (F5-T02), rendered once by the app shell so Vender, Historial,
- * Por cobrar and Inicio open the same detail with ?venta=<id>. Everything shown
- * is what the database returned.
+ * The one sheet of a sale and its account (F5-T02, ADR-045), rendered once by the
+ * app shell so Vender, Historial, Por cobrar, Inicio and the customer record open
+ * the same thing with ?venta=<id>. Everything shown is what the database returned.
  */
-export function SaleDetailSheet() {
+export function SaleDetailSheet({ accountSection }: SaleDetailSheetProps) {
   const sheet = useUrlSheet(SALE_SHEET_PARAM);
   const [searchParams] = useSearchParams();
   const justRegistered = searchParams.get(JUST_REGISTERED_PARAM) === '1';
   const detail = useSaleDetail(sheet.value);
+  const [isDirty, setIsDirty] = useState(false);
+  const guardLeave = useUnsavedChangesGuard(isDirty);
 
   return (
     <Sheet
@@ -52,7 +68,9 @@ export function SaleDetailSheet() {
           ? SALES_MESSAGES.saleDoneTitle(detail.data.folio)
           : SALES_MESSAGES.saleSheetTitle
       }
-      onClose={sheet.close}
+      onClose={() => {
+        void guardLeave(sheet.close);
+      }}
     >
       {detail.isPending ? (
         <Loading label={SALES_MESSAGES.saleLoading} />
@@ -65,17 +83,16 @@ export function SaleDetailSheet() {
         />
       ) : (
         <SaleBody
+          key={detail.data.id}
           sale={detail.data}
           justRegistered={justRegistered}
+          AccountSection={accountSection}
+          onDirtyChange={setIsDirty}
           onClose={sheet.close}
-          onOpenSale={(saleId) => {
-            sheet.switchTo(SALE_SHEET_PARAM, saleId);
-          }}
-          onOpenAccount={(saleId) => {
-            sheet.switchTo(ACCOUNT_SHEET_PARAM, saleId);
-          }}
           onOpenCustomer={(customerId) => {
-            sheet.switchTo(CUSTOMER_SHEET_PARAM, customerId);
+            void guardLeave(() => {
+              sheet.switchTo(CUSTOMER_SHEET_PARAM, customerId);
+            });
           }}
         />
       )}
@@ -86,24 +103,21 @@ export function SaleDetailSheet() {
 interface SaleBodyProps {
   sale: SaleDetail;
   justRegistered: boolean;
+  AccountSection: ComponentType<SaleAccountSectionProps> | undefined;
+  onDirtyChange: (isDirty: boolean) => void;
   onClose: () => void;
-  onOpenSale: (saleId: string) => void;
-  onOpenAccount: (saleId: string) => void;
   onOpenCustomer: (customerId: string) => void;
 }
 
 function SaleBody({
   sale,
   justRegistered,
+  AccountSection,
+  onDirtyChange,
   onClose,
-  onOpenSale,
-  onOpenAccount,
   onOpenCustomer,
 }: SaleBodyProps) {
   const canVoid = usePermission('sales.void');
-  const canCollect = usePermission('payments.create');
-  const canEditCustomer = usePermission('customers.edit');
-  const [isEditingCustomer, setIsEditingCustomer] = useState(false);
   const isInstallments = sale.type === 'installments';
   const isLegacy = sale.source === 'legacy_import';
   const firstInstallment = sale.installments[0];
@@ -129,6 +143,50 @@ function SaleBody({
           </Banner>
         </div>
       )}
+
+      <div className={styles.headerRow}>
+        <SaleStatusBadge
+          status={sale.status}
+          type={sale.type}
+          source={sale.source}
+          months={sale.months}
+          paymentMethodName={sale.paymentMethodName}
+        />
+        <span className={styles.muted}>
+          {SALES_MESSAGES.soldBy(dayAndTime(sale.clientCreatedAt), sale.sellerName)}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        className={styles.customerCard}
+        aria-label={SALES_MESSAGES.openCustomerRecord(sale.customer.name)}
+        onClick={() => {
+          onOpenCustomer(sale.customer.id);
+        }}
+      >
+        <span className={styles.initial} aria-hidden="true">
+          {sale.customer.name.trim().charAt(0).toUpperCase()}
+        </span>
+        <span className={styles.customerText}>
+          <span className={styles.customerName}>{sale.customer.name}</span>
+          <span className={styles.muted}>
+            {formatPhone(sale.customer.phoneE164)} · {SALES_MESSAGES.viewRecord}
+          </span>
+          {summary.balanceColones > 0 && (
+            <span className={styles.muted}>
+              {SALES_MESSAGES.customerOwes(
+                formatColones(summary.balanceColones),
+                summary.openSales,
+              )}
+            </span>
+          )}
+        </span>
+        <span className={styles.chevron} aria-hidden="true">
+          ›
+        </span>
+      </button>
+
       {sale.voidedAt && (
         <div className={styles.block}>
           <Banner
@@ -140,44 +198,21 @@ function SaleBody({
         </div>
       )}
 
-      <div className={styles.card}>
-        <div className={styles.customerRow}>
-          <div>
-            <p className={styles.customerName}>{sale.customer.name}</p>
-            <p className={styles.muted}>📱 {formatPhone(sale.customer.phoneE164)}</p>
-            <p className={styles.muted}>
-              {SALES_MESSAGES.soldBy(dayAndTime(sale.clientCreatedAt), sale.sellerName)}
-            </p>
-          </div>
-          <SaleStatusBadge
-            status={sale.status}
-            type={sale.type}
-            source={sale.source}
-            months={sale.months}
-            paymentMethodName={sale.paymentMethodName}
-          />
+      {isInstallments && !sale.voidedAt ? (
+        AccountSection ? (
+          <AccountSection sale={sale} onDirtyChange={onDirtyChange} />
+        ) : (
+          <PaymentPlanCard sale={sale} />
+        )
+      ) : (
+        <div className={styles.bigTotal}>
+          <strong className={sale.voidedAt ? styles.struck : undefined}>
+            {formatColones(sale.totalColones)}
+          </strong>
         </div>
-        {canEditCustomer &&
-          (isEditingCustomer ? (
-            <EditCustomerForm
-              customer={sale.customer}
-              onDone={() => {
-                setIsEditingCustomer(false);
-              }}
-            />
-          ) : (
-            <Button
-              variant="light"
-              className={styles.editCustomer}
-              onClick={() => {
-                setIsEditingCustomer(true);
-              }}
-            >
-              {SALES_MESSAGES.editCustomer}
-            </Button>
-          ))}
-      </div>
+      )}
 
+      <h3 className={styles.sectionLabel}>{SALES_MESSAGES.productsTitle}</h3>
       <ul className={styles.lines}>
         {isLegacy ? (
           <li>
@@ -207,74 +242,9 @@ function SaleBody({
         </li>
       </ul>
 
-      {isInstallments && <PaymentPlanCard sale={sale} />}
-
-      <div className={styles.card}>
-        <h3 className={styles.cardTitle}>{SALES_MESSAGES.customerTitle}</h3>
-        <p className={styles.muted}>
-          {summary.balanceColones > 0
-            ? SALES_MESSAGES.customerOwes(formatColones(summary.balanceColones), summary.openSales)
-            : SALES_MESSAGES.customerOwesNothing}
-        </p>
-        {summary.otherSales.length > 0 && (
-          <>
-            <p className={styles.sectionLabel}>{SALES_MESSAGES.otherSalesTitle}</p>
-            <ul className={styles.others}>
-              {summary.otherSales.map((other) => (
-                <li key={other.id}>
-                  <button
-                    type="button"
-                    className={styles.otherSale}
-                    onClick={() => {
-                      onOpenSale(other.id);
-                    }}
-                  >
-                    <span>
-                      {SALES_MESSAGES.otherSaleLine(
-                        other.folio,
-                        formatDayLabel(new Date(other.clientCreatedAt)),
-                      )}
-                    </span>
-                    <span className={styles.planAmount}>
-                      {formatColones(other.totalColones)}
-                      <SaleStatusBadge
-                        status={other.status}
-                        type={other.type}
-                        source="app"
-                        months={null}
-                      />
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <Button
-          variant="light"
-          className={styles.editCustomer}
-          onClick={() => {
-            onOpenCustomer(sale.customer.id);
-          }}
-        >
-          {SALES_MESSAGES.viewCustomerRecord}
-        </Button>
-      </div>
-
       {justRegistered && (
         <Button block onClick={onClose}>
           {SALES_MESSAGES.newSale}
-        </Button>
-      )}
-      {canCollect && isInstallments && !sale.voidedAt && sale.balanceColones > 0 && (
-        <Button
-          block
-          variant="gold"
-          onClick={() => {
-            onOpenAccount(sale.id);
-          }}
-        >
-          {SALES_MESSAGES.registerPayment}
         </Button>
       )}
       {canVoid && !sale.voidedAt && <VoidPanel sale={sale} />}

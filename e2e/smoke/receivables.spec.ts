@@ -40,23 +40,25 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     await expect(accountRow(receivables, 'Danae Zeledón')).toContainText('Vencida desde');
 
     await accountRow(receivables, 'Marisol Ugalde').click();
-    const sheet = page.getByRole('dialog', { name: 'Marisol Ugalde' });
-    await expect(page).toHaveURL(/\/por-cobrar\?cuenta=/);
+    // The account is the sale sheet (ADR-045).
+    const sheet = page.getByRole('dialog', { name: /^Venta #\d+$/ });
+    await expect(page).toHaveURL(/\/por-cobrar\?venta=/);
+    await expect(sheet.getByText('Le falta pagar')).toBeVisible();
     // Suggested amount: nothing overdue, so the next installment.
     await expect(sheet.getByLabel('Monto recibido')).toHaveValue('9500');
 
     await sheet.getByLabel('Monto recibido').fill('40000');
-    await sheet.getByRole('button', { name: '✓ Guardar abono' }).click();
+    await sheet.getByRole('button', { name: 'Guardar abono' }).click();
     await expect(
       sheet.getByText(/El monto es mayor que el saldo\. El saldo es ₡19.000\./),
     ).toBeVisible();
 
     // The quick amounts fill the field; a partial payment is typed. (₡9 500 is avoided on
     // purpose: the seed's own ₡9 500 payment is minutes old and would ask first.)
-    await sheet.getByRole('button', { name: /^Cuota ₡9.500$/ }).click();
+    await sheet.getByRole('button', { name: /^Una cuota ₡9.500$/ }).click();
     await expect(sheet.getByLabel('Monto recibido')).toHaveValue('9500');
     // The chip in the field shows as chosen; typing another amount clears it (phone test).
-    await expect(sheet.getByRole('button', { name: /^Cuota ₡9.500$/ })).toHaveAttribute(
+    await expect(sheet.getByRole('button', { name: /^Una cuota ₡9.500$/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -65,12 +67,12 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
       'false',
     );
     await sheet.getByLabel('Monto recibido').fill('5000');
-    await expect(sheet.getByRole('button', { name: /^Cuota ₡9.500$/ })).toHaveAttribute(
+    await expect(sheet.getByRole('button', { name: /^Una cuota ₡9.500$/ })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
     await sheet.getByRole('radio', { name: 'Efectivo' }).click();
-    await sheet.getByRole('button', { name: '✓ Guardar abono' }).click();
+    await sheet.getByRole('button', { name: 'Guardar abono' }).click();
     await expect(toast(page)).toContainText(/Abono de ₡5.000 guardado · Saldo ₡14.000/);
     await expect(sheet.getByText(/^Abono de ₡5.000 guardado$/)).toBeVisible();
     await expect(sheet.locator('li', { hasText: /^Cuota 2/ })).toContainText('Parcial');
@@ -79,7 +81,7 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     // The same amount minutes later asks first (RN-18).
     await sheet.getByRole('button', { name: '＋ Registrar otro abono' }).click();
     await sheet.getByLabel('Monto recibido').fill('5000');
-    await sheet.getByRole('button', { name: '✓ Guardar abono' }).click();
+    await sheet.getByRole('button', { name: 'Guardar abono' }).click();
     const dialog = page.getByRole('alertdialog', { name: '¿Registrar otro abono igual?' });
     await expect(dialog).toContainText('para Marisol Ugalde');
     await dialog.getByRole('button', { name: 'Sí, es otro abono' }).click();
@@ -88,10 +90,10 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     // "Todo" pays it off (RN-08).
     await sheet.getByRole('button', { name: '＋ Registrar otro abono' }).click();
     await sheet.getByRole('button', { name: /^Todo ₡9.000$/ }).click();
-    await sheet.getByRole('button', { name: '✓ Guardar abono' }).click();
+    await sheet.getByRole('button', { name: 'Guardar abono' }).click();
     await expect(toast(page)).toContainText('Cuenta liquidada · Marisol Ugalde');
-    await expect(sheet.getByText('Cuenta liquidada', { exact: true })).toBeVisible();
-    await expect(sheet.getByRole('button', { name: '✓ Guardar abono' })).toHaveCount(0);
+    await expect(sheet.getByText('Cuenta liquidada', { exact: true }).first()).toBeVisible();
+    await expect(sheet.getByRole('button', { name: 'Guardar abono' })).toHaveCount(0);
 
     await page.goBack();
     await receivables.getByRole('tab', { name: /^Liquidadas/ }).click();
@@ -111,7 +113,7 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
 
     const receivables = await openReceivables(page);
     await accountRow(receivables, 'Danae Zeledón').click();
-    const sheet = page.getByRole('dialog', { name: 'Danae Zeledón' });
+    const sheet = page.getByRole('dialog', { name: /^Venta #\d+$/ });
 
     const link = sheet.getByRole('link', { name: /^💬 Enviar por WhatsApp a 1230-0003$/ });
     const href = (await link.getAttribute('href')) ?? '';
@@ -147,15 +149,32 @@ test.describe('Por cobrar (CU-06, CU-07, F5-T05 to T07)', () => {
     await expect(accountRow(receivables, 'Danae Zeledón')).toContainText('💬');
   });
 
-  test('the sale sheet links to its account', async ({ page }) => {
+  test('one place: the same sale sheet from Historial, Por cobrar and an old ?cuenta link', async ({
+    page,
+  }) => {
+    // From Historial: the sale shows the account, the payment form and the reminder.
     await tab(page, 'Historial').click();
     const history = page.getByRole('region', { name: 'Historial' });
     await history.getByRole('button', { name: /^Venta #\d+ a Danae Zeledón$/ }).click();
-    await page
-      .getByRole('dialog', { name: /^Venta #\d+$/ })
-      .getByRole('button', { name: 'Registrar abono' })
-      .click();
-    await expect(page.getByRole('dialog', { name: 'Danae Zeledón' })).toBeVisible();
-    await expect(page).toHaveURL(/cuenta=/);
+    const sheet = page.getByRole('dialog', { name: /^Venta #\d+$/ });
+    await expect(sheet.getByText('Le falta pagar')).toBeVisible();
+    await expect(sheet.getByText('¿Cuánto pagó hoy?')).toBeVisible();
+    await expect(sheet.getByText('Recordarle por WhatsApp')).toBeVisible();
+    await expect(sheet.getByRole('heading', { name: 'Productos' })).toBeVisible();
+    const title = (await sheet.getByRole('heading').first().textContent()) ?? '';
+    const saleId = new URL(page.url()).searchParams.get('venta') ?? '';
+    expect(saleId).not.toBe('');
+    await page.goBack();
+
+    // From Por cobrar: the same sheet.
+    const receivables = await openReceivables(page);
+    await accountRow(receivables, 'Danae Zeledón').click();
+    await expect(page).toHaveURL(new RegExp(`venta=${saleId}`));
+    await expect(sheet.getByRole('heading').first()).toHaveText(title);
+
+    // An old account link (installed icon, shared link) opens it too.
+    await page.goto(`/por-cobrar?cuenta=${saleId}`);
+    await expect(page).toHaveURL(new RegExp(`/por-cobrar\\?venta=${saleId}$`));
+    await expect(sheet.getByText('Le falta pagar')).toBeVisible();
   });
 });

@@ -42,7 +42,7 @@ test('the record opens from a sale and shows what the customer buys', async ({ p
   await history.getByRole('button', { name: /^Venta #\d+ a Tamara Odio$/ }).click();
 
   const sale = page.getByRole('dialog', { name: /^Venta #/ });
-  await sale.getByRole('button', { name: '👤 Ver ficha del cliente' }).click();
+  await sale.getByRole('button', { name: 'Ver ficha de Tamara Odio' }).click();
 
   const record = page.getByRole('dialog', { name: 'Tamara Odio' });
   await expect(record.getByText('1 de contado · 0 a pagos')).toBeVisible();
@@ -50,7 +50,7 @@ test('the record opens from a sale and shows what the customer buys', async ({ p
   await expect(record.getByText('Aretes argolla dorada')).toBeVisible();
   await expect(record.getByText('2 unidades')).toBeVisible();
   await expect(record.getByText('sin cuotas vencidas')).toBeVisible();
-  await expect(record.getByRole('button', { name: '✏️ Editar cliente' })).toBeVisible();
+  await expect(record.getByRole('button', { name: '✏️ Corregir datos' })).toBeVisible();
 
   // The phone's back closes it.
   await page.goBack();

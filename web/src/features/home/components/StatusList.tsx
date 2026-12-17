@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 
-import { ACCOUNT_SHEET_PARAM } from '@/features/sales';
+import { SALE_SHEET_PARAM } from '@/features/sales';
 import { formatShortDate } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { Badge } from '@/shared/ui/Badge';
@@ -68,7 +68,7 @@ export function StatusList() {
 
   const open = (alert: HomeAlert) => {
     if (alert.entity === 'sale') {
-      void navigate(`/por-cobrar?${ACCOUNT_SHEET_PARAM}=${alert.entityId}`);
+      void navigate(`/por-cobrar?${SALE_SHEET_PARAM}=${alert.entityId}`);
     } else {
       void navigate(`/inventario?producto=${alert.entityId}`);
     }

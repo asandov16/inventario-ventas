@@ -23,6 +23,8 @@ interface PaymentPlanCardProps {
   sale: SaleDetail;
   /** The payment just saved, marked "Nuevo" (RF-FB-03). */
   newPaymentId?: string | null;
+  /** Paid, balance and the bar; off when a dark card above already shows them (ADR-045). */
+  showSummary?: boolean;
 }
 
 /**
@@ -30,28 +32,36 @@ interface PaymentPlanCardProps {
  * installment with its status and the payments received. Used by the sale sheet
  * and by the account sheet of Por cobrar.
  */
-export function PaymentPlanCard({ sale, newPaymentId = null }: PaymentPlanCardProps) {
+export function PaymentPlanCard({
+  sale,
+  newPaymentId = null,
+  showSummary = true,
+}: PaymentPlanCardProps) {
   return (
     <div className={styles.card}>
       <h3 className={styles.cardTitle}>{SALES_MESSAGES.planTitle}</h3>
-      <p className={styles.sumLine}>
-        <span>{SALES_MESSAGES.paid}</span>
-        <strong className={styles.okText}>{formatColones(sale.paidColones)}</strong>
-      </p>
-      <p className={styles.sumLine}>
-        <span>{SALES_MESSAGES.balance}</span>
-        <strong>{formatColones(sale.balanceColones)}</strong>
-      </p>
-      <div
-        className={styles.bar}
-        role="progressbar"
-        aria-valuenow={sale.progressPct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={SALES_MESSAGES.saleProgressLabel(sale.progressPct)}
-      >
-        <i style={{ width: `${String(Math.min(100, sale.progressPct))}%` }} />
-      </div>
+      {showSummary && (
+        <>
+          <p className={styles.sumLine}>
+            <span>{SALES_MESSAGES.paid}</span>
+            <strong className={styles.okText}>{formatColones(sale.paidColones)}</strong>
+          </p>
+          <p className={styles.sumLine}>
+            <span>{SALES_MESSAGES.balance}</span>
+            <strong>{formatColones(sale.balanceColones)}</strong>
+          </p>
+          <div
+            className={styles.bar}
+            role="progressbar"
+            aria-valuenow={sale.progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={SALES_MESSAGES.saleProgressLabel(sale.progressPct)}
+          >
+            <i style={{ width: `${String(Math.min(100, sale.progressPct))}%` }} />
+          </div>
+        </>
+      )}
       <ul className={styles.plan}>
         {sale.downPaymentColones > 0 && (
           <li>

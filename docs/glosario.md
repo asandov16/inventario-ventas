@@ -4,50 +4,51 @@ La interfaz y los documentos usan el lenguaje del negocio, en español. El códi
 
 ## Conceptos
 
-| Negocio (interfaz)     | Código                  | Notas                                                                           |
-| ---------------------- | ----------------------- | ------------------------------------------------------------------------------- |
-| Venta                  | `sale`                  | Tabla `sales`                                                                   |
-| Línea de venta         | `sale item`             | Tabla `sale_items`                                                              |
-| Folio                  | `folio`                 | Se conserva el término; consecutivo por negocio (RN-15)                         |
-| De contado             | `cash`                  | `sales.type = 'cash'`                                                           |
-| A pagos                | `installments`          | `sales.type = 'installments'`                                                   |
-| Prima                  | `down payment`          | `sales.down_payment`                                                            |
-| Cuota                  | `installment`           | Tabla `installments`                                                            |
-| Plazo (meses)          | `months`                | 1 a 3 (D-07)                                                                    |
-| Abono                  | `payment`               | Tabla `payments`, `kind = 'payment'`                                            |
-| Pago de contado        | `payment`               | `kind = 'cash'`                                                                 |
-| Pago de prima          | `payment`               | `kind = 'down_payment'`                                                         |
-| Pago previo al sistema | `payment`               | `kind = 'legacy'` (D-12)                                                        |
-| Saldo                  | `balance`               | Calculado en vistas, nunca guardado                                             |
-| Cuenta por cobrar      | `receivable`            | Carpeta `features/receivables`                                                  |
-| Cuota vencida          | `overdue installment`   | `status = 'overdue'`                                                            |
-| Liquidada / Pagada     | `paid`                  | `status = 'paid'`                                                               |
-| Anular                 | `void`                  | `voided_at`, `voided_by`, `void_reason`                                         |
-| Saldo anterior         | `legacy balance`        | `sales.source = 'legacy_import'`                                                |
-| Respaldo               | `backup`                | `export_data()` → archivo `respaldo-<fecha>.xlsx`                               |
-| Cliente                | `customer`              | Tabla `customers`                                                               |
-| Editar cliente         | `customer contact edit` | RPC `update_customer_contact`; actividad `customer_updated`                     |
-| Producto               | `product`               | Tabla `products`                                                                |
-| Código de producto     | `code`                  | `PER-001`; se dice "código", nunca "SKU"                                        |
-| Categoría              | `category`              | Tabla `categories`, con `prefix`                                                |
-| Proveedor              | `supplier`              | Tabla `suppliers`; `products.supplier_id` (opcional)                            |
-| Ficha del cliente      | `customer record`       | `get_customer_detail`, `v_customers_list`; se abre con `?cliente=<id>`          |
-| Guía (¿Cómo se hace?)  | `guide`                 | Feature `guides`; los elementos señalados llevan `data-guide` (`GUIDE_TARGETS`) |
-| Stock / Quedan N       | `stock`                 | `products.stock`                                                                |
-| Stock mínimo           | `min stock`             | `products.min_stock`                                                            |
-| Ingreso de stock       | `restock`               | `inventory_movements.type = 'restock'`                                          |
-| Ajuste de conteo       | `adjustment`            | `inventory_movements.type = 'adjustment'`                                       |
-| Costo                  | `unit cost`             | `product_costs`, `sale_item_costs`, `inventory_movement_costs` (ADR-036)        |
-| Método de pago         | `payment method`        | Tabla `payment_methods`                                                         |
-| Recordatorio           | `reminder`              | Tabla `reminders`                                                               |
-| Actividad              | `activity log`          | Tabla `activity_log`                                                            |
-| Negocio                | `business`              | Tabla `businesses`                                                              |
-| Perfil / usuario       | `profile`               | Tabla `profiles`                                                                |
-| Administrador          | `admin`                 | Código de rol                                                                   |
-| Vendedor               | `seller`                | Código de rol                                                                   |
-| Inicio (tablero)       | `dashboard`             | Carpeta `features/dashboard`                                                    |
-| Historial              | `history`               | Carpeta `features/history`                                                      |
-| Inventario             | `inventory`             | Carpeta `features/inventory`                                                    |
+| Negocio (interfaz)     | Código                  | Notas                                                                                                         |
+| ---------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Venta                  | `sale`                  | Tabla `sales`                                                                                                 |
+| Línea de venta         | `sale item`             | Tabla `sale_items`                                                                                            |
+| Folio                  | `folio`                 | Se conserva el término; consecutivo por negocio (RN-15)                                                       |
+| De contado             | `cash`                  | `sales.type = 'cash'`                                                                                         |
+| A pagos                | `installments`          | `sales.type = 'installments'`                                                                                 |
+| Prima                  | `down payment`          | `sales.down_payment`                                                                                          |
+| Cuota                  | `installment`           | Tabla `installments`                                                                                          |
+| Plazo (meses)          | `months`                | 1 a 3 (D-07)                                                                                                  |
+| Abono                  | `payment`               | Tabla `payments`, `kind = 'payment'`                                                                          |
+| Pago de contado        | `payment`               | `kind = 'cash'`                                                                                               |
+| Pago de prima          | `payment`               | `kind = 'down_payment'`                                                                                       |
+| Pago previo al sistema | `payment`               | `kind = 'legacy'` (D-12)                                                                                      |
+| Saldo                  | `balance`               | Calculado en vistas, nunca guardado                                                                           |
+| Cuenta por cobrar      | `receivable`            | Carpeta `features/receivables`                                                                                |
+| Hoja de la venta       | `sale sheet`            | `?venta=<id>`: la venta y su cuenta (abonos, cuotas, recordatorio) en una hoja (ADR-045); `?cuenta=` redirige |
+| Cuota vencida          | `overdue installment`   | `status = 'overdue'`                                                                                          |
+| Liquidada / Pagada     | `paid`                  | `status = 'paid'`                                                                                             |
+| Anular                 | `void`                  | `voided_at`, `voided_by`, `void_reason`                                                                       |
+| Saldo anterior         | `legacy balance`        | `sales.source = 'legacy_import'`                                                                              |
+| Respaldo               | `backup`                | `export_data()` → archivo `respaldo-<fecha>.xlsx`                                                             |
+| Cliente                | `customer`              | Tabla `customers`                                                                                             |
+| Editar cliente         | `customer contact edit` | RPC `update_customer_contact`; actividad `customer_updated`                                                   |
+| Producto               | `product`               | Tabla `products`                                                                                              |
+| Código de producto     | `code`                  | `PER-001`; se dice "código", nunca "SKU"                                                                      |
+| Categoría              | `category`              | Tabla `categories`, con `prefix`                                                                              |
+| Proveedor              | `supplier`              | Tabla `suppliers`; `products.supplier_id` (opcional)                                                          |
+| Ficha del cliente      | `customer record`       | `get_customer_detail`, `v_customers_list`; se abre con `?cliente=<id>`                                        |
+| Guía (¿Cómo se hace?)  | `guide`                 | Feature `guides`; los elementos señalados llevan `data-guide` (`GUIDE_TARGETS`)                               |
+| Stock / Quedan N       | `stock`                 | `products.stock`                                                                                              |
+| Stock mínimo           | `min stock`             | `products.min_stock`                                                                                          |
+| Ingreso de stock       | `restock`               | `inventory_movements.type = 'restock'`                                                                        |
+| Ajuste de conteo       | `adjustment`            | `inventory_movements.type = 'adjustment'`                                                                     |
+| Costo                  | `unit cost`             | `product_costs`, `sale_item_costs`, `inventory_movement_costs` (ADR-036)                                      |
+| Método de pago         | `payment method`        | Tabla `payment_methods`                                                                                       |
+| Recordatorio           | `reminder`              | Tabla `reminders`                                                                                             |
+| Actividad              | `activity log`          | Tabla `activity_log`                                                                                          |
+| Negocio                | `business`              | Tabla `businesses`                                                                                            |
+| Perfil / usuario       | `profile`               | Tabla `profiles`                                                                                              |
+| Administrador          | `admin`                 | Código de rol                                                                                                 |
+| Vendedor               | `seller`                | Código de rol                                                                                                 |
+| Inicio (tablero)       | `dashboard`             | Carpeta `features/dashboard`                                                                                  |
+| Historial              | `history`               | Carpeta `features/history`                                                                                    |
+| Inventario             | `inventory`             | Carpeta `features/inventory`                                                                                  |
 
 ## Funciones RPC
 

@@ -7,14 +7,21 @@ import { ChoiceGroup } from '@/shared/ui/ChoiceGroup';
 import { TextField } from '@/shared/ui/TextField';
 
 import {
-  installmentAmount,
+  quickAmounts,
   reviewPayment,
   suggestedAmount,
   type PaymentIssue,
+  type QuickAmountKey,
 } from '../domain/receivables';
 import { useRegisterPayment, type PaymentOutcome } from '../hooks/useReceivables';
 import { RECEIVABLES_MESSAGES } from '../messages.es';
 import styles from './Receivables.module.css';
+
+const QUICK_LABEL: Record<QuickAmountKey, (amount: string) => string> = {
+  overdue: RECEIVABLES_MESSAGES.quickOverdue,
+  installment: RECEIVABLES_MESSAGES.quickInstallment,
+  all: RECEIVABLES_MESSAGES.quickAll,
+};
 
 function issueMessage(issue: PaymentIssue, balanceColones: number): string {
   const errors = RECEIVABLES_MESSAGES.errors;
@@ -31,8 +38,8 @@ interface PaymentFormProps {
 }
 
 /**
- * Registrar abono (CU-06, F5-T06): starts with the suggested amount, with
- * **Cuota** and **Todo** to fill it in one tap, and the payment method.
+ * "¿Cuánto pagó hoy?" (CU-06, F5-T06): starts with the suggested amount, with
+ * **Lo vencido**, **Una cuota** and **Todo** to fill it in one tap, and the payment method.
  */
 export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: PaymentFormProps) {
   const suggested = suggestedAmount(sale);
@@ -49,13 +56,7 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
     onDirtyChange(isDirty);
   }, [isDirty, onDirtyChange]);
 
-  const installment = installmentAmount(sale);
-  const quick = [
-    ...(installment < sale.balanceColones
-      ? [{ key: 'installment', amount: installment, label: RECEIVABLES_MESSAGES.quickInstallment }]
-      : []),
-    { key: 'all', amount: sale.balanceColones, label: RECEIVABLES_MESSAGES.quickAll },
-  ];
+  const quick = quickAmounts(sale);
 
   async function save() {
     if (review.issue || review.amountColones === null || !methodId) {
@@ -106,13 +107,13 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
             type="button"
             className={styles.quickButton}
             // The chip whose amount is in the field shows as chosen; typing another amount clears it.
-            aria-pressed={review.amountColones === option.amount}
+            aria-pressed={review.amountColones === option.amountColones}
             onClick={() => {
-              setAmountText(String(option.amount));
+              setAmountText(String(option.amountColones));
               setShowError(false);
             }}
           >
-            {option.label(formatColones(option.amount))}
+            {QUICK_LABEL[option.key](formatColones(option.amountColones))}
           </button>
         ))}
       </div>
@@ -132,7 +133,13 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
           {failure}
         </p>
       )}
-      <BusyButton type="submit" block busy={isPending} busyLabel={RECEIVABLES_MESSAGES.saving}>
+      <BusyButton
+        type="submit"
+        variant="save"
+        block
+        busy={isPending}
+        busyLabel={RECEIVABLES_MESSAGES.saving}
+      >
         {RECEIVABLES_MESSAGES.save}
       </BusyButton>
     </form>

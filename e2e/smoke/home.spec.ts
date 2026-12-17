@@ -39,8 +39,10 @@ test.describe('Inicio (CU-12, CU-13, F7-T01 to T05)', () => {
     await expect(inicio.getByText(/^Danae Zeledón tiene ₡10.000 vencido$/)).toBeVisible();
     await expect(inicio.getByText('Pulsera tejida con dije está agotado')).toBeVisible();
     await inicio.getByText(/^Danae Zeledón tiene/).click();
-    await expect(page).toHaveURL(/\/por-cobrar\?cuenta=/);
-    await expect(page.getByRole('dialog', { name: 'Danae Zeledón' })).toBeVisible();
+    await expect(page).toHaveURL(/\/por-cobrar\?venta=/);
+    const sale = page.getByRole('dialog', { name: /^Venta #\d+$/ });
+    await expect(sale.getByRole('button', { name: 'Ver ficha de Danae Zeledón' })).toBeVisible();
+    await expect(sale.getByText('Le falta pagar')).toBeVisible();
   });
 
   test('CU-13: Análisis for 7 and 30 days; profit only for the admin', async ({ page }) => {

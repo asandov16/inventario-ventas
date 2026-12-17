@@ -76,6 +76,27 @@ export function suggestedAmount(account: CollectableAccount): number {
   return installmentAmount(account);
 }
 
+export type QuickAmountKey = 'overdue' | 'installment' | 'all';
+
+/**
+ * The quick amounts of "¿Cuánto pagó hoy?" (prototype v3): what is overdue, one
+ * installment and everything, each only when its amount differs from the others.
+ */
+export function quickAmounts(
+  account: CollectableAccount,
+): { key: QuickAmountKey; amountColones: number }[] {
+  const all = account.balanceColones;
+  const installment = installmentAmount(account);
+  const overdue = Math.min(account.overdueColones, all);
+  const amounts: { key: QuickAmountKey; amountColones: number }[] = [];
+  if (overdue > 0 && overdue !== installment && overdue !== all) {
+    amounts.push({ key: 'overdue', amountColones: overdue });
+  }
+  if (installment < all) amounts.push({ key: 'installment', amountColones: installment });
+  amounts.push({ key: 'all', amountColones: all });
+  return amounts;
+}
+
 export type PaymentIssue = 'required' | 'not_a_number' | 'positive' | 'over_balance' | 'method';
 
 /** Mirrors register_payment (RN-06): a number above ₡0, at most the balance, with a method. */
