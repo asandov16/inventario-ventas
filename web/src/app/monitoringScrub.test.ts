@@ -16,6 +16,14 @@ describe('scrubText', () => {
     expect(scrubText(input)).toBe(expected);
   });
 
+  it('leaves IDs, UUIDs and hashed file names alone', () => {
+    expect(scrubText('sale 1b2c3d4e-1234-5678-9abc-def012345678')).toBe(
+      'sale 1b2c3d4e-1234-5678-9abc-def012345678',
+    );
+    expect(scrubText('id 7d0e12345678a9b0')).toBe('id 7d0e12345678a9b0');
+    expect(scrubText('/assets/index-12345678.js')).toBe('/assets/index-12345678.js');
+  });
+
   it('leaves ordinary error text alone', () => {
     expect(scrubText("Cannot read properties of undefined (reading 'id')")).toBe(
       "Cannot read properties of undefined (reading 'id')",
@@ -77,6 +85,43 @@ describe('scrubReport', () => {
       },
       breadcrumbs: [{ category: 'fetch' }, { category: 'navigation' }],
     });
+  });
+
+  it('keeps every technical field Sentry needs exactly as it was', () => {
+    const event = {
+      event_id: '7d0e12345678a9b0c1d2e3f4a5b6c7d8',
+      release: 'v0.1.4',
+      environment: 'production',
+      timestamp: 1765990000.123,
+      sdk: { name: 'sentry.javascript.react', version: '11.25.0' },
+      contexts: {
+        trace: { trace_id: '4bf92f3577b34da6a3ce929d0e0e4736', span_id: '00f06712345678b7' },
+      },
+      debug_meta: {
+        images: [{ type: 'sourcemap', debug_id: 'a1b2c3d4-1234-5678-9abc-def012345678' }],
+      },
+      exception: {
+        values: [
+          {
+            type: 'Error',
+            value: 'Prueba de Sentry',
+            mechanism: { type: 'onerror', handled: false },
+            stacktrace: {
+              frames: [
+                {
+                  filename: 'https://app.example/assets/index-12345678.js',
+                  abs_path: 'https://app.example/assets/index-12345678.js',
+                  function: 'Ti',
+                  lineno: 3,
+                  colno: 12345678,
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    expect(scrubReport(event)).toEqual(event);
   });
 
   it('does not change the report it receives', () => {
