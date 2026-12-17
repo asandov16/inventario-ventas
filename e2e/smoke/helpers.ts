@@ -14,6 +14,8 @@ const LOCAL_PASSWORD = 'devpassword-local';
 export async function skipSwipeHint(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('swipe-hint-seen', '1');
+    // The first-time offer of the welcome tour (guides.spec.ts covers it).
+    localStorage.setItem('guides-welcome-seen', '1');
   });
 }
 

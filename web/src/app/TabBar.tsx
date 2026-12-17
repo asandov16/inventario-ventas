@@ -68,6 +68,7 @@ export function TabBar({ activeIndex, sections, onSelect, badges = {} }: TabBarP
             type="button"
             className={cx(styles.tab, isActive && styles.active)}
             aria-current={isActive ? 'page' : undefined}
+            data-guide={`tab-${section.id}`}
             onClick={() => {
               onSelect(index);
             }}

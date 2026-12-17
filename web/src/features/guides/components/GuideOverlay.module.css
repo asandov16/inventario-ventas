@@ -1,0 +1,90 @@
+/* Quick guide: dims the app, cuts a hole around the highlighted element, explains the step. */
+.overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+}
+
+.backdrop,
+.spotlight {
+  position: fixed;
+  pointer-events: auto;
+}
+
+.backdrop {
+  inset: 0;
+  background: rgb(20 12 24 / 60%);
+}
+
+.spotlight {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px var(--color-gold),
+    0 0 0 9999px rgb(20 12 24 / 60%);
+  transition:
+    top 0.2s ease,
+    left 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease;
+}
+
+.card {
+  position: fixed;
+  right: 12px;
+  left: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+.center {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.progress {
+  margin: 0 0 4px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.body {
+  margin: 0 0 14px;
+  color: var(--color-ink-2);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.exit {
+  min-height: 44px;
+  margin-right: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    transition: none;
+  }
+}
