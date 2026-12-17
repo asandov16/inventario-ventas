@@ -2,7 +2,7 @@
 
 Bitácora de lo completado por etapa. Se actualiza al cerrar cada etapa, junto con la presentación de avance (privada, en claude.ai).
 
-**Estado al 12 dic 2026:** etapas 0 a 3 completas; la app ya se instaló y se probó en un celular sobre staging. En curso: Etapa 4, Producción y beta ([plan](planes/etapa-4-produccion-y-beta.md)), empezando por los respaldos.
+**Estado al 17 dic 2026:** etapas 0 a 3 completas. Etapa 4, Producción y beta ([plan](planes/etapa-4-produccion-y-beta.md)): el Hito A está construido. Hay respaldos nocturnos cifrados con prueba de restauración, publicación con tag y aprobación (`v0.1.4` en producción, sin cuentas), Sentry activo y sin datos personales, ficha del cliente, proveedores, carga de inventario, guías y endurecimiento ([revisión](planes/etapa-4-endurecimiento.md)). Sigue la puerta de revisión: tu recorrido de staging con el [guion](planes/etapa-4-guion-prueba.md); después, el lanzamiento con el runbook `lanzamiento-beta.md`.
 
 | Etapa                   | Fases        | Estado                                       | Cierre      | PRs            |
 | ----------------------- | ------------ | -------------------------------------------- | ----------- | -------------- |
