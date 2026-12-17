@@ -103,12 +103,20 @@
 }
 
 .cartClear {
+  position: relative;
   padding: 4px 2px;
   border: 0;
   background: none;
   color: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* A 44 px tap area around the small underlined link (RF-UX-06), without changing the bar. */
+.cartClear::after {
+  position: absolute;
+  inset: -10px -8px;
+  content: '';
 }
 
 .cartTotal {
@@ -182,8 +190,8 @@
 }
 
 .quantity button {
-  width: 36px;
-  height: 36px;
+  width: 44px; /* RF-UX-06 */
+  height: 44px;
   border: 1px solid var(--color-line);
   border-radius: 10px;
   background: var(--color-card);

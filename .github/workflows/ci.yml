@@ -120,6 +120,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Only public keys in the bundle
+        run: bash scripts/check-bundle-keys.sh web/dist
 
   # Smoke E2E (ADR-039): production build against local Supabase with the seed, phone viewport.
   e2e:

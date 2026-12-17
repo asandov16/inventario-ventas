@@ -10,7 +10,7 @@
 
 .chip {
   flex: none;
-  min-height: 36px;
+  min-height: 44px; /* RF-UX-06 */
   padding: 7px 14px;
   border: 1px solid var(--color-line);
   border-radius: 999px;

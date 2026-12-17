@@ -54,6 +54,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: pnpm build
+      - name: Only public keys in the bundle
+        run: bash scripts/check-bundle-keys.sh web/dist
       - name: Publish the preview
         id: deploy
         env:
@@ -118,6 +120,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: pnpm build
+      - name: Only public keys in the bundle
+        run: bash scripts/check-bundle-keys.sh web/dist
       - name: Publish the staging app (branch alias "staging")
         id: deploy
         env:

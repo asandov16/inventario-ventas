@@ -42,6 +42,9 @@ test.describe('Perfil (CU-14, CU-15, F7-T07/T08/T10)', () => {
     ).toBeVisible();
     // A seller has only "Mi cuenta".
     await expect(profile.getByRole('tab', { name: 'Negocio' })).toHaveCount(0);
+    // Data-use notice (Ley 8968, F9-T06).
+    await expect(profile.getByRole('heading', { name: 'Uso de los datos' })).toBeVisible();
+    await expect(profile.getByText(/No se venden ni se comparten con nadie/)).toBeVisible();
   });
 
   test('CU-14: changing the password; the new one works on the next sign-in', async ({ page }) => {
