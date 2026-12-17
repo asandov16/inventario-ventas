@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  buildBarChart,
+  attentionList,
   firstName,
   greetingFor,
-  mixPercent,
+  isJustSaved,
+  parsePeriod,
+  percentChange,
+  shareOf,
   sortAlerts,
   type HomeAlert,
 } from './home';
@@ -53,41 +56,69 @@ describe('sortAlerts (F7-T03)', () => {
   });
 });
 
-describe('buildBarChart (F7-T04)', () => {
-  const daily = [
-    { date: '2026-11-17', cashColones: 10000, installmentsColones: 0 },
-    { date: '2026-11-18', cashColones: 0, installmentsColones: 0 },
-    { date: '2026-11-19', cashColones: 5000, installmentsColones: 15000 },
-  ];
-
-  it('scales the tallest day to the top and stacks installments on cash', () => {
-    const chart = buildBarChart(daily, 320);
-    const [first, empty, last] = chart.bars;
-    expect(chart.maxColones).toBe(20000);
-    expect(last?.installments.y).toBeCloseTo(8);
-    expect(last?.cash.y).toBeCloseTo(
-      (last?.installments.y ?? 0) + (last?.installments.height ?? 0),
-    );
-    expect(first?.cash.height).toBeCloseTo((chart.baseline - 8) / 2);
-    expect(empty?.totalColones).toBe(0);
-    expect(chart.gridLines.map((g) => g.valueColones)).toEqual([10000, 20000]);
-  });
-
-  it('labels every day for 7 days and every fifth for 30', () => {
-    const month = Array.from({ length: 30 }, (_, i) => ({
-      date: `d${String(i)}`,
-      cashColones: 1,
-      installmentsColones: 0,
-    }));
-    const labelled = buildBarChart(month).bars.filter((bar) => bar.showLabel).length;
-    expect(labelled).toBe(7);
-    expect(buildBarChart(daily).bars.every((bar) => bar.showLabel)).toBe(true);
+describe('parsePeriod (RF-DSH-02)', () => {
+  it('keeps Hoy, 7 and 30 días and falls back to 7', () => {
+    expect(parsePeriod('1')).toBe(1);
+    expect(parsePeriod('30')).toBe(30);
+    expect(parsePeriod(null)).toBe(7);
+    expect(parsePeriod('15')).toBe(7);
+    expect(parsePeriod('abc')).toBe(7);
   });
 });
 
-describe('mixPercent', () => {
-  it('adds up to 100', () => {
-    expect(mixPercent(1, 2)).toEqual({ cash: 33, installments: 67 });
-    expect(mixPercent(0, 0)).toEqual({ cash: 0, installments: 0 });
+describe('percentChange (RF-DSH-03)', () => {
+  it('compares with the previous period, rounded', () => {
+    expect(percentChange(12000, 10000)).toBe(20);
+    expect(percentChange(5000, 10000)).toBe(-50);
+    expect(percentChange(10000, 30000)).toBe(-67);
+  });
+
+  it('has nothing to compare without earlier sales', () => {
+    expect(percentChange(5000, 0)).toBeNull();
+  });
+});
+
+describe('shareOf', () => {
+  it('is a whole percent of the total, never above 100', () => {
+    expect(shareOf(1, 3)).toBe(33);
+    expect(shareOf(0, 0)).toBe(0);
+    expect(shareOf(150, 100)).toBe(100);
+  });
+});
+
+describe('attentionList (RF-DSH-05)', () => {
+  const alert = (title: string, severity: 'urgent' | 'attention') => ({
+    kind: 'low_stock' as const,
+    severity,
+    entity: 'product' as const,
+    entityId: title,
+    title,
+    folio: null,
+    amount: 1,
+    dueDate: null,
+  });
+  const alerts = [
+    alert('D', 'attention'),
+    alert('A', 'urgent'),
+    alert('B', 'attention'),
+    alert('C', 'attention'),
+  ];
+
+  it('shows three, urgent first, and says there are more', () => {
+    const list = attentionList(alerts, false);
+    expect(list.shown.map((a) => a.title)).toEqual(['A', 'B', 'C']);
+    expect(list).toMatchObject({ total: 4, hasMore: true });
+  });
+
+  it('shows all when asked', () => {
+    expect(attentionList(alerts, true).shown).toHaveLength(4);
+  });
+});
+
+describe('isJustSaved (RF-FB-07)', () => {
+  const now = new Date('2026-12-17T15:00:00Z');
+  it('marks what was saved in the last two minutes', () => {
+    expect(isJustSaved('2026-12-17T14:59:00Z', now)).toBe(true);
+    expect(isJustSaved('2026-12-17T14:57:00Z', now)).toBe(false);
   });
 });

@@ -10,59 +10,117 @@ function home(page: Page) {
   return page.getByRole('region', { name: 'Inicio' });
 }
 
-test.describe('Inicio (CU-12, CU-13, F7-T01 to T05)', () => {
+test.describe('Inicio as the dashboard (CU-12, CU-13, ADR-046)', () => {
   test.beforeEach(async ({ page }) => {
     await skipSwipeHint(page);
   });
 
-  test('CU-12: greeting, numbers, activity, status and the red counters', async ({ page }) => {
+  test('the Vendedor: 7 días by default, Venta promedio, alerts open the sale, latest activity', async ({
+    page,
+  }) => {
     await signInAndWait(page, USERS.seller);
     const inicio = home(page);
     await expect(
       inicio.getByRole('heading', { name: /^Buen(os días|as tardes|as noches), Bruno$/ }),
     ).toBeVisible();
-    await expect(inicio.getByRole('button', { name: /^Ventas de hoy/ })).toBeVisible();
-    await expect(inicio.getByRole('button', { name: /^Stock bajo/ })).toBeVisible();
+    await expect(inicio.getByRole('tab', { name: '7 días' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    const sold = inicio.getByRole('region', { name: 'Vendido · últimos 7 días' });
+    await expect(sold).toBeVisible();
+    await expect(sold).toContainText(/ventas?/);
+    await expect(inicio.getByText('Venta promedio')).toBeVisible();
+    await expect(inicio.getByText('Ganancia', { exact: true })).toHaveCount(0);
+    await expect(inicio.getByText('Cobrado', { exact: true })).toBeVisible();
 
     // Red counters: an overdue account and stock alerts (RF-UX-04).
     await expect(tab(page, 'Por cobrar')).toContainText(/\d/);
     await expect(tab(page, 'Inventario')).toContainText(/\d/);
 
-    // Actividad: the log, written as sentences; a sale opens its sheet.
-    await expect(inicio.getByText(/^Venta #\d+ a Tamara Odio$/)).toBeVisible();
-    await inicio.getByText(/^Venta #\d+ a Tamara Odio$/).click();
-    await expect(page.getByRole('dialog', { name: /^Venta #\d+$/ })).toBeVisible();
-    await page.goBack();
+    // Charts of the period (RF-DSH-06, 07).
+    await expect(inicio.getByRole('region', { name: '¿Cómo pagan?' })).toBeVisible();
+    await expect(inicio.getByRole('region', { name: 'Por categoría' })).toBeVisible();
+    await expect(inicio.getByRole('region', { name: 'Lo que más se vende' })).toBeVisible();
 
-    // Estado: urgent first; an overdue account opens Por cobrar with its sheet.
-    await inicio.getByRole('tab', { name: 'Estado' }).click();
-    await expect(inicio.getByText(/^Danae Zeledón tiene ₡10.000 vencido$/)).toBeVisible();
-    await expect(inicio.getByText('Pulsera tejida con dije está agotado')).toBeVisible();
-    await inicio.getByText(/^Danae Zeledón tiene/).click();
-    await expect(page).toHaveURL(/\/por-cobrar\?venta=/);
+    // Lo último que pasó: sentences, read only (RF-DSH-08, 09).
+    // Earlier specs add entries, so this checks the shape, not one entry.
+    const latest = inicio.getByRole('region', { name: 'Lo último que pasó' });
+    await expect(latest.getByRole('listitem').first()).toBeVisible();
+    expect(await latest.getByRole('listitem').count()).toBeLessThanOrEqual(6);
+    await expect(latest.getByRole('button')).toHaveCount(0);
+
+    // Necesita atención: urgent first; an overdue account opens its sale right here.
+    const attention = inicio.getByRole('region', { name: 'Necesita atención' });
+    await expect(attention.getByText(/^Danae Zeledón tiene ₡10.000 vencido$/)).toBeVisible();
+    await attention.getByText(/^Danae Zeledón tiene/).click();
+    await expect(page).toHaveURL(/^[^?]*\/\?venta=/);
     const sale = page.getByRole('dialog', { name: /^Venta #\d+$/ });
     await expect(sale.getByRole('button', { name: 'Ver ficha de Danae Zeledón' })).toBeVisible();
     await expect(sale.getByText('Le falta pagar')).toBeVisible();
   });
 
-  test('CU-13: Análisis for 7 and 30 days; profit only for the admin', async ({ page }) => {
-    await signInAndWait(page, USERS.seller);
+  test('the Administrador: Ganancia, and the period changes everything and is remembered', async ({
+    page,
+  }) => {
+    await signInAndWait(page, USERS.admin);
     const inicio = home(page);
-    await inicio.getByRole('tab', { name: 'Análisis' }).click();
-    await expect(inicio.getByText('Vendido', { exact: true })).toBeVisible();
-    await expect(
-      inicio.getByRole('img', { name: 'Ventas por día, contado y a pagos' }),
-    ).toBeVisible();
-    await expect(inicio.getByText('Productos más vendidos')).toBeVisible();
-    await expect(inicio.getByTestId('profit-card')).toHaveCount(0);
+    await expect(inicio.getByText('Ganancia', { exact: true })).toBeVisible();
+    await expect(inicio.getByText(/ % de margen$/)).toBeVisible();
 
-    // "Últimos 30 días" opens the 30-day analysis.
-    await inicio.getByRole('tab', { name: 'Actividad' }).click();
-    await inicio.getByRole('button', { name: /^Últimos 30 días/ }).click();
-    await expect(inicio.getByRole('tab', { name: '30 días' })).toHaveAttribute(
+    await inicio.getByRole('tab', { name: 'Hoy' }).click();
+    await expect(inicio.getByRole('region', { name: 'Vendido · hoy' })).toBeVisible();
+    await expect(inicio.getByRole('region', { name: 'Vendido · hoy' })).toContainText(
+      /ayer a esta hora/,
+    );
+
+    // Remembered on this phone for this person.
+    await page.reload();
+    await expect(home(page).getByRole('tab', { name: 'Hoy' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
+
+    await home(page).getByRole('tab', { name: '30 días' }).click();
+    await expect(
+      home(page).getByRole('region', { name: 'Vendido · últimos 30 días' }),
+    ).toBeVisible();
+  });
+
+  test('a period with no sales shows ₡0 and one message instead of the charts', async ({
+    page,
+  }) => {
+    // The seed has sales in every period, so the answer is stubbed for this check only.
+    await page.route('**/rest/v1/rpc/get_analytics', (route) =>
+      route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({
+          status: 'ok',
+          days: 7,
+          sold: 0,
+          sales_count: 0,
+          sold_previous: 0,
+          sales_count_previous: 0,
+          average_sale: 0,
+          collected: 0,
+          payments_count: 0,
+          gross_profit: null,
+          margin_pct: null,
+          daily: [],
+          hourly: null,
+          mix: { cash: 0, installments: 0, cash_count: 0, installments_count: 0 },
+          top_products: [],
+          by_category: [],
+        }),
+      }),
+    );
+    await signInAndWait(page, USERS.seller);
+    const inicio = home(page);
+    const sold = inicio.getByRole('region', { name: 'Vendido · últimos 7 días' });
+    await expect(sold).toContainText('₡0');
+    await expect(sold).toContainText('sin ventas los 7 días anteriores para comparar');
+    await expect(inicio.getByText('No hay ventas en este periodo')).toBeVisible();
+    await expect(inicio.getByRole('region', { name: '¿Cómo pagan?' })).toHaveCount(0);
   });
 });
 
@@ -71,13 +129,13 @@ test('a sale on another phone shows on Inicio in under 3 seconds (RNF-04, F7-T06
 }) => {
   await skipSwipeHint(page);
   await signInAndWait(page, USERS.admin);
-  const inicio = home(page);
-  await expect(inicio.getByText(/^Venta #\d+ a Tamara Odio$/)).toBeVisible();
+  const latest = home(page).getByRole('region', { name: 'Lo último que pasó' });
+  await expect(latest.getByRole('listitem').first()).toBeVisible();
   // Give the Realtime channel a moment to subscribe before the other phone sells.
   await page.waitForTimeout(1500);
 
   const folio = await registerCashSaleAs(USERS.seller, 'BIS-004', '+50612300009');
-  await expect(inicio.getByText(`Venta #${String(folio)} a Ruth Alfaro`)).toBeVisible({
+  await expect(latest.getByText(`Venta #${String(folio)} a Ruth Alfaro`)).toBeVisible({
     timeout: 3_000,
   });
 });

@@ -492,7 +492,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 ### 5.5 Inicio (tablero)
 
-**RF-DSH-01 (Debe):** al abrir la app se ve un saludo y cuatro números que se pueden tocar: ventas de hoy, ventas de los últimos 30 días, total por cobrar y cantidad de productos con stock bajo. Cada uno lleva a la sección correspondiente.
+**RF-DSH-01 (Debe):** al abrir la app se ve un saludo e Inicio es el tablero: un solo periodo (**Hoy / 7 días / 30 días**) para todo, lo vendido contra el periodo anterior, lo cobrado y la ganancia (o la venta promedio para el Vendedor), lo que necesita atención, cómo pagan, las ventas por categoría, lo que más se vende y lo último que pasó. El detalle está en RF-DSH-02 a 10 del plan de la Etapa 6 (ADR-046, que reemplaza los cuatro números que se tocaban).
 
 #### CU-12 — Revisar actividad y alertas
 
@@ -500,17 +500,17 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 **Pasos:**
 
-1. En **Inicio**, pestaña **Actividad**: lista de lo más reciente (ventas, abonos, ingresos de stock, productos nuevos, anulaciones), con hace cuánto pasó y el monto.
-2. Pestaña **Estado**: alertas ordenadas por urgencia.
+1. En **Inicio**, la tarjeta **Necesita atención** muestra las alertas ordenadas por urgencia, tres a la vista y "Ver las N" para el resto.
    - _Urgente:_ cuotas vencidas, productos agotados.
    - _Atención:_ cuotas que vencen en los próximos 7 días, productos con stock bajo.
-3. Toca una alerta para ir directo a la cuenta o al producto.
+2. Toca una alerta para abrir la venta ahí mismo o ir al producto.
+3. Más abajo, **Lo último que pasó** muestra las 6 actividades más recientes (ventas, abonos, ingresos de stock, productos nuevos, anulaciones), con hace cuánto pasó y el monto; lo recién guardado aparece resaltado (ADR-046).
 
 **Si algo cambia:** no hay alertas: se muestra "Todo en orden".
 
 **Resultado:** la persona sabe a quién cobrar y qué reponer sin revisar cada sección.
 
-**Confirmación y errores:** cuando se resuelve una alerta en otra sección (por ejemplo, un abono que cubre la cuota vencida), la alerta desaparece de Estado y el contador rojo de la barra se actualiza en ese momento. Si no carga: "No se pudo cargar la actividad", con Reintentar.
+**Confirmación y errores:** cuando se resuelve una alerta en otra sección (por ejemplo, un abono que cubre la cuota vencida), la alerta desaparece de Necesita atención y el contador rojo de la barra se actualiza en ese momento. Si no carga: "No se pudo cargar la actividad", con Reintentar.
 
 #### CU-13 — Consultar análisis básico
 
@@ -518,9 +518,9 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 **Pasos:**
 
-1. En **Inicio**, pestaña **Análisis**, elige el periodo: 7 o 30 días.
-2. Ve cuatro números: vendido, cobrado (dinero realmente recibido), venta promedio y, solo el Administrador, ganancia bruta y margen.
-3. Ve un gráfico de ventas por día (contado y a pagos), la proporción contado vs. a pagos, los productos más vendidos y las ventas por categoría.
+1. En **Inicio**, elige el periodo: **Hoy**, **7 días** o **30 días**. Se recuerda en el celular de cada persona.
+2. Ve lo vendido con el cambio contra el periodo anterior (con Hoy, contra ayer hasta la misma hora) y la tendencia; lo cobrado (dinero realmente recibido) con la cantidad de pagos; y la ganancia con su margen, que solo ve el Administrador (el Vendedor ve la venta promedio).
+3. Ve cómo pagan (contado y a pagos), las ventas por categoría y los productos más vendidos (ADR-046).
 
 **Resultado:** una lectura rápida del negocio. Este módulo es deliberadamente básico en la primera versión y crecerá con el uso (ver sección 6.2).
 

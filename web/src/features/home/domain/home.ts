@@ -13,13 +13,6 @@ export function firstName(fullName: string): string {
   return fullName.trim().split(/\s+/)[0] ?? fullName;
 }
 
-export interface DashboardSummary {
-  salesTodayColones: number;
-  sales30DaysColones: number;
-  receivableColones: number;
-  lowStockCount: number;
-}
-
 // ---- Actividad (F7-T02) ----
 
 export type ActivityType =
@@ -110,97 +103,83 @@ export function sortAlerts(alerts: readonly HomeAlert[]): HomeAlert[] {
   );
 }
 
-// ---- Análisis (F7-T04) ----
+/** Anything saved this recently is highlighted in "Lo último que pasó" (RF-FB-07). */
+export const JUST_SAVED_MS = 2 * 60 * 1000;
 
-export interface DailySales {
-  date: string;
-  cashColones: number;
-  installmentsColones: number;
+export function isJustSaved(createdAt: string, now: Date): boolean {
+  const age = now.getTime() - new Date(createdAt).getTime();
+  return age >= -JUST_SAVED_MS && age <= JUST_SAVED_MS;
 }
 
-export interface Analytics {
-  days: 7 | 30;
-  soldColones: number;
-  salesCount: number;
-  averageSaleColones: number;
-  collectedColones: number;
-  /** Only with analytics.profit; null otherwise. */
-  grossProfitColones: number | null;
-  marginPct: number | null;
-  daily: DailySales[];
-  mix: { cashColones: number; installmentsColones: number };
-  topProducts: { productId: string; name: string; qty: number; amountColones: number }[];
-  byCategory: { category: string; amountColones: number }[];
-}
+/** "Necesita atención" (RF-DSH-05): urgent first, three unless the person asks for all. */
+export const ATTENTION_PREVIEW = 3;
 
-export interface Bar {
-  date: string;
-  x: number;
-  width: number;
-  cash: { y: number; height: number };
-  installments: { y: number; height: number };
-  totalColones: number;
-  /** Day label shown under the bar: every day for 7, every fifth for 30, and the last. */
-  showLabel: boolean;
-}
-
-export interface BarChart {
-  width: number;
-  height: number;
-  baseline: number;
-  maxColones: number;
-  bars: Bar[];
-  /** Dashed reference lines at half and full scale. */
-  gridLines: { y: number; valueColones: number }[];
-}
-
-const CHART_HEIGHT = 170;
-const LABEL_SPACE = 22;
-const TOP_SPACE = 8;
-
-/** Geometry of the stacked bars "Ventas por día" (prototype v2): cash below, installments on top. */
-export function buildBarChart(daily: readonly DailySales[], width = 640): BarChart {
-  const maxColones = Math.max(1, ...daily.map((d) => d.cashColones + d.installmentsColones));
-  const baseline = CHART_HEIGHT - LABEL_SPACE;
-  const usable = baseline - TOP_SPACE;
-  const slot = (width - 8) / Math.max(1, daily.length);
-  const gap = daily.length > 10 ? 2 : 6;
-
-  const bars = daily.map((day, index): Bar => {
-    const x = 4 + index * slot + gap / 2;
-    const cashHeight = (day.cashColones / maxColones) * usable;
-    const installmentsHeight = (day.installmentsColones / maxColones) * usable;
-    return {
-      date: day.date,
-      x,
-      width: slot - gap,
-      cash: { y: baseline - cashHeight, height: cashHeight },
-      installments: { y: baseline - cashHeight - installmentsHeight, height: installmentsHeight },
-      totalColones: day.cashColones + day.installmentsColones,
-      showLabel: daily.length <= 7 || index % 5 === 0 || index === daily.length - 1,
-    };
-  });
-
+export function attentionList(
+  alerts: readonly HomeAlert[],
+  showAll: boolean,
+): { shown: HomeAlert[]; total: number; hasMore: boolean } {
+  const sorted = sortAlerts(alerts);
   return {
-    width,
-    height: CHART_HEIGHT,
-    baseline,
-    maxColones,
-    bars,
-    gridLines: [0.5, 1].map((fraction) => ({
-      y: baseline - fraction * usable,
-      valueColones: Math.round(maxColones * fraction),
-    })),
+    shown: showAll ? sorted : sorted.slice(0, ATTENTION_PREVIEW),
+    total: sorted.length,
+    hasMore: sorted.length > ATTENTION_PREVIEW,
   };
 }
 
-/** Percent of each part, rounded, adding up to 100 (0 and 0 when nothing was sold). */
-export function mixPercent(
-  cash: number,
-  installments: number,
-): { cash: number; installments: number } {
-  const total = cash + installments;
-  if (total === 0) return { cash: 0, installments: 0 };
-  const cashPct = Math.round((cash / total) * 100);
-  return { cash: cashPct, installments: 100 - cashPct };
+// ---- The dashboard (ADR-046, RF-DSH-02 to 10) ----
+
+/** Hoy, 7 días or 30 días. */
+export type Period = 1 | 7 | 30;
+
+export const PERIODS: readonly Period[] = [1, 7, 30];
+export const DEFAULT_PERIOD: Period = 7;
+
+/** The period remembered on the phone; anything unknown falls back to 7 días. */
+export function parsePeriod(raw: string | null): Period {
+  const value = Number(raw);
+  return (PERIODS as readonly number[]).includes(value) ? (value as Period) : DEFAULT_PERIOD;
+}
+
+export interface CategorySales {
+  categoryId: string;
+  category: string;
+  prefix: string;
+  units: number;
+  amountColones: number;
+}
+
+export interface Analytics {
+  days: Period;
+  soldColones: number;
+  salesCount: number;
+  soldPreviousColones: number;
+  salesCountPrevious: number;
+  averageSaleColones: number;
+  collectedColones: number;
+  paymentsCount: number;
+  /** Only with analytics.profit; null otherwise. */
+  grossProfitColones: number | null;
+  marginPct: number | null;
+  /** By hour for Hoy, by day otherwise. */
+  trend: number[];
+  mix: {
+    cashColones: number;
+    installmentsColones: number;
+    cashCount: number;
+    installmentsCount: number;
+  };
+  topProducts: { productId: string; name: string; qty: number; amountColones: number }[];
+  byCategory: CategorySales[];
+}
+
+/** ▲/▼ whole percent against the previous period; null when there is nothing to compare. */
+export function percentChange(current: number, previous: number): number | null {
+  if (previous <= 0) return null;
+  return Math.round(((current - previous) / previous) * 100);
+}
+
+/** A part as a whole percent of a total (0 when the total is 0), capped at 100. */
+export function shareOf(part: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.min(100, Math.round((part / total) * 100));
 }

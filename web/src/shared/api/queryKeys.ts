@@ -20,5 +20,4 @@ export const queryKeys = {
   customerRecord: (customerId: string) => ['sales', 'customer-record', customerId] as const,
   sale: (saleId: string) => ['sale', saleId] as const,
   badgeCounts: () => ['badge-counts'] as const,
-  homeSummary: () => ['summary', 'home'] as const,
 } as const;

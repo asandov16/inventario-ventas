@@ -20,6 +20,7 @@ La interfaz y los documentos usan el lenguaje del negocio, en español. El códi
 | Pago previo al sistema | `payment`               | `kind = 'legacy'` (D-12)                                                                                      |
 | Saldo                  | `balance`               | Calculado en vistas, nunca guardado                                                                           |
 | Cuenta por cobrar      | `receivable`            | Carpeta `features/receivables`                                                                                |
+| Tablero                | `dashboard`             | Inicio (ADR-046): periodo Hoy / 7 / 30 días, `get_analytics(p_days)`                                          |
 | Hoja de la venta       | `sale sheet`            | `?venta=<id>`: la venta y su cuenta (abonos, cuotas, recordatorio) en una hoja (ADR-045); `?cuenta=` redirige |
 | Cuota vencida          | `overdue installment`   | `status = 'overdue'`                                                                                          |
 | Liquidada / Pagada     | `paid`                  | `status = 'paid'`                                                                                             |

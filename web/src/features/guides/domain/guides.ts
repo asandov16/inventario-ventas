@@ -54,7 +54,7 @@ const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }>
     permission: null,
     steps: [
       { path: '/', target: null },
-      { path: null, target: T.tabHome },
+      { path: '/', target: T.homePeriod },
       { path: null, target: T.tabSell },
       { path: null, target: T.tabHistory },
       { path: null, target: T.tabReceivables },
