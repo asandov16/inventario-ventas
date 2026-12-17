@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import { ACCOUNT_SHEET_PARAM } from '@/features/sales';
+import { SALE_SHEET_PARAM } from '@/features/sales';
 import { formatRelativeTime, formatShortDate } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
@@ -39,7 +39,7 @@ function rowMeta(account: ReceivableAccount): string {
 export function ReceivablesSection() {
   const accounts = useReceivables();
   const summary = useReceivablesSummary();
-  const accountSheet = useUrlSheet(ACCOUNT_SHEET_PARAM);
+  const accountSheet = useUrlSheet(SALE_SHEET_PARAM);
   const [tab, setTab] = useState<Tab>('open');
 
   const { open, settled } = useMemo(() => splitAccounts(accounts.data ?? []), [accounts.data]);

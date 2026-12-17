@@ -96,3 +96,19 @@ export function legacyProfileRedirect(pathname: string): string | null {
   const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : pathname;
   return normalized === PROFILE_PATH ? '/?perfil=1' : null;
 }
+
+/** Old account address (?cuenta=<sale id>): the account is now the sale sheet (ADR-045). */
+export const LEGACY_ACCOUNT_PARAM = 'cuenta';
+
+/**
+ * The search string an old ?cuenta=<id> link becomes (?venta=<id>, other
+ * parameters kept), or null when there is nothing to rewrite.
+ */
+export function legacyAccountRedirect(search: string, saleParam: string): string | null {
+  const params = new URLSearchParams(search);
+  const saleId = params.get(LEGACY_ACCOUNT_PARAM);
+  if (saleId === null) return null;
+  params.delete(LEGACY_ACCOUNT_PARAM);
+  params.set(saleParam, saleId);
+  return `?${params.toString()}`;
+}

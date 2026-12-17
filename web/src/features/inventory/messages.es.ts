@@ -49,8 +49,6 @@ export const INVENTORY_MESSAGES = {
   movementBy: (name: string) => `por ${name}`,
   movementCost: (formattedCost: string) => `costo ${formattedCost} c/u`,
   stockAfter: (stock: number) => `quedan ${String(stock)}`,
-  sell: '🛍️ Vender',
-  sellUnavailable: 'No hay unidades para vender.',
   inactive: 'Este producto está desactivado: no aparece para vender.',
 
   // Tabs (CU-08, CU-09)

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { legacyProfileRedirect, SECTIONS, sectionIndexForPath } from './sections';
+import {
+  legacyAccountRedirect,
+  legacyProfileRedirect,
+  SECTIONS,
+  sectionIndexForPath,
+} from './sections';
 
 describe('sections (Interface v2, ADR-044)', () => {
   it('has five sections and no Perfil', () => {
@@ -18,5 +23,17 @@ describe('sections (Interface v2, ADR-044)', () => {
     expect(legacyProfileRedirect('/perfil/')).toBe('/?perfil=1');
     expect(legacyProfileRedirect('/vender')).toBeNull();
     expect(sectionIndexForPath('/perfil')).toBe(0);
+  });
+});
+
+describe('legacyAccountRedirect (ADR-045)', () => {
+  it('turns ?cuenta=<id> into ?venta=<id> and keeps the rest', () => {
+    expect(legacyAccountRedirect('?cuenta=abc', 'venta')).toBe('?venta=abc');
+    expect(legacyAccountRedirect('?x=1&cuenta=abc', 'venta')).toBe('?x=1&venta=abc');
+  });
+
+  it('leaves other addresses alone', () => {
+    expect(legacyAccountRedirect('', 'venta')).toBeNull();
+    expect(legacyAccountRedirect('?venta=abc', 'venta')).toBeNull();
   });
 });

@@ -21,21 +21,29 @@ export const RECEIVABLES_MESSAGES = {
   rowReminded: (when: string) => `💬 ${when}`,
   rowOf: (total: string) => `de ${total}`,
 
-  // Account sheet (F5-T06)
-  accountTitle: 'Cuenta',
-  loadingAccount: 'Cargando la cuenta…',
+  // The account block of the sale sheet (F5-T06, ADR-045)
+  balanceLabel: 'Le falta pagar',
   paidOffTitle: 'Cuenta liquidada',
   paidOffBody: (amount: string, customer: string) =>
     `Abono de ${amount} guardado. ${customer} ya no tiene saldo pendiente.`,
   paymentSavedTitle: (amount: string) => `Abono de ${amount} guardado`,
   paymentSavedBody: (balance: string) => `Saldo: ${balance}`,
-  formTitle: 'Registrar abono',
+  progress: (pct: number) => `${String(pct)} % pagado`,
+  purchaseNote: (total: string, months: number | null) =>
+    months === null
+      ? `Compra de ${total}`
+      : `Compra de ${total} a ${String(months)} ${months === 1 ? 'mes' : 'meses'}`,
+  overdueNote: (amount: string) => `${amount} vencido`,
+  nextDueNote: (date: string) => `próxima cuota ${date}`,
+  noDueNote: 'sin cuotas pendientes',
+  formTitle: '¿Cuánto pagó hoy?',
   amountLabel: 'Monto recibido',
-  quickInstallment: (amount: string) => `Cuota ${amount}`,
+  quickOverdue: (amount: string) => `Lo vencido ${amount}`,
+  quickInstallment: (amount: string) => `Una cuota ${amount}`,
   quickAll: (amount: string) => `Todo ${amount}`,
   quickLabel: 'Montos rápidos',
-  methodLabel: 'Método',
-  save: '✓ Guardar abono',
+  methodLabel: '¿Cómo pagó?',
+  save: 'Guardar abono',
   saving: 'Guardando abono…',
   again: '＋ Registrar otro abono',
   errors: {
@@ -53,14 +61,13 @@ export const RECEIVABLES_MESSAGES = {
   paymentToast: (amount: string, balance: string) =>
     `Abono de ${amount} guardado · Saldo ${balance}`,
   paidOffToast: (customer: string) => `Cuenta liquidada · ${customer}`,
-  viewSale: 'Ver detalle de la venta',
 
   // Reminder (F5-T07)
-  reminderTitle: 'Recordatorio de cobro',
+  reminderTitle: 'Recordarle por WhatsApp',
   lastReminder: (when: string) => `Último recordatorio: ${when}`,
   sendWhatsapp: (phone: string) => `💬 Enviar por WhatsApp a ${phone}`,
   invalidPhoneTitle: 'Este cliente no tiene un teléfono válido',
-  invalidPhoneBody: 'Agrega un teléfono al cliente para enviarle recordatorios.',
+  invalidPhoneBody: 'Corrige su teléfono en su ficha para enviarle recordatorios.',
   copy: 'Copiar mensaje',
   copied: 'Mensaje copiado. Pégalo en WhatsApp.',
   copyFailed: 'No se pudo copiar el mensaje. Escríbelo en WhatsApp.',
@@ -72,6 +79,4 @@ export const RECEIVABLES_MESSAGES = {
   reminderToast: 'Recordatorio enviado hoy',
   reminderSentTitle: 'Recordatorio enviado hoy',
   reminderSentBody: (customer: string) => `Se le recordó hoy a ${customer}.`,
-  editCustomer: '✏️ Editar cliente',
-  viewCustomerRecord: '👤 Ver ficha del cliente',
 } as const;

@@ -80,31 +80,15 @@ test.describe('Inventario: list and product detail (CU-08, F6-T01/T02)', () => {
     }
   });
 
-  test('"Vender" from the detail puts the product in the cart', async ({ page }) => {
+  test('the product detail has no "Vender": selling happens only in Vender (ADR-045)', async ({
+    page,
+  }) => {
     await signInAndWait(page, USERS.seller);
     const inventory = await openInventory(page);
     await productRow(inventory, ROSA).click();
-    await page
-      .getByRole('dialog', { name: ROSA })
-      .getByRole('button', { name: /Vender/ })
-      .click();
-
-    await expect(page).toHaveURL('/vender');
-    await expect(page.getByRole('status').filter({ hasText: 'agregado a la venta' })).toContainText(
-      `${ROSA} agregado a la venta`,
-    );
-    await expect(
-      page.getByRole('region', { name: 'Vender' }).getByText('1 artículo'),
-    ).toBeVisible();
-  });
-
-  test('a sold-out product cannot be sent to Vender', async ({ page }) => {
-    await signInAndWait(page, USERS.seller);
-    const inventory = await openInventory(page);
-    await productRow(inventory, PULSERA).click();
-    const sheet = page.getByRole('dialog', { name: PULSERA });
-    await expect(sheet.getByRole('button', { name: /Vender/ })).toBeDisabled();
-    await expect(sheet.getByText('No hay unidades para vender.')).toBeVisible();
+    const sheet = page.getByRole('dialog', { name: ROSA });
+    await expect(sheet.getByRole('heading', { name: 'Últimos movimientos' })).toBeVisible();
+    await expect(sheet.getByRole('button', { name: /Vender/ })).toHaveCount(0);
   });
 
   test('an admin sees the value at cost and the unit cost', async ({ page }) => {

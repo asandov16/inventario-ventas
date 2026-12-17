@@ -177,3 +177,28 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Progress inside the dark "Le falta pagar" card (prototype v3). */
+.heroProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.heroBar {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 20%);
+  overflow: hidden;
+}
+
+.heroBar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold-bright);
+}

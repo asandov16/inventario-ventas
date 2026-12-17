@@ -104,7 +104,7 @@ export const PROFILE_MESSAGES = {
     'La app guarda el nombre, el teléfono, las compras y los pagos de cada cliente solo para vender, cobrar y llevar el inventario del negocio.',
     'Solo las personas del negocio con cuenta los ven. No se venden ni se comparten con nadie.',
     'Los recordatorios por WhatsApp se mandan solo a clientes que aceptaron recibirlos.',
-    'Si un cliente pide corregir sus datos o no recibir más mensajes, se hace desde su ficha con Editar cliente.',
+    'Si un cliente pide corregir sus datos o no recibir más mensajes, se hace desde su ficha con Corregir datos.',
     'Las copias de seguridad se guardan cifradas.',
   ],
 

@@ -32,7 +32,6 @@ export const CUSTOMERS_MESSAGES = {
   searchFailed: 'No se pudo buscar. Revisa tu internet.',
 
   // Editar cliente (plan D4)
-  editButton: 'Editar cliente',
   editTitle: 'Editar cliente',
   saveChanges: 'Guardar cambios',
   updated: (name: string, phone: string) => `Cliente actualizado · ${name} · ${phone}`,
@@ -43,7 +42,7 @@ export const CUSTOMERS_MESSAGES = {
   record: {
     sheetTitle: 'Cliente',
     loading: 'Cargando cliente…',
-    edit: '✏️ Editar cliente',
+    edit: '✏️ Corregir datos',
     whatsappYes: 'Acepta recordatorios por WhatsApp',
     whatsappNo: 'No ha aceptado recordatorios por WhatsApp',
     owes: 'Debe',

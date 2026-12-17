@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   installmentAmount,
   overdueCustomers,
+  quickAmounts,
   reviewPayment,
   splitAccounts,
   suggestedAmount,
@@ -75,6 +76,29 @@ describe('suggestedAmount (F5-T06)', () => {
     expect(
       installmentAmount({ balanceColones: 30000, overdueColones: 0, nextDueAmountColones: null }),
     ).toBe(30000);
+  });
+});
+
+describe('quickAmounts (prototype v3)', () => {
+  const keys = (balance: number, overdue: number, next: number | null) =>
+    quickAmounts({
+      balanceColones: balance,
+      overdueColones: overdue,
+      nextDueAmountColones: next,
+    }).map((quick) => `${quick.key}:${String(quick.amountColones)}`);
+
+  it('offers one installment and everything when nothing is overdue', () => {
+    expect(keys(19000, 0, 9500)).toEqual(['installment:9500', 'all:19000']);
+  });
+
+  it('adds what is overdue when it differs from both', () => {
+    expect(keys(30000, 15000, 10000)).toEqual(['overdue:15000', 'installment:10000', 'all:30000']);
+  });
+
+  it('drops repeated amounts', () => {
+    expect(keys(30000, 10000, 10000)).toEqual(['installment:10000', 'all:30000']);
+    expect(keys(9000, 9000, 9000)).toEqual(['all:9000']);
+    expect(keys(9000, 0, null)).toEqual(['all:9000']);
   });
 });
 

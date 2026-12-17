@@ -96,7 +96,7 @@ export const GUIDES_MESSAGES = {
         },
         {
           title: 'Listo',
-          body: 'La cuenta queda en Por cobrar. Desde ahí se registran los abonos.',
+          body: 'La cuenta queda en Por cobrar. Al abrirla se ve la venta, y ahí mismo se registran los abonos.',
         },
       ],
     },
@@ -107,15 +107,15 @@ export const GUIDES_MESSAGES = {
         { title: 'Ve a Por cobrar', body: 'Toca Por cobrar en la barra de secciones.' },
         {
           title: 'Busca la cuenta',
-          body: 'Están primero las vencidas. Toca la cuenta del cliente.',
+          body: 'Están primero las vencidas. Toca la cuenta del cliente: se abre la venta con todo lo que debe.',
         },
         {
-          title: 'Registra el abono',
-          body: 'Toca Registrar abono. Escribe el monto o usa Cuota o Todo, elige cómo pagó y guarda. Verás el saldo nuevo.',
+          title: '¿Cuánto pagó hoy?',
+          body: 'Escribe el monto o toca Lo vencido, Una cuota o Todo. Elige cómo pagó y toca Guardar abono. Verás el saldo nuevo.',
         },
         {
           title: 'Recordatorio',
-          body: 'En la misma cuenta, Enviar por WhatsApp abre el mensaje listo para mandar.',
+          body: 'En la misma venta, más abajo, Enviar por WhatsApp abre el mensaje listo para mandar.',
         },
       ],
     },
@@ -162,8 +162,8 @@ export const GUIDES_MESSAGES = {
         { title: 'Ve a Historial', body: 'Toca Historial en la barra de secciones.' },
         { title: 'Clientes', body: 'Toca Clientes y abre el cliente.' },
         {
-          title: 'Editar cliente',
-          body: 'Toca Editar cliente, corrige el nombre o el teléfono y guarda. Si el teléfono ya es de otro cliente, la app te dice de quién.',
+          title: 'Corregir datos',
+          body: 'En su ficha, toca Corregir datos, cambia el nombre o el teléfono y guarda. Si el teléfono ya es de otro cliente, la app te dice de quién. También llegas a la ficha tocando el cliente en una venta.',
         },
       ],
     },

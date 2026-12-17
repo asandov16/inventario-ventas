@@ -1,7 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useNavigate } from 'react-router';
 
-import { sellProductPath } from '@/features/sales';
 import { formatRelativeTime } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { usePermission } from '@/shared/hooks/usePermission';
@@ -98,7 +96,6 @@ interface ProductBodyProps {
 }
 
 function ProductBody({ product, onDirtyChange, onClose, onRestock }: ProductBodyProps) {
-  const navigate = useNavigate();
   const canEdit = usePermission('products.edit');
   const canRestock = usePermission('inventory.restock');
   const canSeeCosts = usePermission('costs.read');
@@ -160,32 +157,17 @@ function ProductBody({ product, onDirtyChange, onClose, onRestock }: ProductBody
         </>
       )}
 
-      <div className={canRestock ? styles.two : undefined}>
+      {canRestock && (
         <Button
           block
           variant="light"
-          disabled={product.stock === 0 || !product.active}
           onClick={() => {
-            // The link adds the product to the cart in Vender; replacing this
-            // history entry means "back" from Vender returns to Inventario.
-            void navigate(sellProductPath(product.id), { replace: true });
+            onRestock(product.id);
           }}
         >
-          {INVENTORY_MESSAGES.sell}
+          {INVENTORY_MESSAGES.restockShortcut}
         </Button>
-        {canRestock && (
-          <Button
-            block
-            variant="light"
-            onClick={() => {
-              onRestock(product.id);
-            }}
-          >
-            {INVENTORY_MESSAGES.restockShortcut}
-          </Button>
-        )}
-      </div>
-      {product.stock === 0 && <p className={styles.hint}>{INVENTORY_MESSAGES.sellUnavailable}</p>}
+      )}
 
       <h3 className={styles.sectionLabel}>{INVENTORY_MESSAGES.movementsTitle}</h3>
       {product.movements.length === 0 ? (

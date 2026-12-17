@@ -102,15 +102,13 @@ export const SALES_MESSAGES = {
   installmentPaidPart: (paid: string) => `abonado ${paid}`,
   paymentsTitle: 'Pagos recibidos',
   newPayment: 'Nuevo',
-  registerPayment: 'Registrar abono',
   paymentLine: (when: string, method: string | null) => (method ? `${when} · ${method}` : when),
   paymentLegacy: 'Pagado antes del sistema',
-  customerTitle: 'Este cliente',
   customerOwes: (amount: string, openSales: number) =>
     `Debe ${amount} en total · ${String(openSales)} ${openSales === 1 ? 'cuenta abierta' : 'cuentas abiertas'}`,
-  customerOwesNothing: 'No debe nada.',
-  otherSalesTitle: 'Otras compras',
-  otherSaleLine: (folio: number, when: string) => `#${String(folio)} · ${when}`,
+  viewRecord: 'ver ficha',
+  openCustomerRecord: (customer: string) => `Ver ficha de ${customer}`,
+  productsTitle: 'Productos',
   saleProgressLabel: (pct: number) => `${String(pct)}% pagado`,
 
   // Void (CU-05, F5-T03)
@@ -130,6 +128,4 @@ export const SALES_MESSAGES = {
   voiding: 'Anulando…',
   voided: (folio: number, units: number) =>
     `Venta #${String(folio)} anulada · ${String(units)} ${units === 1 ? 'producto regresó' : 'productos regresaron'} al inventario`,
-  editCustomer: '✏️ Editar cliente',
-  viewCustomerRecord: '👤 Ver ficha del cliente',
 } as const;

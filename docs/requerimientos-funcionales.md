@@ -421,7 +421,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 4. Busca por nombre o código, filtra por categoría o toca **Stock bajo** para ver solo lo que hay que reponer.
 5. Toca un producto para ver su detalle y cuántas unidades se han vendido.
 
-**Resultado:** la persona sabe al instante qué reponer. Desde el detalle puede ir directo a vender ese producto o a ingresar stock.
+**Resultado:** la persona sabe al instante qué reponer. Desde el detalle puede ingresar stock; para vender se usa **Vender** (ADR-045: un lugar para cada tarea).
 
 **Confirmación y errores:** es una consulta, no guarda nada. Sin resultados: "No hay productos que coincidan", con un botón para limpiar filtros.
 
