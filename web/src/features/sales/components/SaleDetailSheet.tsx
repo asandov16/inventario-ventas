@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { EditCustomerForm } from '@/features/customers';
+import { CUSTOMER_SHEET_PARAM, EditCustomerForm } from '@/features/customers';
 
 import { formatDayLabel, formatShortDate, formatTime } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
@@ -74,6 +74,9 @@ export function SaleDetailSheet() {
           onOpenAccount={(saleId) => {
             sheet.switchTo(ACCOUNT_SHEET_PARAM, saleId);
           }}
+          onOpenCustomer={(customerId) => {
+            sheet.switchTo(CUSTOMER_SHEET_PARAM, customerId);
+          }}
         />
       )}
     </Sheet>
@@ -86,9 +89,17 @@ interface SaleBodyProps {
   onClose: () => void;
   onOpenSale: (saleId: string) => void;
   onOpenAccount: (saleId: string) => void;
+  onOpenCustomer: (customerId: string) => void;
 }
 
-function SaleBody({ sale, justRegistered, onClose, onOpenSale, onOpenAccount }: SaleBodyProps) {
+function SaleBody({
+  sale,
+  justRegistered,
+  onClose,
+  onOpenSale,
+  onOpenAccount,
+  onOpenCustomer,
+}: SaleBodyProps) {
   const canVoid = usePermission('sales.void');
   const canCollect = usePermission('payments.create');
   const canEditCustomer = usePermission('customers.edit');
@@ -239,6 +250,15 @@ function SaleBody({ sale, justRegistered, onClose, onOpenSale, onOpenAccount }: 
             </ul>
           </>
         )}
+        <Button
+          variant="light"
+          className={styles.editCustomer}
+          onClick={() => {
+            onOpenCustomer(sale.customer.id);
+          }}
+        >
+          {SALES_MESSAGES.viewCustomerRecord}
+        </Button>
       </div>
 
       {justRegistered && (

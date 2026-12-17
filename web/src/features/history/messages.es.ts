@@ -1,6 +1,10 @@
 // Spanish copy for the history feature (CU-04, F5-T01/T04, prototype v2).
 export const HISTORY_MESSAGES = {
   title: 'Historial de ventas',
+  customersTitle: 'Clientes',
+  viewsLabel: 'Ver ventas o clientes',
+  viewSales: 'Ventas',
+  viewCustomers: 'Clientes',
   count: (count: number, hasMore: boolean) =>
     `${String(count)}${hasMore ? '+' : ''} ${count === 1 ? 'registro' : 'registros'}`,
   searchPlaceholder: 'Buscar por cliente, teléfono o # de venta',

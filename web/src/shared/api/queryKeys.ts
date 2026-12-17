@@ -15,6 +15,9 @@ export const queryKeys = {
   suppliers: () => ['suppliers'] as const,
   customers: (query: string) => ['customers', query] as const,
   sales: () => ['sales'] as const,
+  // Under the sales prefix: every sale, payment, void and customer edit refreshes them.
+  customersList: () => ['sales', 'customers-list'] as const,
+  customerRecord: (customerId: string) => ['sales', 'customer-record', customerId] as const,
   sale: (saleId: string) => ['sale', saleId] as const,
   badgeCounts: () => ['badge-counts'] as const,
   homeSummary: () => ['summary', 'home'] as const,

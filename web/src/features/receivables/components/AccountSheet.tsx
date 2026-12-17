@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { EditCustomerForm } from '@/features/customers';
+import { CUSTOMER_SHEET_PARAM, EditCustomerForm } from '@/features/customers';
 import {
   ACCOUNT_SHEET_PARAM,
   PaymentPlanCard,
@@ -61,6 +61,9 @@ export function AccountSheet() {
           onViewSale={() => {
             sheet.switchTo(SALE_SHEET_PARAM, detail.data.id);
           }}
+          onViewCustomer={() => {
+            sheet.switchTo(CUSTOMER_SHEET_PARAM, detail.data.customer.id);
+          }}
         />
       )}
     </Sheet>
@@ -71,9 +74,10 @@ interface AccountBodyProps {
   sale: SaleDetail;
   onDirtyChange: (isDirty: boolean) => void;
   onViewSale: () => void;
+  onViewCustomer: () => void;
 }
 
-function AccountBody({ sale, onDirtyChange, onViewSale }: AccountBodyProps) {
+function AccountBody({ sale, onDirtyChange, onViewSale, onViewCustomer }: AccountBodyProps) {
   const canCollect = usePermission('payments.create');
   const canRemind = usePermission('reminders.send');
   const canEditCustomer = usePermission('customers.edit');
@@ -162,8 +166,11 @@ function AccountBody({ sale, onDirtyChange, onViewSale }: AccountBodyProps) {
           </Button>
         ))}
 
-      <Button block variant="light" onClick={onViewSale}>
+      <Button block variant="light" className={styles.block} onClick={onViewSale}>
         {RECEIVABLES_MESSAGES.viewSale}
+      </Button>
+      <Button block variant="light" onClick={onViewCustomer}>
+        {RECEIVABLES_MESSAGES.viewCustomerRecord}
       </Button>
     </>
   );

@@ -73,4 +73,5 @@ export const RECEIVABLES_MESSAGES = {
   reminderSentTitle: 'Recordatorio enviado hoy',
   reminderSentBody: (customer: string) => `Se le recordó hoy a ${customer}.`,
   editCustomer: '✏️ Editar cliente',
+  viewCustomerRecord: '👤 Ver ficha del cliente',
 } as const;

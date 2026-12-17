@@ -131,4 +131,5 @@ export const SALES_MESSAGES = {
   voided: (folio: number, units: number) =>
     `Venta #${String(folio)} anulada · ${String(units)} ${units === 1 ? 'producto regresó' : 'productos regresaron'} al inventario`,
   editCustomer: '✏️ Editar cliente',
+  viewCustomerRecord: '👤 Ver ficha del cliente',
 } as const;

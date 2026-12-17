@@ -1,4 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+
+import { CustomerList } from '@/features/customers';
 
 import { formatColones } from '@/shared/domain/money';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
@@ -10,6 +12,7 @@ import { ErrorState, Loading } from '@/shared/ui/ErrorState';
 import { FilterChips } from '@/shared/ui/FilterChips';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { SearchInput } from '@/shared/ui/SearchInput';
+import { Segmented } from '@/shared/ui/Segmented';
 import { TextField } from '@/shared/ui/TextField';
 
 import {
@@ -28,8 +31,31 @@ import { SaleRow } from './SaleRow';
 const SALE_SHEET_PARAM = 'venta';
 const KINDS: readonly HistoryKind[] = ['all', 'cash', 'installments', 'voided'];
 
-/** Historial (CU-04, F5-T01/T04): sales by day, newest first, loaded as the list scrolls. */
+type View = 'sales' | 'customers';
+
+/** Historial: Ventas (sales by day) or Clientes (every customer, opens the customer record). */
 export function HistorySection() {
+  const [view, setView] = useState<View>('sales');
+  const switcher = (
+    <Segmented<View>
+      label={HISTORY_MESSAGES.viewsLabel}
+      value={view}
+      onChange={setView}
+      segments={[
+        { value: 'sales', label: HISTORY_MESSAGES.viewSales },
+        { value: 'customers', label: HISTORY_MESSAGES.viewCustomers },
+      ]}
+    />
+  );
+  return view === 'customers' ? (
+    <CustomerList title={HISTORY_MESSAGES.customersTitle} switcher={switcher} />
+  ) : (
+    <SalesHistory switcher={switcher} />
+  );
+}
+
+/** Historial → Ventas (CU-04, F5-T01/T04): sales by day, newest first, loaded as the list scrolls. */
+function SalesHistory({ switcher }: { switcher: ReactNode }) {
   const [filter, setFilter] = useState<HistoryFilter>(EMPTY_FILTER);
   const [showMore, setShowMore] = useState(false);
   const search = useDebouncedValue(filter.search, 300);
@@ -74,6 +100,7 @@ export function HistorySection() {
         title={HISTORY_MESSAGES.title}
         aside={history.data ? HISTORY_MESSAGES.count(sales.length, hasNextPage) : undefined}
       />
+      {switcher}
       <SearchInput
         value={filter.search}
         onChange={(value) => {
