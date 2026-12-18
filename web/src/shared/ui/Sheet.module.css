@@ -53,20 +53,36 @@
   cursor: pointer;
 }
 
-@media (min-width: 900px) {
+@container app (width >= 900px) {
   .backdrop {
-    align-items: center;
+    align-items: stretch;
+    justify-content: flex-end;
   }
 
+  /* A panel on the right instead of a sheet from below (RF-RSP-02). */
   .sheet {
-    max-height: 86vh;
-    border-radius: 22px;
+    width: 480px;
+    max-width: 100%;
+    max-height: none;
+    padding: 18px 22px 24px;
+    border-radius: 22px 0 0 22px;
+    animation-name: slide-in;
+  }
+
+  .grab {
+    display: none;
   }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
   }
 }
 

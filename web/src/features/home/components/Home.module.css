@@ -236,3 +236,23 @@ button.row {
   border-radius: inherit;
   background: var(--color-brand);
 }
+
+/* From 900 px: the dashboard in 3 columns (RF-RSP-02). */
+@container app (width >= 900px) {
+  .dashboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+
+  .summary {
+    grid-column: 1 / -1;
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}

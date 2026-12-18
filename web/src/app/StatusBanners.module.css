@@ -31,7 +31,7 @@
   gap: 8px;
 }
 
-@media (min-width: 900px) {
+@container app (width >= 900px) {
   .offline {
     order: 1;
   }

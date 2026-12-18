@@ -68,3 +68,19 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* From 900 px the section bar sits in the middle of this row (TabBar.module.css). */
+@container app (width >= 900px) {
+  .header {
+    height: 64px;
+    padding-top: 10px;
+  }
+
+  .titles {
+    flex: 0 1 220px;
+  }
+
+  .help {
+    margin-left: auto;
+  }
+}

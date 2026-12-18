@@ -9,7 +9,7 @@
   display: none;
 }
 
-@media (min-width: 900px) {
+@container app (width >= 900px) {
   .navButton {
     position: fixed;
     top: 50%;

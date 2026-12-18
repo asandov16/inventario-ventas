@@ -83,12 +83,15 @@
   text-align: center;
 }
 
-@media (min-width: 900px) {
+@container app (width >= 900px) {
+  /* In the header row (RF-RSP-02): pulled up by the header's height, so it takes no room. */
   .tabs {
+    position: relative;
+    z-index: 4;
     order: 1;
     align-self: center;
-    height: 54px;
-    margin: 12px auto 0;
+    height: 48px;
+    margin: -56px auto 8px;
     gap: 2px;
   }
 

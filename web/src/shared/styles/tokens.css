@@ -75,6 +75,14 @@ body {
     sans-serif;
 }
 
+/*
+ * The layout follows the app's own width (ADR-049): one container for the whole page,
+ * so the shell and the sheets (rendered in a portal on <body>) switch together at 900 px.
+ */
+body {
+  container: app / inline-size;
+}
+
 button,
 input,
 select {

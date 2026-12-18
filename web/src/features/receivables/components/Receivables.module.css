@@ -247,3 +247,10 @@
   border-radius: inherit;
   background: var(--color-gold-bright);
 }
+
+/* From 900 px: the accounts in 2 columns (RF-RSP-02). */
+@container app (width >= 900px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
