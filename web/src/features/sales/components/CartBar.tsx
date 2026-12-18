@@ -17,7 +17,7 @@ export function CartBar({ units, totalColones, onClear, onCharge }: CartBarProps
     <div className={styles.cartBar} data-guide={GUIDE_TARGETS.sellCart}>
       <div className={styles.cartInfo}>
         <p className={styles.cartUnits}>
-          {SALES_MESSAGES.cartUnits(units)} ·{' '}
+          {SALES_MESSAGES.cartUnits(units)}
           <button
             type="button"
             className={styles.cartClear}

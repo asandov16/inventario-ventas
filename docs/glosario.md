@@ -35,6 +35,7 @@ La interfaz y los documentos usan el lenguaje del negocio, en español. El códi
 | Proveedor              | `supplier`              | Tabla `suppliers`; `products.supplier_id` (opcional)                                                          |
 | Ficha del cliente      | `customer record`       | `get_customer_detail`, `v_customers_list`; se abre con `?cliente=<id>`                                        |
 | Guía (¿Cómo se hace?)  | `guide`                 | Feature `guides`; los elementos señalados llevan `data-guide` (`GUIDE_TARGETS`)                               |
+| Modo práctica          | `practice mode`         | `shared/domain/practice.ts`: mientras hay una guía abierta, `useRpcMutation` no guarda nada (ADR-047)         |
 | Stock / Quedan N       | `stock`                 | `products.stock`                                                                                              |
 | Stock mínimo           | `min stock`             | `products.min_stock`; en pantalla: "Avisar con (unidades)"                                                    |
 | Por reponer            | `low or out of stock`   | `stock_status in ('low', 'out')`; chip de Inventario (antes "Stock bajo")                                     |
