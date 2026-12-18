@@ -29,12 +29,13 @@
   padding: 16px 16px 110px;
 }
 
-@media (min-width: 900px) {
+@container app (width >= 900px) {
   .track {
     order: 2;
   }
 
   .inner {
-    padding-top: 24px;
+    max-width: 1140px;
+    padding: 24px 24px 120px;
   }
 }

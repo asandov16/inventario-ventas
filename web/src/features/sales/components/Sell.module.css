@@ -309,3 +309,19 @@
     animation: none;
   }
 }
+
+/* From 900 px: the catalog in 4 columns and the Cobrar bar at the bottom right (RF-RSP-02). */
+@container app (width >= 900px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cartBar {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 5;
+    width: min(420px, calc(100% - 48px));
+    margin: 0;
+  }
+}

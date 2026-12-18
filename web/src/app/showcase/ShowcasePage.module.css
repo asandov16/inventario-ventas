@@ -111,7 +111,7 @@
   background: var(--color-gold-bright);
 }
 
-@media (width >= 900px) {
+@container app (width >= 900px) {
   .page:not(.phone) .cards {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
