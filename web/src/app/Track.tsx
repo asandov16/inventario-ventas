@@ -71,8 +71,12 @@ export function Track({ activeIndex, sections, onSwipe }: TrackProps) {
       settleTimer = setTimeout(settle, SCROLL_SETTLE_MS);
     }
 
-    // Keep the active panel snapped when the Track changes size (rotation, breakpoint).
+    // Keep the active panel snapped when the Track changes width (rotation, breakpoint).
+    // Only the width: a height change (a section loading its content) must not undo a swipe.
+    let lastWidth = track.clientWidth;
     const observer = new ResizeObserver(() => {
+      if (track.clientWidth === lastWidth) return;
+      lastWidth = track.clientWidth;
       const left = activeIndexRef.current * track.clientWidth;
       programmaticRef.current = { left, at: performance.now() };
       track.scrollTo({ left, behavior: 'instant' });
