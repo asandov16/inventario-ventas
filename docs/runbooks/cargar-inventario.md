@@ -23,7 +23,7 @@ Una fila por producto. Separado por comas o por punto y coma (Excel en español 
 
 Las demás columnas (por ejemplo `fila_origen` o `nota`) se ignoran.
 
-**Antes de cargar:** cuenta otra vez las cantidades. Si el archivo es de hace días, las ventas de esos días no están.
+**Antes de cargar:** las cantidades deben ser las de hoy. Para la primera carga se usa el archivo del 26 oct tal cual, sin recontar (decisión del 18 dic 2026); lo que no cuadre se corrige después en **Editar producto → Unidades que contaste**.
 
 ## Pasos
 
