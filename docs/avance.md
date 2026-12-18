@@ -2,17 +2,17 @@
 
 Bitácora de lo completado por etapa. Se actualiza al cerrar cada etapa, junto con la presentación de avance (privada, en claude.ai).
 
-**Estado al 17 dic 2026:** etapas 0 a 3 completas. Etapa 4, Producción y beta ([plan](planes/etapa-4-produccion-y-beta.md)): el Hito A está construido. Hay respaldos nocturnos cifrados con prueba de restauración, publicación con tag y aprobación (`v0.1.4` en producción, sin cuentas), Sentry activo y sin datos personales, ficha del cliente, proveedores, carga de inventario, guías y endurecimiento ([revisión](planes/etapa-4-endurecimiento.md)). Sigue la puerta de revisión: tu recorrido de staging con el [guion](planes/etapa-4-guion-prueba.md); después, el lanzamiento con el runbook `lanzamiento-beta.md`.
+**Estado al 18 dic 2026:** etapas 0 a 3 completas. Etapa 4, Producción y beta ([plan](planes/etapa-4-produccion-y-beta.md)): el Hito A está construido (respaldos nocturnos cifrados con prueba de restauración, publicación con tag y aprobación, `v0.1.4` en producción sin cuentas, Sentry, ficha del cliente, proveedores, carga de inventario y endurecimiento; [revisión](planes/etapa-4-endurecimiento.md)). Etapa 6, Interfaz v2 ([plan](planes/etapa-6-interfaz-v2.md), [revisión](planes/etapa-6-revision-dod.md)): **construida**; falta tu recorrido de staging y la prueba con la familia. Después, la puerta de revisión con el [guion](planes/etapa-4-guion-prueba.md), `v0.9.0-beta` y el lanzamiento con `lanzamiento-beta.md`.
 
-| Etapa                   | Fases        | Estado                                          | Cierre      | PRs            |
-| ----------------------- | ------------ | ----------------------------------------------- | ----------- | -------------- |
-| **0 Fundaciones**       | F0           | ✅ Completa                                     | 3 nov 2026  | #1, #3, #4, #5 |
-| **1 Núcleo de datos**   | F1 + F2      | ✅ Completa                                     | 3 nov 2026  | #6, #7, #8, #9 |
-| **2 App y Vender**      | F3 + F4      | ✅ Completa                                     | 20 nov 2026 | #11–#18        |
-| **3 Operación diaria**  | F6 + F5 + F7 | ✅ Completa                                     | 20 nov 2026 | #24–#34        |
-| **4 Producción y beta** | F8 + F9      | 🔧 En curso                                     | —           | —              |
-| **6 Interfaz v2**       | F11          | 🔧 En curso (antes de la prueba con la familia) | —           | —              |
-| **5 Sin conexión**      | F10          | Pendiente                                       | —           | —              |
+| Etapa                   | Fases        | Estado                                        | Cierre      | PRs            |
+| ----------------------- | ------------ | --------------------------------------------- | ----------- | -------------- |
+| **0 Fundaciones**       | F0           | ✅ Completa                                   | 3 nov 2026  | #1, #3, #4, #5 |
+| **1 Núcleo de datos**   | F1 + F2      | ✅ Completa                                   | 3 nov 2026  | #6, #7, #8, #9 |
+| **2 App y Vender**      | F3 + F4      | ✅ Completa                                   | 20 nov 2026 | #11–#18        |
+| **3 Operación diaria**  | F6 + F5 + F7 | ✅ Completa                                   | 20 nov 2026 | #24–#34        |
+| **4 Producción y beta** | F8 + F9      | 🔧 En curso                                   | —           | —              |
+| **6 Interfaz v2**       | F11          | 🔧 Construida; falta la prueba con la familia | —           | #85–#95        |
+| **5 Sin conexión**      | F10          | Pendiente                                     | —           | —              |
 
 ## Etapa 0 — Fundaciones (3 nov 2026)
 
@@ -97,6 +97,25 @@ Bitácora de lo completado por etapa. Se actualiza al cerrar cada etapa, junto c
 - La primera corrida nocturna falló una prueba en WebKit (CU-11); se corrigió en #35 y la corrida nocturna del 20 nov pasó en Chromium y WebKit.
 
 **Cierre:** Prueba en el celular hecha el 20 nov 2026 por la persona dueña, sobre staging: instalación y todos los flujos (vender de contado y a pagos, abono, recordatorio, ingreso de stock, anulación, saldo anterior y respaldo). Cierra también la Etapa 2. Dejó dos detalles de interfaz, anotados abajo.
+
+## Etapa 6 — Interfaz v2 (construida el 18 dic 2026; antes de la prueba con la familia)
+
+**Resultado:** la app con la interfaz del prototipo v3: cinco secciones, una sola hoja por venta, Inicio como tablero, textos que son preguntas de la vida real, guías en modo práctica y diseño para computadora. Se hizo antes de la beta para que la familia aprenda una sola interfaz.
+
+| Entrega                           | PR       | Contenido                                                                                              |
+| --------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| Plan y decisiones                 | #60, #85 | Plan de la Etapa 6, ADR-044 a 049 aceptados, prototipo v3, 24 issues y el tablero «Interfaz v2»        |
+| Sistema visual                    | #86      | Colores y radios nuevos, botones con papel fijo (dorado guarda, morado va), tarjetas, gráficos propios |
+| Navegación                        | #87      | Cinco secciones, barra flotante, Perfil desde la inicial                                               |
+| Una hoja por venta                | #88      | La venta y su cuenta son la misma hoja; `?cuenta=` redirige; corregir cliente solo desde su ficha      |
+| Tablero de Inicio                 | #89      | `get_analytics` para Hoy, 7 y 30 días con periodo anterior; Inicio sin pestañas                        |
+| Secciones y textos                | #90      | Vender, Cobrar, Agregar stock, Historial, Por cobrar e Inventario con el aspecto y los textos nuevos   |
+| Guías en modo práctica            | #91      | Guías interactivas; mientras hay una abierta, nada se guarda y al salir todo queda como estaba         |
+| Arreglos de la barra de secciones | #92, #94 | En WebKit, un cambio de sección podía quedar a medias o deshacer un deslizamiento                      |
+| Computadora                       | #93      | Desde 900 px: barra en el encabezado, 3/4/2 columnas, hojas como panel a la derecha                    |
+| Revisión y documentos             | #95      | Revisión contra los principios a 360 y 1 440 px, guion de la prueba con la familia, requerimientos     |
+
+**Falta para cerrar la etapa:** la prueba con la familia (#83): dos personas nuevas hacen su primera venta en menos de 5 minutos, con o sin guía.
 
 ## Pendientes conocidos
 

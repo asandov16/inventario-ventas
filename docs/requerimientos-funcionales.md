@@ -144,31 +144,88 @@ _Cambio respecto al prototipo:_ en el prototipo el cliente era opcional en venta
 
 ## 4. Navegación y experiencia de uso
 
-La aplicación tiene seis secciones fijas, en este orden, y se pasa de una a otra deslizando el dedo a la izquierda o a la derecha:
+La aplicación tiene cinco secciones fijas, en este orden, y se pasa de una a otra deslizando el dedo a la izquierda o a la derecha (Interfaz v2, ADR-044):
 
-1. **Inicio** — tablero con actividad, alertas y análisis.
+1. **Inicio** — el tablero: cómo va el negocio, lo que necesita atención y lo último que pasó.
 2. **Vender** — nueva venta.
-3. **Historial** — ventas registradas.
+3. **Historial** — ventas registradas y clientes.
 4. **Por cobrar** — ventas a pagos con saldo.
 5. **Inventario** — existencias e ingreso de mercadería.
-6. **Perfil** — cuenta, usuarios y configuración.
 
-| ID       | Requerimiento                                                                                                                                | Prioridad |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| RF-UX-01 | En el celular, una barra inferior con ícono y nombre de cada sección; la sección activa se resalta.                                          | Debe      |
-| RF-UX-02 | Deslizar a la izquierda o derecha cambia de sección; tocar un ícono lleva directo a esa sección.                                             | Debe      |
-| RF-UX-03 | En computadora, la barra va arriba y se puede navegar con las flechas del teclado.                                                           | Debe      |
-| RF-UX-04 | La barra muestra un contador rojo cuando hay algo urgente (cuotas vencidas en Por cobrar, productos con stock bajo en Inventario).           | Debe      |
-| RF-UX-05 | Los detalles (una venta, un cliente, un producto) se abren en un panel que sube desde abajo, sin perder la sección de fondo.                 | Debe      |
-| RF-UX-06 | Botones grandes y fáciles de tocar con el pulgar (mínimo 44 × 44 px), texto de al menos 15 px.                                               | Debe      |
-| RF-UX-07 | Todo texto en español sencillo, sin tecnicismos; montos con formato ₡38 000 y fechas como "2 nov".                                           | Debe      |
-| RF-UX-08 | Después de cada acción se muestra una confirmación o un error, según el estándar de la sección 4.1 (RN-17).                                  | Debe      |
-| RF-UX-09 | Las acciones que no se pueden deshacer (anular, desactivar usuario) piden confirmación con lenguaje claro.                                   | Debe      |
-| RF-UX-10 | Los errores dicen qué hacer, no qué falló ("Escribe el teléfono del cliente", no "Campo requerido").                                         | Debe      |
-| RF-UX-11 | Las listas largas tienen buscador y filtros de un toque (chips).                                                                             | Debe      |
-| RF-UX-12 | Funciona en el navegador del celular y de la computadora, sin instalar nada; se puede agregar a la pantalla de inicio como si fuera una app. | Debe      |
-| RF-UX-13 | La primera vez, una pista breve enseña que se puede deslizar entre secciones.                                                                | Debería   |
-| RF-UX-14 | Los campos de montos y teléfonos abren el teclado numérico.                                                                                  | Debe      |
+**Perfil** (cuenta, negocio, usuarios y datos) ya no es una sección: se abre tocando la inicial de la persona, arriba a la derecha. Cada tarea tiene un solo lugar donde se hace (ADR-045).
+
+| ID       | Requerimiento                                                                                                                                               | Prioridad |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-UX-01 | En el celular, una barra flotante abajo, en forma de píldora, con ícono y nombre de cada sección; la sección activa va dentro de un círculo oscuro.         | Debe      |
+| RF-UX-02 | Deslizar a la izquierda o derecha cambia de sección; tocar un ícono lleva directo a esa sección.                                                            | Debe      |
+| RF-UX-03 | En computadora, la barra va arriba, en el encabezado, y se puede navegar con las flechas del teclado. El contenido usa el ancho (RF-RSP-01 a 03).           | Debe      |
+| RF-UX-04 | La barra muestra un contador rojo cuando hay algo urgente (cuotas vencidas en Por cobrar, productos con stock bajo en Inventario).                          | Debe      |
+| RF-UX-05 | Los detalles (una venta, un cliente, un producto) se abren en un panel que sube desde abajo (en computadora, a la derecha), sin perder la sección de fondo. | Debe      |
+| RF-UX-06 | Botones grandes y fáciles de tocar con el pulgar (mínimo 44 × 44 px), texto de al menos 15 px.                                                              | Debe      |
+| RF-UX-07 | Todo texto en español sencillo, sin tecnicismos; montos con formato ₡38 000 y fechas como "2 nov".                                                          | Debe      |
+| RF-UX-08 | Después de cada acción se muestra una confirmación o un error, según el estándar de la sección 4.1 (RN-17).                                                 | Debe      |
+| RF-UX-09 | Las acciones que no se pueden deshacer (anular, desactivar usuario) piden confirmación con lenguaje claro.                                                  | Debe      |
+| RF-UX-10 | Los errores dicen qué hacer, no qué falló ("Escribe el teléfono del cliente", no "Campo requerido").                                                        | Debe      |
+| RF-UX-11 | Las listas largas tienen buscador y filtros de un toque (chips).                                                                                            | Debe      |
+| RF-UX-12 | Funciona en el navegador del celular y de la computadora, sin instalar nada; se puede agregar a la pantalla de inicio como si fuera una app.                | Debe      |
+| RF-UX-13 | La primera vez, una pista breve enseña que se puede deslizar entre secciones.                                                                               | Debería   |
+| RF-UX-14 | Los campos de montos y teléfonos abren el teclado numérico.                                                                                                 | Debe      |
+
+**Interfaz v2 (Etapa 6, ADR-044 a 049).** Requerimientos que se suman:
+
+**Navegación (NAV)**
+
+| ID        | Requerimiento                                                                                                                                                                                                                             | Prioridad |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-NAV-01 | La barra tiene cinco secciones. Deslizar a los lados y las flechas del teclado siguen funcionando (RF-UX-02/03).                                                                                                                          | Debe      |
+| RF-NAV-02 | El avatar abre Perfil como una hoja (`?perfil=1`). La ruta `/perfil` sigue funcionando: abre Inicio con esa hoja.                                                                                                                         | Debe      |
+| RF-NAV-03 | Perfil muestra la identidad (nombre, rol, negocio), mis ventas de 30 días y una lista: Lo que puedo hacer, Cambiar contraseña, Guías y, solo Administrador, Negocio, Datos y Usuarios. Cada fila abre su hoja. Cerrar sesión va al final. | Debe      |
+| RF-NAV-04 | Cada tarea se hace en un solo lugar (tabla 4.3). Una prueba E2E por tarea verifica que el lugar es el mismo desde cada entrada.                                                                                                           | Debe      |
+
+**Tablero de Inicio (DSH)**
+
+| ID        | Requerimiento                                                                                                                                                                                                                                                                     | Prioridad |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-DSH-02 | Un solo control de periodo, **Hoy / 7 días / 30 días**, fuera de las tarjetas. Cambia todo el tablero a la vez. Por defecto: 7 días; se recuerda por persona en el celular.                                                                                                       | Debe      |
+| RF-DSH-03 | Tarjeta principal oscura: **Vendido** del periodo, cantidad de ventas, cambio contra el periodo anterior (▲/▼ %) y tendencia. Con Hoy, por hora y comparada con ayer **hasta la misma hora**; con 7 y 30 días, por día. Sin ventas antes: "sin ventas para comparar". No se toca. | Debe      |
+| RF-DSH-04 | Dos tarjetas: **Cobrado** (dinero recibido en el periodo, con cantidad de pagos) y **Ganancia** con % de margen (solo con `analytics.profit`). El Vendedor ve **Venta promedio** en su lugar.                                                                                     | Debe      |
+| RF-DSH-05 | **Necesita atención**: los avisos de `v_alerts`, urgentes primero, máximo 3 con "Ver las N". Cada aviso abre la hoja de la venta o del producto. Sin avisos: "✅ Todo en orden".                                                                                                  | Debe      |
+| RF-DSH-06 | **¿Cómo pagan?**: dona contado / a pagos con cantidad de ventas al centro y, debajo, monto, cantidad y % de cada uno.                                                                                                                                                             | Debe      |
+| RF-DSH-07 | **Por categoría** (monto, unidades, % y barra, con el ícono de la categoría) y **Lo que más se vende** (top 5 con su posición y barra).                                                                                                                                           | Debe      |
+| RF-DSH-08 | **Lo último que pasó**: las 6 actividades más recientes. Cumple RF-FB-07: lo recién guardado aparece resaltado.                                                                                                                                                                   | Debe      |
+| RF-DSH-09 | Ninguna tarjeta del tablero lleva a otra sección. Solo los avisos (RF-DSH-05) abren algo.                                                                                                                                                                                         | Debe      |
+| RF-DSH-10 | Periodo sin ventas: la tarjeta principal muestra ₡0 y los gráficos se reemplazan por "No hay ventas en este periodo".                                                                                                                                                             | Debe      |
+
+**Hoja única de venta (VTA)**
+
+| ID        | Requerimiento                                                                                                                                                                                                                                                                                                                                                    | Prioridad |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-VTA-01 | Historial, Por cobrar, Inicio y la ficha del cliente abren la misma hoja `?venta=<id>`.                                                                                                                                                                                                                                                                          | Debe      |
+| RF-VTA-02 | Orden de la hoja: aviso de éxito (si viene de guardar) → estado, fecha y vendedor → tarjeta del cliente (abre la ficha) → si es a pagos, **Le falta pagar** con barra y % → formulario **¿Cuánto pagó hoy?** si tiene saldo → Cuotas → Pagos recibidos → Recordarle por WhatsApp (si tiene saldo) → Productos → **Anular venta** (solo Administrador, al final). | Debe      |
+| RF-VTA-03 | Montos rápidos del abono: **Lo vencido** (si es distinto de una cuota), **Una cuota**, **Todo** (si es distinto de una cuota). El que coincide con el campo se ve elegido.                                                                                                                                                                                       | Debe      |
+| RF-VTA-04 | Después de guardar un abono se mantienen RF-FB-03 y RF-FB-05: el pago aparece resaltado, el formulario se cierra y queda **Registrar otro abono**.                                                                                                                                                                                                               | Debe      |
+
+**Guías interactivas (GUI)**
+
+| ID        | Requerimiento                                                                                                                                                                                                                                                                                                                                   | Prioridad |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-GUI-01 | Cada paso oscurece la pantalla, resalta un elemento real y muestra una burbuja con: nombre de la guía, "Paso N de M", barra de avance, título, texto, **Salir**, **Atrás** y **Siguiente** o "👆 Toca lo resaltado".                                                                                                                            | Debe      |
+| RF-GUI-02 | Tres tipos de paso: **mirar** (avanza con Siguiente), **tocar** (avanza cuando la persona toca lo resaltado) y **lograr** (avanza cuando se cumple una condición, por ejemplo "hay un cliente elegido"). Un paso puede permitir tocar dentro de una zona (la hoja abierta).                                                                     | Debe      |
+| RF-GUI-03 | Fuera de lo permitido, los toques no hacen nada y la burbuja se sacude.                                                                                                                                                                                                                                                                         | Debe      |
+| RF-GUI-04 | **Modo práctica.** Mientras hay una guía abierta, ninguna acción escribe: el bloqueo vive en `useRpcMutation` (un solo punto) y además los botones de guardar no responden. Tocar uno muestra "Es una práctica: aquí no se guarda nada. Toca Siguiente o Salir". El último paso de cada guía resalta el botón de guardar y explica qué pasaría. | Debe      |
+| RF-GUI-05 | Al salir o terminar, todo vuelve a como estaba: carrito, cliente elegido, formulario de cobro y sección. Mensaje: "Fin de la práctica. Todo quedó como estaba."                                                                                                                                                                                 | Debe      |
+| RF-GUI-06 | La burbuja dice "Práctica: no se guarda nada" en todas las guías, salvo en el recorrido.                                                                                                                                                                                                                                                        | Debe      |
+| RF-GUI-07 | Si lo resaltado no está en pantalla (por ejemplo, no hay cuentas), la burbuja va al centro y dice "Esto no está en tu pantalla ahora. Toca Siguiente o sal de la guía".                                                                                                                                                                         | Debe      |
+| RF-GUI-08 | Guías: Recorrido, Vender de contado, Vender a pagos, Registrar un abono, Agregar stock, Anular una venta, Corregir un cliente, Ver la ficha de un cliente y Cargar un saldo anterior. Cada persona ve solo las de lo que puede hacer. La bienvenida se ofrece una vez por celular, como hoy.                                                    | Debe      |
+| RF-GUI-09 | Escape o el botón Atrás del celular salen de la guía.                                                                                                                                                                                                                                                                                           | Debería   |
+
+**Diseño adaptable (RSP)**
+
+| ID        | Requerimiento                                                                                                                                                                                                                   | Prioridad |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RF-RSP-01 | Bajo 900 px de ancho: una columna, barra flotante abajo y hojas desde abajo, como el prototipo en Celular.                                                                                                                      | Debe      |
+| RF-RSP-02 | Desde 900 px: barra arriba, en el encabezado; contenido de hasta 1 140 px centrado; tablero en 3 columnas; catálogo en 4; cuentas por cobrar en 2; hojas como panel de 480 px a la derecha; barra de Cobrar abajo a la derecha. | Debe      |
+| RF-RSP-03 | Nada se sale a 360 px (prueba existente de la Etapa 3) ni a 1 440 px.                                                                                                                                                           | Debe      |
 
 ### 4.1 Respuesta a cada acción: confirmaciones y errores
 
@@ -307,7 +364,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 - Cliente nuevo guardado: "Cliente Leonor Villalta guardado", y queda seleccionado en la venta.
 - Errores: nombre vacío ("Escribe el nombre del cliente"); teléfono vacío o sin 8 números ("El teléfono debe tener 8 números"); teléfono ya registrado (muestra ese cliente y pregunta si es la misma persona).
 
-**RF-CLI-01 (Debe):** el sistema guarda una lista de clientes reutilizable. **RF-CLI-02 (Debería):** desde el detalle de una venta se puede ver el resto de compras y el saldo total del mismo cliente.
+**RF-CLI-01 (Debe):** el sistema guarda una lista de clientes reutilizable. **RF-CLI-02 (Debería):** la venta muestra al cliente como una tarjeta con su saldo total, que abre su ficha (compras, lo que más compra, si paga a tiempo). Los datos de un cliente se corrigen solo desde su ficha, con **Corregir datos del cliente** (ADR-045).
 
 ### 5.2 Historial
 
@@ -320,7 +377,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 1. Abre **Historial**. Ve las ventas agrupadas por día (Hoy, Ayer, fechas), con el total vendido de cada día.
 2. Cada venta muestra cliente, folio, cantidad de artículos, hora, total y una etiqueta: Contado, A pagos, Pagada, Vencida o Anulada.
 3. Filtra con un toque (Todas, De contado, A pagos, Anuladas) o busca por cliente o folio.
-4. Toca una venta para ver su detalle: cliente y teléfono, quién vendió, productos, total y, si es a pagos, el plan de cuotas con su estado y los pagos recibidos.
+4. Toca una venta para abrir su hoja (`?venta=`): estado, fecha y quién vendió; la tarjeta del cliente; si es a pagos, **Le falta pagar**, el abono, las cuotas, los pagos recibidos y el recordatorio; los productos; y, al final, **Anular venta** (Administrador). Es la misma hoja desde Historial, Por cobrar, Inicio o la ficha del cliente (RF-VTA-01/02).
 
 **Resultado:** la persona encuentra cualquier venta en segundos, sin ayuda.
 
@@ -366,9 +423,9 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 **Pasos:**
 
-1. En **Por cobrar** (o desde el detalle de la venta), toca la cuenta del cliente.
-2. Ve el plan de cuotas con su estado: Pagada, Parcial, Pendiente o Vencida.
-3. El monto viene sugerido: lo vencido, o la próxima cuota. También hay botones rápidos: "Cuota" y "Todo".
+1. En **Por cobrar** (o desde Historial, Inicio o la ficha del cliente), toca la cuenta: se abre la hoja de la venta.
+2. Ve **Le falta pagar** y, más abajo, las cuotas con su estado: Pagada, Parcial, Pendiente o Vencida.
+3. En **¿Cuánto pagó hoy?** el monto viene sugerido: lo vencido, o la próxima cuota. También hay botones rápidos: **Lo vencido**, **Una cuota** y **Todo** (RF-VTA-03).
 4. Ajusta el monto si hace falta y elige el método de pago.
 5. Toca **Guardar abono**.
 
@@ -394,7 +451,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 **Pasos:**
 
-1. En la cuenta del cliente, toca **Enviar recordatorio por WhatsApp**.
+1. En la hoja de la venta, en **Recordarle por WhatsApp**, toca **Enviar por WhatsApp**.
 2. Se abre WhatsApp con un mensaje ya escrito: saludo, nombre del negocio, monto y fecha de la cuota y saldo pendiente.
 3. La persona revisa el mensaje y lo envía desde su propio WhatsApp.
 
@@ -492,7 +549,7 @@ Los dos tipos de venta comparten el inicio y el cliente; solo cambia cómo se pa
 
 ### 5.5 Inicio (tablero)
 
-**RF-DSH-01 (Debe):** al abrir la app se ve un saludo e Inicio es el tablero: un solo periodo (**Hoy / 7 días / 30 días**) para todo, lo vendido contra el periodo anterior, lo cobrado y la ganancia (o la venta promedio para el Vendedor), lo que necesita atención, cómo pagan, las ventas por categoría, lo que más se vende y lo último que pasó. El detalle está en RF-DSH-02 a 10 del plan de la Etapa 6 (ADR-046, que reemplaza los cuatro números que se tocaban).
+**RF-DSH-01 (Debe):** al abrir la app se ve un saludo e Inicio es el tablero: un solo periodo (**Hoy / 7 días / 30 días**) para todo, lo vendido contra el periodo anterior, lo cobrado y la ganancia (o la venta promedio para el Vendedor), lo que necesita atención, cómo pagan, las ventas por categoría, lo que más se vende y lo último que pasó. El detalle está en RF-DSH-02 a 10, en la sección 4 (ADR-046, que reemplaza los cuatro números que se tocaban).
 
 #### CU-12 — Revisar actividad y alertas
 

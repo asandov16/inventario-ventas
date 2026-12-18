@@ -100,27 +100,32 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: nowrap;
 }
 
+/* The small underlined link is itself 44 px tall (RF-UX-06). */
 .cartClear {
-  position: relative;
-  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  margin: -8px 0 -10px;
+  padding: 0;
   border: 0;
   background: none;
-  color: inherit;
+  color: var(--color-muted);
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
 }
 
-/* A 44 px tap area around the small underlined link (RF-UX-06), without changing the bar. */
-.cartClear::after {
-  position: absolute;
-  inset: -10px -8px;
-  content: '';
-}
-
 .chargeButton {
+  flex: none;
   min-height: var(--touch-target-min);
+  white-space: nowrap;
   padding: 12px 22px;
   border: 0;
   border-radius: var(--radius-pill);
