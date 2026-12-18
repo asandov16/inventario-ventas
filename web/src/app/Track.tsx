@@ -20,18 +20,17 @@ interface TrackProps {
  * source of truth: when it changes, the Track scrolls to it; when a swipe settles
  * on another panel, the Track reports it so the route can follow.
  *
- * A scroll the Track starts itself is never read as a swipe: on a slow device a
- * smooth scroll can pause longer than the settle time half-way, and reading that
- * position would jump to the wrong section and keep the panels moving.
+ * A scroll the Track starts itself is never read as a swipe, so a position caught
+ * on the way can never send the person to the wrong section.
  */
 export function Track({ activeIndex, sections, onSwipe }: TrackProps) {
   const trackRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(activeIndex);
-  const hasScrolledRef = useRef(false);
   // Where a scroll the Track started is going, and when it started.
   const programmaticRef = useRef<{ left: number; at: number } | null>(null);
 
-  // Route → scroll. The first positioning is instant; later ones animate.
+  // Route → scroll, instantly: a tapped section shows at once (a finger swipe keeps its own
+  // native motion). An animated scroll here was slow enough on WebKit to be caught half-way.
   useLayoutEffect(() => {
     activeIndexRef.current = activeIndex;
     const track = trackRef.current;
@@ -39,9 +38,8 @@ export function Track({ activeIndex, sections, onSwipe }: TrackProps) {
     const left = activeIndex * track.clientWidth;
     if (Math.abs(track.scrollLeft - left) > 1) {
       programmaticRef.current = { left, at: performance.now() };
-      track.scrollTo({ left, behavior: hasScrolledRef.current ? 'smooth' : 'instant' });
+      track.scrollTo({ left, behavior: 'instant' });
     }
-    hasScrolledRef.current = true;
   }, [activeIndex]);
 
   // Swipe → route, once scrolling settles; and re-snap instantly on resize.
