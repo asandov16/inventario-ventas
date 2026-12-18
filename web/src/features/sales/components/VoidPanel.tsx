@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatColones } from '@/shared/domain/money';
 import { Banner } from '@/shared/ui/Banner';
 import { BusyButton } from '@/shared/ui/BusyButton';
@@ -40,6 +41,7 @@ export function VoidPanel({ sale }: { sale: SaleDetail }) {
         <Button
           block
           variant="danger"
+          data-guide={GUIDE_TARGETS.saleVoid}
           onClick={() => {
             setIsOpen(true);
           }}

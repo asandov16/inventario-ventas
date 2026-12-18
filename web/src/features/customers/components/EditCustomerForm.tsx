@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatPhone, formatPhoneInput, toE164 } from '@/shared/domain/phone';
 import { Banner } from '@/shared/ui/Banner';
 import { BusyButton } from '@/shared/ui/BusyButton';
@@ -72,6 +73,7 @@ export function EditCustomerForm({ customer, onDone }: EditCustomerFormProps) {
     <form
       className={styles.newForm}
       aria-label={CUSTOMERS_MESSAGES.editTitle}
+      data-guide={GUIDE_TARGETS.customerEditForm}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -118,6 +120,7 @@ export function EditCustomerForm({ customer, onDone }: EditCustomerFormProps) {
         </Button>
         <BusyButton
           variant="save"
+          data-guide={GUIDE_TARGETS.customerEditSave}
           type="submit"
           busy={isPending}
           busyLabel={CUSTOMERS_MESSAGES.saving}

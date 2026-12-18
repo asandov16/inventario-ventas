@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatDayLabel } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { formatPhone } from '@/shared/domain/phone';
@@ -39,6 +40,7 @@ export function CustomerSheet() {
       open={sheet.isOpen}
       title={record.data?.customer.name ?? MESSAGES.sheetTitle}
       onClose={sheet.close}
+      guide={GUIDE_TARGETS.customerRecord}
     >
       {record.isPending ? (
         <Loading label={MESSAGES.loading} />
@@ -92,6 +94,7 @@ function RecordBody({
             <Button
               variant="ghost"
               className={styles.edit}
+              data-guide={GUIDE_TARGETS.customerEdit}
               onClick={() => {
                 setIsEditing(true);
               }}

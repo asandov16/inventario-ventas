@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
+import type { GuideTarget } from '@/shared/domain/guideTargets';
+
 import { UI_MESSAGES } from './messages.es';
 import styles from './Sheet.module.css';
 
@@ -9,6 +11,8 @@ interface SheetProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  /** Name the interactive guides use to find this sheet (ADR-047). */
+  guide?: GuideTarget | undefined;
 }
 
 /**
@@ -16,7 +20,7 @@ interface SheetProps {
  * details and forms (RF-UX-05). Open it through a URL parameter with
  * useUrlSheet so the phone's "back" closes it.
  */
-export function Sheet({ open, title, onClose, children }: SheetProps) {
+export function Sheet({ open, title, onClose, children, guide }: SheetProps) {
   const titleId = useId();
   const sheetRef = useRef<HTMLDivElement>(null);
   const closeFromKeyboard = useEffectEvent(onClose);
@@ -55,6 +59,7 @@ export function Sheet({ open, title, onClose, children }: SheetProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        data-guide={guide}
       >
         <div className={styles.grab} aria-hidden="true" />
         <div className={styles.head}>

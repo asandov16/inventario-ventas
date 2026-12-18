@@ -4,6 +4,8 @@ import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { practice } from '@/shared/domain/practice';
+
 import { API_MESSAGES } from './messages.es';
 import type { RpcResponse } from './rpc';
 import { useRpcMutation, type RpcCallContext } from './useRpcMutation';
@@ -126,5 +128,25 @@ describe('useRpcMutation', () => {
     });
     await act(() => hook.result.current.submit('sale'));
     expect(keys[1]).not.toBe(keys[0]);
+  });
+
+  it('sends nothing to the database while a guide is open (practice mode)', async () => {
+    const rpc = vi.fn(() => Promise.resolve({ status: 'ok' as const }));
+    const { hook, invalidate } = setup(rpc);
+    const blocked = vi.fn();
+    const off = practice.onBlocked(blocked);
+    practice.start();
+    try {
+      const result = await act(() => hook.result.current.submit('sale'));
+      expect(rpc).not.toHaveBeenCalled();
+      expect(invalidate).not.toHaveBeenCalled();
+      expect(blocked).toHaveBeenCalledOnce();
+      expect(result).toMatchObject({ ok: false, error: { message: API_MESSAGES.practice } });
+    } finally {
+      practice.stop();
+      off();
+    }
+    await act(() => hook.result.current.submit('sale'));
+    expect(rpc).toHaveBeenCalledOnce();
   });
 });

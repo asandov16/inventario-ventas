@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatDayLabel } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
@@ -47,7 +48,7 @@ export function CustomerList({ title, switcher }: { title: string; switcher?: Re
           <p>{search ? MESSAGES.noResultsBody : MESSAGES.emptyBody}</p>
         </Empty>
       ) : (
-        <ul className={styles.list}>
+        <ul className={styles.list} data-guide={GUIDE_TARGETS.customerList}>
           {customers.map((customer) => (
             <li key={customer.id}>
               <button

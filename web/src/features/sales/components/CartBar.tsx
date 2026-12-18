@@ -28,7 +28,12 @@ export function CartBar({ units, totalColones, onClear, onCharge }: CartBarProps
           </button>
         </p>
       </div>
-      <button type="button" className={styles.chargeButton} onClick={onCharge}>
+      <button
+        type="button"
+        className={styles.chargeButton}
+        onClick={onCharge}
+        data-guide={GUIDE_TARGETS.sellCharge}
+      >
         {SALES_MESSAGES.charge(formatColones(totalColones))}
       </button>
     </div>

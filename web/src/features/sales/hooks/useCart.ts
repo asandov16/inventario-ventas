@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useReducer } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+
+import { practice } from '@/shared/domain/practice';
 
 import { showToast } from '@/shared/hooks/feedback';
 
@@ -42,6 +44,22 @@ export function useCart(products: readonly CatalogProduct[]) {
   useEffect(() => {
     if (products.length > 0) dispatch({ type: 'reconcile', products });
   }, [products]);
+
+  // A practice guide may add products; when it ends the cart is put back (ADR-047).
+  const cartRef = useRef(cart);
+  useEffect(() => {
+    cartRef.current = cart;
+  }, [cart]);
+  useEffect(
+    () =>
+      practice.register(() => {
+        const copy = cartRef.current;
+        return () => {
+          dispatch({ type: 'restore', cart: copy });
+        };
+      }),
+    [],
+  );
 
   const add = useCallback(
     (product: CatalogProduct) => {

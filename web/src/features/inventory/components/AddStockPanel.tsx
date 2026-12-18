@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatRelativeTime } from '@/shared/domain/dates';
 import { Badge } from '@/shared/ui/Badge';
 import { Banner } from '@/shared/ui/Banner';
@@ -194,6 +195,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
 
       <form
         className={styles.card}
+        data-guide={GUIDE_TARGETS.restockForm}
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -382,6 +384,7 @@ export function AddStockPanel({ products, initialProductId, onViewProduct }: Add
           block
           variant="save"
           size="lg"
+          data-guide={GUIDE_TARGETS.restockSave}
           busy={mode === 'existing' ? isRestocking : isCreating}
           busyLabel={
             mode === 'existing'

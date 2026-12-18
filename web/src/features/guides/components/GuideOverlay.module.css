@@ -1,14 +1,16 @@
 /* Quick guide: dims the app, cuts a hole around the highlighted element, explains the step. */
+/* The overlay lets taps through; GuideOverlay decides in a capture listener which ones work. */
 .overlay {
   position: fixed;
   z-index: 60;
   inset: 0;
+  pointer-events: none;
 }
 
 .backdrop,
 .spotlight {
   position: fixed;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .backdrop {
@@ -30,6 +32,7 @@
 
 .card {
   position: fixed;
+  pointer-events: auto;
   right: 12px;
   left: 12px;
   max-width: 420px;
@@ -83,8 +86,74 @@
   cursor: pointer;
 }
 
+.guideName {
+  margin: 0;
+  color: var(--color-brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progressBar {
+  height: 4px;
+  margin: 2px 0 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+}
+
+.progressBar > i {
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+}
+
+.practice {
+  margin: 0 0 10px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.blocked {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--color-warn-soft);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tapHint {
+  margin: 0;
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+
+  25% {
+    translate: -8px;
+  }
+
+  75% {
+    translate: 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spotlight {
     transition: none;
+  }
+
+  .shake {
+    animation: none;
   }
 }

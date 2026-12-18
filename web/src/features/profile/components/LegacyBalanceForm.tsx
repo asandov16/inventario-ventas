@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { CustomerPicker, type Customer } from '@/features/customers';
 import { InstallmentPlan } from '@/features/sales';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { toBusinessDate } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { Banner } from '@/shared/ui/Banner';
@@ -109,6 +110,7 @@ export function LegacyBalanceForm({ onLoadAnother }: LegacyBalanceFormProps) {
     <form
       className={styles.card}
       noValidate
+      data-guide={GUIDE_TARGETS.legacyForm}
       aria-labelledby="legacy-title"
       onSubmit={(event) => {
         event.preventDefault();
@@ -230,7 +232,14 @@ export function LegacyBalanceForm({ onLoadAnother }: LegacyBalanceFormProps) {
           {failure}
         </p>
       )}
-      <BusyButton type="submit" block busy={isPending} busyLabel={M.saving}>
+      <BusyButton
+        type="submit"
+        variant="save"
+        block
+        data-guide={GUIDE_TARGETS.legacySave}
+        busy={isPending}
+        busyLabel={M.saving}
+      >
         {M.save}
       </BusyButton>
     </form>

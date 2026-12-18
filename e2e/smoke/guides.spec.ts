@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { signInAndWait, skipSwipeHint, tab, USERS } from './helpers';
 
-// Quick guides (Stage 4 plan PR 6c): the first-time banner, the welcome tour and the
-// "¿Cómo se hace?" list, filtered by what the person can do.
+// Guides (ADR-047): the first-time banner, the welcome tour and the "¿Cómo se hace?"
+// list, filtered by what the person can do. Practice mode is in guides-practice.spec.ts.
 
 async function onlySkipSwipeHint(page: Page) {
   await page.addInitScript(() => {
@@ -68,11 +68,16 @@ test('a seller opens a guide from ?; it moves to the right section and can be le
   const guide = page.getByRole('dialog', { name: 'Guía: Registrar un abono' });
   await expect(guide.getByRole('heading', { name: 'Ve a Por cobrar' })).toBeVisible();
   await expect(sheet).toHaveCount(0);
-  await guide.getByRole('button', { name: 'Siguiente' }).click();
+  // A tap step: it waits for the highlighted tab, not for Siguiente.
+  await expect(guide.getByText('👆 Toca lo resaltado')).toBeVisible();
+  await expect(guide.getByRole('button', { name: 'Siguiente' })).toHaveCount(0);
+  await tab(page, 'Por cobrar').click();
   await expect(page).toHaveURL(/\/por-cobrar$/);
-  await expect(guide.getByRole('heading', { name: 'Busca la cuenta' })).toBeVisible();
+  await expect(guide.getByRole('heading', { name: 'Abre la cuenta' })).toBeVisible();
 
-  await guide.getByRole('button', { name: 'Salir de la guía' }).click();
+  // Leaving puts the person back where they started (Inicio) and says so.
+  await guide.getByRole('button', { name: 'Salir' }).click();
   await expect(guide).toHaveCount(0);
-  await expect(tab(page, 'Por cobrar')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByText('Fin de la práctica. Todo quedó como estaba.')).toBeVisible();
+  await expect(tab(page, 'Inicio')).toHaveAttribute('aria-current', 'page');
 });

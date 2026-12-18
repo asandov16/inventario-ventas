@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { SaleDetail } from '@/features/sales';
 import { useCurrentProfile } from '@/features/session';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatRelativeTime } from '@/shared/domain/dates';
 import { formatPhone } from '@/shared/domain/phone';
 import { buildReminderMessage, buildWhatsappLink } from '@/shared/domain/whatsapp';
@@ -49,7 +50,11 @@ export function ReminderCard({ sale }: { sale: SaleDetail }) {
 
   if (isAsking) {
     return (
-      <section className={styles.card} aria-labelledby="reminder-ask">
+      <section
+        className={styles.card}
+        data-guide={GUIDE_TARGETS.saleReminder}
+        aria-labelledby="reminder-ask"
+      >
         <h3 id="reminder-ask" className={styles.cardTitle}>
           {RECEIVABLES_MESSAGES.askTitle}
         </h3>
@@ -86,7 +91,11 @@ export function ReminderCard({ sale }: { sale: SaleDetail }) {
   }
 
   return (
-    <section className={styles.card} aria-labelledby="reminder-title">
+    <section
+      className={styles.card}
+      data-guide={GUIDE_TARGETS.saleReminder}
+      aria-labelledby="reminder-title"
+    >
       <h3 id="reminder-title" className={styles.cardTitle}>
         {RECEIVABLES_MESSAGES.reminderTitle}
       </h3>

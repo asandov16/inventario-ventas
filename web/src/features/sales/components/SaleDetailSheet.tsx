@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 
 import { CUSTOMER_SHEET_PARAM } from '@/features/customers';
 
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatDayLabel, formatShortDate, formatTime } from '@/shared/domain/dates';
 import { formatColones } from '@/shared/domain/money';
 import { formatPhone } from '@/shared/domain/phone';
@@ -71,6 +72,7 @@ export function SaleDetailSheet({ accountSection }: SaleDetailSheetProps) {
       onClose={() => {
         void guardLeave(sheet.close);
       }}
+      guide={GUIDE_TARGETS.saleSheet}
     >
       {detail.isPending ? (
         <Loading label={SALES_MESSAGES.saleLoading} />

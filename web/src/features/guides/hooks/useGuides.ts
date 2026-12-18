@@ -1,5 +1,8 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
 
+import { practice } from '@/shared/domain/practice';
+import { showToast } from '@/shared/hooks/feedback';
+
 import { buildGuide, guidesFor, type Guide, type GuideId } from '../domain/guides';
 import { GUIDES_MESSAGES } from '../messages.es';
 
@@ -34,16 +37,25 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** Starts, moves and stops the guide on screen. */
+/**
+ * Starts, moves and stops the guide on screen. A guide is a practice (ADR-047):
+ * starting it turns practice mode on, so nothing is saved; stopping it puts the
+ * cart and the Cobrar form back and says so.
+ */
 export const guideControls = {
   start: (id: GuideId) => {
+    practice.start();
     set({ id, step: 0 });
   },
   goTo: (step: number) => {
     if (active) set({ ...active, step });
   },
   stop: () => {
+    if (!active) return;
+    const wasTour = active.id === 'welcome';
     set(null);
+    practice.stop();
+    if (!wasTour) showToast('info', GUIDES_MESSAGES.practiceEnded);
   },
 };
 
