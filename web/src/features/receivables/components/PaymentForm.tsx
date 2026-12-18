@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 
 import type { PaymentMethod, SaleDetail } from '@/features/sales';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatColones } from '@/shared/domain/money';
 import { BusyButton } from '@/shared/ui/BusyButton';
 import { ChoiceGroup } from '@/shared/ui/ChoiceGroup';
@@ -80,6 +81,7 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
   return (
     <form
       className={styles.card}
+      data-guide={GUIDE_TARGETS.salePayForm}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -136,6 +138,7 @@ export function PaymentForm({ sale, paymentMethods, onDirtyChange, onSaved }: Pa
       <BusyButton
         type="submit"
         variant="save"
+        data-guide={GUIDE_TARGETS.salePaySave}
         block
         busy={isPending}
         busyLabel={RECEIVABLES_MESSAGES.saving}

@@ -69,4 +69,5 @@ export const API_MESSAGES = {
   weakPassword:
     'Esa contraseña es muy débil. Usa al menos 10 caracteres, mezclando letras y números.',
   samePassword: 'La contraseña nueva debe ser distinta de la actual.',
+  practice: 'Es una práctica: aquí no se guarda nada. Toca Siguiente o Salir.',
 } as const;

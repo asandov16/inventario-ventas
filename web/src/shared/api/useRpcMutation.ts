@@ -1,7 +1,10 @@
 import { useMutation, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useRef } from 'react';
 
-import { toAppError, type AppError } from './errors';
+import { practice } from '@/shared/domain/practice';
+
+import { AppError, toAppError } from './errors';
+import { API_MESSAGES } from './messages.es';
 import type { RpcResponse } from './rpc';
 
 /**
@@ -14,6 +17,8 @@ import type { RpcResponse } from './rpc';
  * - A second submit while one is in flight is ignored (double tap).
  * - Errors come back as AppError with a Spanish message; feedback (toasts,
  *   dialogs) is the caller's job, in the feature's hook.
+ * - Practice mode (ADR-047): while a guide is open nothing reaches the database;
+ *   the write is refused here, the one place every write passes through.
  */
 export interface RpcCallContext {
   idempotencyKey: string;
@@ -69,6 +74,10 @@ export function useRpcMutation<TInput, TResponse extends RpcResponse>({
       input: TInput,
       options: { confirmDuplicate?: boolean } = {},
     ): Promise<SubmitResult<TResponse>> => {
+      if (practice.isActive()) {
+        practice.blocked();
+        return { ok: false, error: new AppError('practice', API_MESSAGES.practice, 'practice') };
+      }
       if (inFlightRef.current) return { ok: false, error: null, ignored: true };
       inFlightRef.current = true;
       try {

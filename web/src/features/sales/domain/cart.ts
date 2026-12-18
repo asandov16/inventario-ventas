@@ -15,7 +15,9 @@ export type CartAction =
   | { type: 'add'; product: CatalogProduct }
   | { type: 'decrement'; productId: string }
   | { type: 'clear' }
-  | { type: 'reconcile'; products: readonly CatalogProduct[] };
+  | { type: 'reconcile'; products: readonly CatalogProduct[] }
+  /** Back to a saved copy, e.g. after a practice guide (ADR-047). */
+  | { type: 'restore'; cart: Cart };
 
 export function quantityOf(cart: Cart, productId: string): number {
   return cart.quantities[productId] ?? 0;
@@ -28,6 +30,8 @@ export function canAdd(cart: Cart, product: CatalogProduct): boolean {
 
 export function cartReducer(cart: Cart, action: CartAction): Cart {
   switch (action.type) {
+    case 'restore':
+      return action.cart;
     case 'add': {
       if (!canAdd(cart, action.product)) return cart;
       const next = quantityOf(cart, action.product.id) + 1;

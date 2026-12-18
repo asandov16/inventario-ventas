@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { CustomerPicker, type Customer } from '@/features/customers';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { toBusinessDate } from '@/shared/domain/dates';
+import { practice } from '@/shared/domain/practice';
 import { formatColones, parseColones } from '@/shared/domain/money';
 import { Banner } from '@/shared/ui/Banner';
 import { Button } from '@/shared/ui/Button';
@@ -49,6 +51,27 @@ export function CheckoutSheet({
   const [months, setMonths] = useState<TermMonths>(DEFAULT_TERM);
   const [downPaymentText, setDownPaymentText] = useState('');
   const [serverError, setServerError] = useState<string | null>(null);
+
+  // A practice guide may fill in the form; when it ends the form is put back (ADR-047).
+  const formRef = useRef({ saleType, customer, paymentMethodId, months, downPaymentText });
+  useEffect(() => {
+    formRef.current = { saleType, customer, paymentMethodId, months, downPaymentText };
+  }, [saleType, customer, paymentMethodId, months, downPaymentText]);
+  useEffect(
+    () =>
+      practice.register(() => {
+        const copy = formRef.current;
+        return () => {
+          setSaleType(copy.saleType);
+          setCustomer(copy.customer);
+          setPaymentMethodId(copy.paymentMethodId);
+          setMonths(copy.months);
+          setDownPaymentText(copy.downPaymentText);
+          setServerError(null);
+        };
+      }),
+    [],
+  );
 
   const selectedMethodId = paymentMethodId ?? paymentMethods[0]?.id ?? null;
   const downPaymentColones = parseColones(downPaymentText) ?? 0;
@@ -107,7 +130,12 @@ export function CheckoutSheet({
   }
 
   return (
-    <Sheet open={open} title={SALES_MESSAGES.checkoutTitle} onClose={onClose}>
+    <Sheet
+      open={open}
+      title={SALES_MESSAGES.checkoutTitle}
+      onClose={onClose}
+      guide={GUIDE_TARGETS.checkoutSheet}
+    >
       {serverError && <Banner kind="error" title={serverError} />}
 
       {cart.lines.length === 0 ? (
@@ -157,13 +185,15 @@ export function CheckoutSheet({
         </>
       )}
 
-      <div className={styles.customerSlot}>
-        <StepHeader
-          number={1}
-          title={SALES_MESSAGES.customer}
-          hint={customer ? undefined : SALES_MESSAGES.customerRequiredHint}
-          done={customer !== null}
-        />
+      <div className={styles.customerSlot} data-guide={GUIDE_TARGETS.checkoutCustomer}>
+        <div data-guide={customer ? GUIDE_TARGETS.checkoutCustomerDone : undefined}>
+          <StepHeader
+            number={1}
+            title={SALES_MESSAGES.customer}
+            hint={customer ? undefined : SALES_MESSAGES.customerRequiredHint}
+            done={customer !== null}
+          />
+        </div>
         <CustomerPicker
           value={customer}
           onChange={changeForm(setCustomer)}
@@ -171,72 +201,74 @@ export function CheckoutSheet({
         />
       </div>
 
-      <StepHeader number={2} title={SALES_MESSAGES.saleType} />
-      <ChoiceGroup<SaleType>
-        hideLabel
-        label={SALES_MESSAGES.saleType}
-        value={saleType}
-        onChange={changeForm(setSaleType)}
-        choices={[
-          { value: 'cash', label: SALES_MESSAGES.cash, hint: SALES_MESSAGES.cashHint },
-          {
-            value: 'installments',
-            label: SALES_MESSAGES.installments,
-            hint: SALES_MESSAGES.installmentsHint,
-          },
-        ]}
-      />
-
-      {isInstallments && (
-        <>
-          <ChoiceGroup
-            label={SALES_MESSAGES.term}
-            value={String(months)}
-            onChange={(value) => {
-              changeForm(setMonths)(Number(value) as TermMonths);
-            }}
-            choices={TERM_OPTIONS.map((option) => ({
-              value: String(option),
-              label: SALES_MESSAGES.termOption(option),
-            }))}
-          />
-          <TextField
-            label={SALES_MESSAGES.downPayment}
-            inputMode="numeric"
-            placeholder="₡0"
-            value={downPaymentText}
-            error={
-              review.issue === 'down_payment_covers_total'
-                ? SALES_MESSAGES.issues.down_payment_covers_total
-                : null
-            }
-            onChange={(event) => {
-              changeForm(setDownPaymentText)(event.target.value.replace(/[^\d]/g, ''));
-            }}
-          />
-          {review.issue === 'down_payment_covers_total' && (
-            <Button
-              variant="go"
-              block
-              onClick={() => {
-                changeForm(setSaleType)('cash');
-                setDownPaymentText('');
-              }}
-            >
-              {SALES_MESSAGES.registerAsCash}
-            </Button>
-          )}
-        </>
-      )}
-
-      {review.needsPaymentMethod && paymentMethods.length > 0 && (
-        <ChoiceGroup
-          label={isInstallments ? SALES_MESSAGES.downPaymentMethod : SALES_MESSAGES.paymentMethod}
-          value={selectedMethodId}
-          onChange={changeForm(setPaymentMethodId)}
-          choices={paymentMethods.map((method) => ({ value: method.id, label: method.name }))}
+      <div data-guide={GUIDE_TARGETS.checkoutPayType}>
+        <StepHeader number={2} title={SALES_MESSAGES.saleType} />
+        <ChoiceGroup<SaleType>
+          hideLabel
+          label={SALES_MESSAGES.saleType}
+          value={saleType}
+          onChange={changeForm(setSaleType)}
+          choices={[
+            { value: 'cash', label: SALES_MESSAGES.cash, hint: SALES_MESSAGES.cashHint },
+            {
+              value: 'installments',
+              label: SALES_MESSAGES.installments,
+              hint: SALES_MESSAGES.installmentsHint,
+            },
+          ]}
         />
-      )}
+
+        {isInstallments && (
+          <>
+            <ChoiceGroup
+              label={SALES_MESSAGES.term}
+              value={String(months)}
+              onChange={(value) => {
+                changeForm(setMonths)(Number(value) as TermMonths);
+              }}
+              choices={TERM_OPTIONS.map((option) => ({
+                value: String(option),
+                label: SALES_MESSAGES.termOption(option),
+              }))}
+            />
+            <TextField
+              label={SALES_MESSAGES.downPayment}
+              inputMode="numeric"
+              placeholder="₡0"
+              value={downPaymentText}
+              error={
+                review.issue === 'down_payment_covers_total'
+                  ? SALES_MESSAGES.issues.down_payment_covers_total
+                  : null
+              }
+              onChange={(event) => {
+                changeForm(setDownPaymentText)(event.target.value.replace(/[^\d]/g, ''));
+              }}
+            />
+            {review.issue === 'down_payment_covers_total' && (
+              <Button
+                variant="go"
+                block
+                onClick={() => {
+                  changeForm(setSaleType)('cash');
+                  setDownPaymentText('');
+                }}
+              >
+                {SALES_MESSAGES.registerAsCash}
+              </Button>
+            )}
+          </>
+        )}
+
+        {review.needsPaymentMethod && paymentMethods.length > 0 && (
+          <ChoiceGroup
+            label={isInstallments ? SALES_MESSAGES.downPaymentMethod : SALES_MESSAGES.paymentMethod}
+            value={selectedMethodId}
+            onChange={changeForm(setPaymentMethodId)}
+            choices={paymentMethods.map((method) => ({ value: method.id, label: method.name }))}
+          />
+        )}
+      </div>
 
       <div className={styles.summary}>
         <p className={styles.summaryLine}>
@@ -244,7 +276,7 @@ export function CheckoutSheet({
           <span>{formatColones(cart.totalColones)}</span>
         </p>
         {isInstallments && review.plan.length > 0 && (
-          <>
+          <div data-guide={GUIDE_TARGETS.checkoutPlan}>
             <p className={styles.summaryLine}>
               <span>{SALES_MESSAGES.downPaymentToday}</span>
               <span>{formatColones(downPaymentColones)}</span>
@@ -256,7 +288,7 @@ export function CheckoutSheet({
             <p className={styles.planHeading}>{SALES_MESSAGES.checkoutPlanTitle}</p>
             <InstallmentPlan installments={review.plan} />
             <p className={styles.sheetNote}>{SALES_MESSAGES.planNote}</p>
-          </>
+          </div>
         )}
         <p className={styles.summaryBig}>
           <span>{SALES_MESSAGES.receiveToday}</span>
@@ -268,6 +300,7 @@ export function CheckoutSheet({
         block
         variant="save"
         size="lg"
+        data-guide={GUIDE_TARGETS.checkoutRegister}
         busy={isPending}
         busyLabel={SALES_MESSAGES.registering}
         disabled={review.issue !== null}

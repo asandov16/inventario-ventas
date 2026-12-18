@@ -1,11 +1,24 @@
 import { GUIDE_TARGETS, type GuideTarget } from '@/shared/domain/guideTargets';
 
-/** One step: where it happens, what it points at and what it says. */
+/**
+ * How a step moves on (ADR-047, RF-GUI-02):
+ * - look: the person reads and taps Siguiente;
+ * - tap: it moves on when the person taps the highlighted element;
+ * - reach: it moves on when `until` appears on screen (e.g. a customer is chosen).
+ */
+export type StepKind = 'look' | 'tap' | 'reach';
+
+/** One step: where it happens, what it points at, how it moves on and what it says. */
 export interface GuideStep {
   /** Section the step happens in (visible route), or null to stay where the person is. */
   path: string | null;
   /** Element to highlight, or null for a card in the middle of the screen. */
   target: GuideTarget | null;
+  kind: StepKind;
+  /** A zone where taps work during the step (e.g. the open sheet). */
+  allow: GuideTarget | null;
+  /** For reach steps: the element whose appearance moves the guide on. */
+  until: GuideTarget | null;
   title: string;
   body: string;
 }
@@ -40,6 +53,29 @@ export interface GuideText {
 interface StepPlace {
   path: string | null;
   target: GuideTarget | null;
+  kind?: StepKind;
+  allow?: GuideTarget;
+  until?: GuideTarget;
+}
+
+/** Where a tap landed during a step. */
+export interface TapPlace {
+  inCard: boolean;
+  inTarget: boolean;
+  inAllowed: boolean;
+}
+
+/**
+ * What a tap does during a step (RF-GUI-02/03): the card always works; the highlighted
+ * element works on tap and reach steps (a tap step then moves on); the allowed zone
+ * works; anything else is blocked and the card shakes.
+ */
+export function tapOutcome(kind: StepKind, where: TapPlace): 'pass' | 'pass-and-advance' | 'block' {
+  if (where.inCard) return 'pass';
+  if (where.inTarget && kind === 'tap') return 'pass-and-advance';
+  if (where.inTarget && kind === 'reach') return 'pass';
+  if (where.inAllowed) return 'pass';
+  return 'block';
 }
 
 const T = GUIDE_TARGETS;
@@ -49,6 +85,8 @@ const RECEIVABLES = '/por-cobrar';
 const INVENTORY = '/inventario';
 
 /** Where each step happens, in the same order as its text in messages.es.ts. */
+// The last step of each guide allows a tap on its save button: the button does nothing
+// in practice and the card says why (RF-GUI-04).
 const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }> = {
   welcome: {
     permission: null,
@@ -66,70 +104,98 @@ const PLACES: Record<GuideId, { permission: string | null; steps: StepPlace[] }>
   sellCash: {
     permission: 'sales.create',
     steps: [
-      { path: null, target: T.tabSell },
-      { path: SELL, target: T.sellSearch },
-      { path: SELL, target: T.sellCatalog },
-      { path: SELL, target: T.sellCart },
-      { path: SELL, target: null },
+      { path: null, target: T.tabSell, kind: 'tap' },
+      { path: SELL, target: T.sellCatalog, kind: 'tap' },
+      { path: SELL, target: T.sellCharge, kind: 'tap' },
+      {
+        path: null,
+        target: T.checkoutCustomer,
+        kind: 'reach',
+        allow: T.checkoutSheet,
+        until: T.checkoutCustomerDone,
+      },
+      { path: null, target: T.checkoutPayType, allow: T.checkoutSheet },
+      { path: null, target: T.checkoutRegister, allow: T.checkoutRegister },
     ],
   },
   sellInstallments: {
     permission: 'sales.create',
     steps: [
-      { path: null, target: T.tabSell },
-      { path: SELL, target: T.sellCatalog },
-      { path: SELL, target: null },
-      { path: SELL, target: null },
-      { path: null, target: T.tabReceivables },
+      { path: null, target: T.tabSell, kind: 'tap' },
+      { path: SELL, target: T.sellCatalog, kind: 'tap' },
+      { path: SELL, target: T.sellCharge, kind: 'tap' },
+      {
+        path: null,
+        target: T.checkoutCustomer,
+        kind: 'reach',
+        allow: T.checkoutSheet,
+        until: T.checkoutCustomerDone,
+      },
+      {
+        path: null,
+        target: T.checkoutPayType,
+        kind: 'reach',
+        allow: T.checkoutSheet,
+        until: T.checkoutPlan,
+      },
+      { path: null, target: T.checkoutPlan, allow: T.checkoutSheet },
+      { path: null, target: T.checkoutRegister, allow: T.checkoutRegister },
     ],
   },
   payment: {
     permission: 'payments.create',
     steps: [
-      { path: null, target: T.tabReceivables },
-      { path: RECEIVABLES, target: T.receivablesList },
-      { path: RECEIVABLES, target: null },
-      { path: RECEIVABLES, target: null },
+      { path: null, target: T.tabReceivables, kind: 'tap' },
+      { path: RECEIVABLES, target: T.receivablesList, kind: 'tap' },
+      { path: null, target: T.salePayForm, allow: T.saleSheet },
+      { path: null, target: T.saleReminder, allow: T.saleSheet },
+      { path: null, target: T.salePaySave, allow: T.salePaySave },
     ],
   },
   restock: {
     permission: 'inventory.restock',
     steps: [
-      { path: null, target: T.tabInventory },
-      { path: INVENTORY, target: T.inventoryTabs },
-      { path: INVENTORY, target: null },
+      { path: null, target: T.tabInventory, kind: 'tap' },
+      { path: INVENTORY, target: T.inventoryTabs, kind: 'reach', until: T.restockForm },
+      { path: INVENTORY, target: T.restockForm, allow: T.restockForm },
+      { path: INVENTORY, target: T.restockSave, allow: T.restockSave },
     ],
   },
   voidSale: {
     permission: 'sales.void',
     steps: [
-      { path: null, target: T.tabHistory },
-      { path: HISTORY, target: T.historyList },
-      { path: HISTORY, target: null },
+      { path: null, target: T.tabHistory, kind: 'tap' },
+      { path: HISTORY, target: T.historyList, kind: 'tap' },
+      { path: null, target: T.saleVoid, allow: T.saleVoid },
     ],
   },
   customerRecord: {
     permission: 'sales.read',
     steps: [
-      { path: null, target: T.tabHistory },
-      { path: HISTORY, target: T.historyViews },
-      { path: HISTORY, target: null },
+      { path: null, target: T.tabHistory, kind: 'tap' },
+      { path: HISTORY, target: T.historyViews, kind: 'reach', until: T.customerList },
+      { path: HISTORY, target: T.customerList, kind: 'tap' },
+      { path: null, target: T.customerRecord, allow: T.customerRecord },
     ],
   },
   editCustomer: {
     permission: 'customers.edit',
     steps: [
-      { path: null, target: T.tabHistory },
-      { path: HISTORY, target: T.historyViews },
-      { path: HISTORY, target: null },
+      { path: null, target: T.tabHistory, kind: 'tap' },
+      { path: HISTORY, target: T.historyViews, kind: 'reach', until: T.customerList },
+      { path: HISTORY, target: T.customerList, kind: 'tap' },
+      { path: null, target: T.customerEdit, kind: 'reach', until: T.customerEditForm },
+      { path: null, target: T.customerEditForm, allow: T.customerEditForm },
+      { path: null, target: T.customerEditSave, allow: T.customerEditSave },
     ],
   },
   legacyBalance: {
     permission: 'legacy_balances.import',
     steps: [
-      { path: null, target: T.avatar },
-      { path: null, target: null },
-      { path: null, target: null },
+      { path: null, target: T.avatar, kind: 'tap' },
+      { path: null, target: T.profileData, kind: 'tap' },
+      { path: null, target: T.legacyForm, allow: T.legacyForm },
+      { path: null, target: T.legacySave, allow: T.legacySave },
     ],
   },
 };
@@ -161,7 +227,11 @@ export function buildGuide(id: GuideId, text: GuideText): Guide {
     summary: text.summary,
     permission: places.permission,
     steps: places.steps.map((place, index) => ({
-      ...place,
+      path: place.path,
+      target: place.target,
+      kind: place.kind ?? 'look',
+      allow: place.allow ?? null,
+      until: place.until ?? null,
       title: text.steps[index]?.title ?? '',
       body: text.steps[index]?.body ?? '',
     })),

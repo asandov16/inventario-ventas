@@ -1,8 +1,9 @@
-// Spanish copy for the quick guides (Stage 4 plan PR 6c). Plain words, one idea per step.
+// Spanish copy for the interactive guides (ADR-047, RF-GUI-01 to 09). Plain words, one idea per step.
 export const GUIDES_MESSAGES = {
   helpButton: 'Guías: ¿cómo se hace?',
   sheetTitle: '¿Cómo se hace?',
-  sheetIntro: 'Elige una guía. Te muestra en la pantalla dónde tocar, paso a paso.',
+  sheetIntro:
+    'Elige una guía. Te lleva paso a paso por la pantalla real. Es una práctica: no se guarda nada.',
   stepsCount: (count: number) => `${String(count)} pasos`,
 
   welcomeBannerTitle: '¿Primera vez en la app?',
@@ -16,7 +17,12 @@ export const GUIDES_MESSAGES = {
   back: 'Atrás',
   next: 'Siguiente',
   done: 'Listo',
-  exit: 'Salir de la guía',
+  exit: 'Salir',
+  tapHint: '👆 Toca lo resaltado',
+  practiceNote: 'Práctica: no se guarda nada',
+  notOnScreen: 'Esto no está en tu pantalla ahora. Toca Siguiente o sal de la guía.',
+  blocked: 'Es una práctica: aquí no se guarda nada. Toca Siguiente o Salir.',
+  practiceEnded: 'Fin de la práctica. Todo quedó como estaba.',
 
   guides: {
     welcome: {
@@ -59,21 +65,25 @@ export const GUIDES_MESSAGES = {
     },
     sellCash: {
       title: 'Vender de contado',
-      summary: 'Una venta que se paga completa.',
+      summary: 'Una venta que se paga completa hoy.',
       steps: [
         { title: 'Ve a Vender', body: 'Toca Vender en la barra de secciones.' },
-        { title: 'Busca el producto', body: 'Escribe parte del nombre o el código.' },
         {
-          title: 'Agrega lo que lleva',
-          body: 'Toca cada producto para agregarlo. Tócalo otra vez para sumar otra unidad.',
+          title: 'Elige un producto',
+          body: 'Toca un producto para agregarlo. Si lleva más, tócalo otra vez.',
+        },
+        { title: 'Cobrar', body: 'Abajo aparece Cobrar con el total. Tócalo.' },
+        {
+          title: '¿Quién compra?',
+          body: 'Busca al cliente por nombre o teléfono y tócalo. Si es nuevo, toca Es un cliente nuevo.',
         },
         {
-          title: 'Cobrar',
-          body: 'Aparece abajo con el total. Tócalo cuando ya esté todo.',
+          title: '¿Cómo paga?',
+          body: 'Deja De contado y elige cómo pagó: efectivo, SINPE Móvil o tarjeta.',
         },
         {
-          title: 'Termina la venta',
-          body: 'Busca o crea el cliente, elige De contado y cómo pagó, y toca Registrar venta. Verás el número de la venta.',
+          title: 'Registrar venta',
+          body: 'Al tocar Registrar venta se guarda y ves el número de la venta. En esta práctica no se guarda nada.',
         },
       ],
     },
@@ -82,21 +92,20 @@ export const GUIDES_MESSAGES = {
       summary: 'Una venta en cuotas, hasta 3 meses.',
       steps: [
         { title: 'Ve a Vender', body: 'Toca Vender en la barra de secciones.' },
+        { title: 'Elige un producto', body: 'Toca un producto para agregarlo.' },
+        { title: 'Cobrar', body: 'Abajo aparece Cobrar con el total. Tócalo.' },
         {
-          title: 'Agrega lo que lleva',
-          body: 'Toca cada producto para agregarlo y luego toca Cobrar abajo.',
+          title: '¿Quién compra?',
+          body: 'Busca al cliente y tócalo. En una venta a pagos el cliente es obligatorio.',
+        },
+        { title: 'A pagos', body: 'Toca A pagos.' },
+        {
+          title: 'Así quedan las cuotas',
+          body: 'Escribe la prima si dio algo hoy y elige 1, 2 o 3 meses. Aquí ves cuánto paga y cuándo vence cada cuota.',
         },
         {
-          title: 'Elige A pagos',
-          body: 'En la hoja de cobro elige el cliente y A pagos. Escribe la prima si dio algo hoy y elige 1, 2 o 3 meses.',
-        },
-        {
-          title: 'Revisa las cuotas',
-          body: 'La app te muestra cuánto paga y cuándo vence cada cuota. Toca Registrar venta.',
-        },
-        {
-          title: 'Listo',
-          body: 'La cuenta queda en Por cobrar. Al abrirla se ve la venta, y ahí mismo se registran los abonos.',
+          title: 'Registrar venta',
+          body: 'Al tocar Registrar venta se guarda y la cuenta queda en Por cobrar. En esta práctica no se guarda nada.',
         },
       ],
     },
@@ -106,16 +115,20 @@ export const GUIDES_MESSAGES = {
       steps: [
         { title: 'Ve a Por cobrar', body: 'Toca Por cobrar en la barra de secciones.' },
         {
-          title: 'Busca la cuenta',
-          body: 'Están primero las vencidas. Toca la cuenta del cliente: se abre la venta con todo lo que debe.',
+          title: 'Abre la cuenta',
+          body: 'Las vencidas van primero. Toca la cuenta del cliente.',
         },
         {
           title: '¿Cuánto pagó hoy?',
-          body: 'Escribe el monto o toca Lo vencido, Una cuota o Todo. Elige cómo pagó y toca Guardar abono. Verás el saldo nuevo.',
+          body: 'Toca Lo vencido, Una cuota o Todo, o escribe el monto. Luego elige cómo pagó.',
         },
         {
-          title: 'Recordatorio',
-          body: 'En la misma venta, más abajo, Enviar por WhatsApp abre el mensaje listo para mandar.',
+          title: 'Recordarle por WhatsApp',
+          body: 'Más abajo, Enviar por WhatsApp abre el mensaje listo para mandar.',
+        },
+        {
+          title: 'Guardar abono',
+          body: 'Al tocar Guardar abono se guarda y ves el saldo nuevo. En esta práctica no se guarda nada.',
         },
       ],
     },
@@ -126,32 +139,37 @@ export const GUIDES_MESSAGES = {
         { title: 'Ve a Inventario', body: 'Toca Inventario en la barra de secciones.' },
         { title: 'Agregar stock', body: 'Toca Agregar stock.' },
         {
-          title: 'Escribe lo que llegó',
-          body: 'En ¿Qué llegó?, busca el producto, escribe cuántas unidades llegaron y el costo de cada una, y guarda. Si es un producto nuevo, toca Un producto nuevo.',
+          title: '¿Qué llegó?',
+          body: 'Elige Algo que ya vendo y el producto, o Un producto nuevo. Escribe cuántas unidades llegaron y el costo de cada una.',
+        },
+        {
+          title: 'Guardar ingreso',
+          body: 'Al tocar Guardar ingreso se suman las unidades. En esta práctica no se guarda nada.',
         },
       ],
     },
     voidSale: {
       title: 'Anular una venta',
-      summary: 'Si una venta se registró por error.',
+      summary: 'Solo si se registró por error o se devolvió.',
       steps: [
         { title: 'Ve a Historial', body: 'Toca Historial en la barra de secciones.' },
-        { title: 'Busca la venta', body: 'Toca la venta para abrirla.' },
+        { title: 'Abre la venta', body: 'Toca la venta que quieres anular.' },
         {
-          title: 'Anular',
-          body: 'Al final de la venta toca Anular, escribe el motivo y confirma. Los productos vuelven al inventario y la cuenta se cierra.',
+          title: 'Anular venta',
+          body: 'Al final de la venta está Anular venta. Te pide el motivo y los productos regresan al inventario. En esta práctica no se anula nada.',
         },
       ],
     },
     customerRecord: {
       title: 'Ver la ficha de un cliente',
-      summary: 'Lo que debe, lo que compra y si paga a tiempo.',
+      summary: 'Qué compra, cuánto debe y si paga a tiempo.',
       steps: [
         { title: 'Ve a Historial', body: 'Toca Historial en la barra de secciones.' },
         { title: 'Clientes', body: 'Toca Clientes.' },
+        { title: 'Elige un cliente', body: 'Toca un cliente de la lista.' },
         {
-          title: 'Abre la ficha',
-          body: 'Busca por nombre o teléfono y toca el cliente. También se abre desde una venta con Ver ficha del cliente.',
+          title: 'Su ficha',
+          body: 'Ves cuánto debe, sus compras, lo que más compra y si paga a tiempo. También llegas aquí tocando el cliente en una venta.',
         },
       ],
     },
@@ -160,10 +178,19 @@ export const GUIDES_MESSAGES = {
       summary: 'Un nombre o un teléfono mal escrito.',
       steps: [
         { title: 'Ve a Historial', body: 'Toca Historial en la barra de secciones.' },
-        { title: 'Clientes', body: 'Toca Clientes y abre el cliente.' },
+        { title: 'Clientes', body: 'Toca Clientes.' },
+        { title: 'Elige un cliente', body: 'Toca el cliente que quieres corregir.' },
         {
           title: 'Corregir datos del cliente',
-          body: 'En su ficha, toca Corregir datos del cliente, cambia el nombre o el teléfono y guarda. Si el teléfono ya es de otro cliente, la app te dice de quién. También llegas a la ficha tocando el cliente en una venta.',
+          body: 'En su ficha, toca Corregir datos del cliente.',
+        },
+        {
+          title: 'Cambia lo que está mal',
+          body: 'Corrige el nombre o el teléfono. Si el teléfono ya es de otro cliente, la app te dice de quién.',
+        },
+        {
+          title: 'Guardar cambios',
+          body: 'Al tocar Guardar cambios queda corregido en todas sus ventas. En esta práctica no se guarda nada.',
         },
       ],
     },
@@ -175,7 +202,11 @@ export const GUIDES_MESSAGES = {
         { title: 'Datos', body: 'En el perfil, toca Datos.' },
         {
           title: 'Cargar saldo anterior',
-          body: 'Elige el cliente y escribe lo que compró, el total, lo que ya pagó, cuántas cuotas faltan y cuándo vence la primera. Revisa las cuotas y guarda.',
+          body: 'Elige el cliente y escribe lo que compró, el total, lo que ya pagó, cuántas cuotas faltan y cuándo vence la primera.',
+        },
+        {
+          title: 'Guardar',
+          body: 'Al guardar, la deuda queda en Por cobrar con sus cuotas. En esta práctica no se guarda nada.',
         },
       ],
     },

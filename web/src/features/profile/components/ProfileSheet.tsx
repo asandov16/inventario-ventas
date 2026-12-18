@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { GUIDES_SHEET_PARAM } from '@/features/guides';
 import { initialOf, SESSION_MESSAGES, useCurrentProfile, useSignOut } from '@/features/session';
+import { GUIDE_TARGETS } from '@/shared/domain/guideTargets';
 import { formatColones } from '@/shared/domain/money';
 import { PermissionsContext } from '@/shared/hooks/permissionsContext';
 import { useUrlSheet } from '@/shared/hooks/useUrlSheet';
@@ -184,6 +185,7 @@ function RowList({
               type="button"
               className={styles.row}
               aria-label={M.open(M.rows[row].title)}
+              data-guide={row === 'datos' ? GUIDE_TARGETS.profileData : undefined}
               onClick={() => {
                 onOpen(row);
               }}

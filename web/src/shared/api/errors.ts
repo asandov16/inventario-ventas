@@ -5,7 +5,7 @@ import { API_MESSAGES, BUSINESS_ERROR_MESSAGES } from './messages.es';
  * Business rules fail in Postgres with SQLSTATE P0001, the code as MESSAGE
  * and a JSON DETAIL (CLAUDE.md, RPC checklist).
  */
-export type AppErrorKind = 'business' | 'network' | 'auth' | 'unknown';
+export type AppErrorKind = 'business' | 'network' | 'auth' | 'practice' | 'unknown';
 
 export class AppError extends Error {
   readonly kind: AppErrorKind;

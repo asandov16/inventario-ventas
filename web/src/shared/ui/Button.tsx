@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes, Ref } from 'react';
 
+import { practice } from '@/shared/domain/practice';
+
 import styles from './Button.module.css';
 import { buttonRole, type ButtonVariant } from './buttonRole';
 import { cx } from './cx';
@@ -21,6 +23,7 @@ export function Button({
   className,
   type = 'button',
   children,
+  onClick,
   ...rest
 }: ButtonProps) {
   const role = buttonRole(variant);
@@ -28,6 +31,15 @@ export function Button({
     <button
       type={type}
       className={cx(styles.button, styles[role], styles[size], block && styles.block, className)}
+      onClick={(event) => {
+        // Practice mode (ADR-047): a save button does nothing, not even submit its form.
+        if (role === 'save' && practice.isActive()) {
+          event.preventDefault();
+          practice.blocked();
+          return;
+        }
+        onClick?.(event);
+      }}
       {...rest}
     >
       {variant === 'save' && (
