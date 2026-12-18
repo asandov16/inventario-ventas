@@ -14,7 +14,7 @@ Paso a paso para pasar de «lista para producción» a «el negocio vende con la
 | Advisors de `inv-main` sin advertencias                                                  | Supabase → `inv-main` → Advisors                                                                    |
 | Sentry recibe errores                                                                    | Ya probado con `v0.1.4` (runbook `sentry.md`)                                                       |
 | Verificación en dos pasos en GitHub, Supabase, Cloudflare y Sentry                       | Tú                                                                                                  |
-| Inventario recontado y el CSV al día                                                     | Runbook `cargar-inventario.md`                                                                      |
+| El CSV del inventario listo (el del 26 oct, sin recontar: decisión del 18 dic 2026)      | Runbook `cargar-inventario.md`                                                                      |
 | El cuaderno de deudas a mano                                                             | Tú                                                                                                  |
 
 ## 1. Publicar la versión aprobada
@@ -46,7 +46,7 @@ Nadie comparte cuenta: así la actividad dice quién hizo qué.
 1. Carga los productos con `cargar-inventario.md`: primero el paso que solo revisa el archivo, luego el que muestra qué cambiaría, y al final `--aplicar`.
 2. Los totales que muestra al terminar deben ser iguales a los del archivo.
 3. **Perfil → Negocio:** desactiva las categorías que no se usan (por ejemplo «Bisutería», que viene por defecto).
-4. Abre 5 productos al azar en **Inventario** y compáralos con la mercadería: precio, cantidad y proveedor.
+4. Abre 5 productos al azar en **Inventario** y compáralos con la mercadería: precio, cantidad y proveedor. Si una cantidad no cuadra, se corrige en **Editar producto → Unidades que contaste** (queda como ajuste en la actividad).
 
 ## 4. El cuaderno de deudas
 
